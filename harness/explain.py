@@ -4,7 +4,6 @@ import argparse
 
 from .core import MODELS, WORK, check, dumps, read, store
 from .metrics import summarize
-from .revise import observed
 
 CUES = ("largest", "count", "brightness")
 GROUPS = ("aligned", "opposed", "tied")
@@ -51,17 +50,19 @@ def contrast(rows, cues):
 
 
 def build():
+    from .revise import observed
+
     cues = read(WORK / "private" / "salience.json")
     rows = [r for part in ("dev", "validation", "test") for r in observed("baseline", part)]
     check(len(rows) == 480, "baseline only")
     return {m: contrast([r for r in rows if r["model"] == m], cues) for m in MODELS}
 
 
-def audit(stats, report):
+def audit(stats, report, attrs=CUES):
     check(set(report) == set(MODELS), "missing reader")
     for m in MODELS:
         overall = stats["all"][m]["baseline"]["scores"]
-        check(set(report[m]) == set(CUES), "missing proxy")
+        check(set(report[m]) == set(attrs), "missing proxy")
         for groups in report[m].values():
             check(set(groups) == set(GROUPS), "missing stratum")
             for s in groups.values():
@@ -83,7 +84,7 @@ def audit(stats, report):
                     sum(s[field] for s in groups.values() if s) == overall[field],
                     "proxy sum",
                 )
-    for attr in CUES:
+    for attr in attrs:
         for group in GROUPS:
             check(
                 len({(report[m][attr][group] or {}).get("n") for m in MODELS}) == 1,

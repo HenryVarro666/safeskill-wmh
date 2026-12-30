@@ -6,6 +6,7 @@ from math import isclose
 from .core import MODELS, ROOT, check, read
 from .explain import audit as audit_proxies
 from .plot import render
+from .release import PUBLIC_CUES
 
 
 def audit(directory):
@@ -44,13 +45,23 @@ def audit(directory):
         cf = record["confusion"]
         check(sum(sum(x.values()) for x in cf.values()) == n, "confusion matrix")
         check(sum(x[k] for k, x in cf.items()) == c, "diagonal")
-        higher, lower = (record["by_level"][k] for k in ("higher", "lower"))
-        if higher:
-            check(higher["correct"] == higher["higher_slice_choices"], "higher reference")
-        if lower:
-            check(lower["wrong"] == lower["higher_slice_choices"], "lower reference")
-        for key in ("n_blocks", "correct", "wrong", "unknown", "invalid", "higher_slice_choices"):
-            check(sum(d[key] for d in (higher, lower) if d) == s[key], "slice level counts")
+        if "by_level" in record:
+            higher, lower = (record["by_level"][k] for k in ("higher", "lower"))
+            if higher:
+                check(higher["correct"] == higher["higher_slice_choices"], "higher reference")
+            if lower:
+                check(lower["wrong"] == lower["higher_slice_choices"], "lower reference")
+            for key in (
+                "n_blocks",
+                "correct",
+                "wrong",
+                "unknown",
+                "invalid",
+                "higher_slice_choices",
+            ):
+                check(sum(d[key] for d in (higher, lower) if d) == s[key], "slice level counts")
+        else:
+            check(part in ("dev", "validation"), "missing slice level counts")
         for ref, d in record.items():
             if not ref.startswith("vs_"):
                 continue
@@ -82,7 +93,7 @@ def audit(directory):
 if __name__ == "__main__":
     directory = ROOT / "reports"
     print("Consistent public rows:", audit(directory))
-    audit_proxies(read(directory / "results.json"), read(directory / "proxies.json"))
+    audit_proxies(read(directory / "results.json"), read(directory / "proxies.json"), PUBLIC_CUES)
     changes = read(directory / "trajectory.json")["changes"]
     check(
         {c["method"] for c in changes} == {"safe1", "safe2", "direct1", "direct2"},

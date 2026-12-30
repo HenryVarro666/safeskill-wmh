@@ -32,7 +32,7 @@ We report coverage, error among answered items, full-cohort correctness, mistake
 
 ## Try it
 
-The published [results JSON](reports/results.json), [counts table](reports/counts.csv), and [revision trace](reports/trajectory.json) can be inspected without data or model access. The code uses Python 3.12+. Start with the offline unit tests.
+The published [results JSON](reports/results.json), [counts table](reports/counts.csv), and [revision trace](reports/trajectory.json) can be inspected without data or model access. The public audit checks arithmetic, consistency between files, the chart and policy changes. Re-scoring the original replies requires the private snapshot. We used Python 3.12+ on a POSIX host. Start with the offline checks.
 
 ```sh
 python3 -B -m harness.audit
@@ -54,7 +54,7 @@ wmh60/.venv/bin/python -m harness.salience
 
 ### Optional hosted run
 
-This opt-in step sends images to OpenAI through an authenticated Codex CLI on a POSIX host with access to `gpt-6.3-astra` and `gpt-6.2-sol`. It uses the configured hosted account and may consume substantial quota. A fresh run schedules 1,728 reader requests and four editor requests. The study reused 192 previously verified replies. No weights or inference server are needed locally. A new hosted run can produce a different revision path.
+This opt-in step sends images to OpenAI through an authenticated Codex CLI on a POSIX host with access to `gpt-6.3-astra` and `gpt-6.2-sol`. It uses the configured hosted account and may consume substantial quota. The archived records used CLI 0.179.0 and new requests used 0.180.0. The runner checks the provider and model reported by the CLI. A fresh run schedules 1,728 reader requests and four editor requests. The study reused 192 previously verified replies. No weights or inference server are needed locally. A new hosted run can produce a different revision path.
 
 ```sh
 python3 -B -m harness.run --send-to-codex
@@ -72,6 +72,8 @@ python3 -B -m harness.explain --verify
 ```
 
 Each module writes its outputs once. Verification rebuilds them in memory and checks byte identity. The analysis and post-hoc comparisons run offline. The review page embeds unmarked pairs and toggleable annotations and supports side swaps, method and error filters. The optional imaging tests run in the data environment and are skipped when its dependencies are absent.
+
+The optional `python3 -B -m harness.release` step places six candidate files under `wmh60/release/` for manual inspection. It does not publish them. On the original private snapshot, `python3 -B -m harness.release --verify` compares them against the reviewed files under `reports/`.
 
 ## Related work
 

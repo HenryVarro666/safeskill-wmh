@@ -10,7 +10,7 @@ No scans, annotations, individual replies, case-level outcome tables or rendered
 2. Compute native axial area as the label-1 pixel count times the magnitude of the cross product of the in-plane affine vectors. Ignore the scaled image when scoring. Enumerate same-person pairs with both areas at least 10 mm², a difference of at least two native pixels, and a relative difference up to 15% of the larger area.
 3. The first eight numerical training IDs at each center form the historical cohort. Preserve that group's selection. Optimize the other 12 per center separately. Within each cohort, minimize the imbalance in which anatomical level has larger area, maximize the sum of the smaller areas, prefer central slices, then break ties deterministically. This favors cases with appreciable lesions. Masks define the task, so it cannot estimate performance on an unscreened cohort.
 4. Display both slices using the same within-volume intensity window and physical scale. Each panel is centered on a 384 × 384 canvas. Concatenate two panels. The model sees just the image, question and policy. It does not receive the annotated overlay, subject ID, area, slice index or feedback. Use both orders and both languages in independent sessions.
-5. For the review page only, render the primary mask in red via nearest-neighbor interpolation. On four pairs this changes the visual ordering of colored pixel counts. The stored reference is always computed on native pixels. The report includes a sensitivity check omitting these pairs.
+5. For the review page only, render the primary mask in red via nearest-neighbor interpolation. On four pairs this changes the visual ordering of colored pixel counts. The stored reference is always computed on native pixels. The private report includes a sensitivity check omitting these pairs.
 6. In two of the 36 new cases, maximum corner disagreement exceeds the historical 0.01 mm tolerance. For the extension we require less than 0.2 mm at all corners **and** less than 0.5 voxel in each index coordinate under the forward and inverse transforms. The maximum absolute deviations for those two scans are approximately 0.145 and 0.015 voxel. The nearest index remains the same. No mask was resampled for scoring.
 
 ## Extra annotations
@@ -28,6 +28,9 @@ For each selected pair, use the same axial indices in the two extra masks and de
 | `plans/`, `edits/` | Frozen prompts, request hashes, editor inputs and revised skills |
 | `results/` | One client record per direct prediction |
 | `private/` | Derived row-level results for offline inspection |
-| `aggregate/` | Candidate public aggregates, reviewed separately before publication |
+| `aggregate/` | Full local statistics, including small diagnostic subsets |
+| `release/` | Reduced aggregate tables and policies for manual review |
 
 The repository uses an allowlist for public files. Check staged content before publishing. Keep all clinical data outside public paths.
+
+The public release omits geometry and display subsets, the entire largest-component breakdown and small anatomical strata. Publishing both a total and a subtotal can expose a small group through subtraction. The checks reduce this risk but do not provide a formal privacy guarantee. The imaging data license applies to the original research data. No additional license for the code has been assigned.
