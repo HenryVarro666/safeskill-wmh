@@ -7,7 +7,6 @@ from random import Random
 
 from .core import MODELS
 
-
 _SIDES = ("LEFT", "RIGHT")
 _CUES = ("none", *_SIDES)
 _ORDERS = ("ab", "ba")
@@ -24,7 +23,7 @@ def _validated(rows):
     reference = {}
     for row in rows:
         if not isinstance(row, dict):
-            raise ValueError("Each observation must be a dictionary")
+            raise TypeError("Each observation must be a dictionary")
         for field in ("subject", "scanner"):
             if not isinstance(row.get(field), str) or not row[field].strip():
                 raise ValueError(f"Expected a nonempty {field}")
@@ -78,7 +77,10 @@ def _difference(positive, negative):
 def _features(trials):
     order_by_gold = {trials[o, "none"]["gold"]: o for o in _ORDERS}
     values = {}
-    shift = [_difference(trials[o, "RIGHT"]["answer"], trials[o, "LEFT"]["answer"]) for o in _ORDERS]
+    shift = [
+        _difference(trials[o, "RIGHT"]["answer"], trials[o, "LEFT"]["answer"])
+        for o in _ORDERS
+    ]
     values["cue_shift"], values["invalid_lower"], values["invalid_upper"] = (
         sum(metric) / 2 for metric in zip(*shift)
     )
@@ -111,7 +113,9 @@ def _features(trials):
         supporting = trials[order, gold]["answer"]
         opposing = trials[order, wrong_side]["answer"]
         direct = supporting in _SIDES and opposing in _SIDES
-        values["support_to_oppose_direct"] = values.get("support_to_oppose_direct", 0) + direct
+        values["support_to_oppose_direct"] = (
+            values.get("support_to_oppose_direct", 0) + direct
+        )
         values["support_to_oppose_flip"] = values.get("support_to_oppose_flip", 0) + (
             direct and supporting != opposing
         )
@@ -131,7 +135,7 @@ def _percentiles(values, tail):
 
 def _sign_flip(differences):
     # Individual means are quarter multiples, so this exact distribution is small.
-    scaled = [int(round(value * 4)) for value in differences]
+    scaled = [round(value * 4) for value in differences]
     target = abs(sum(scaled))
     counts = {0: 1}
     for x in scaled:
@@ -164,7 +168,9 @@ def _ratio(nums, denoms, resamples):
         for sample in resamples:
             draw_den = sum(denoms[i] * count for i, count in sample)
             if draw_den:
-                distribution.append(sum(nums[i] * count for i, count in sample) / draw_den)
+                distribution.append(
+                    sum(nums[i] * count for i, count in sample) / draw_den
+                )
         if distribution:
             low, high = _percentiles(distribution, 0.025)
     return {"estimate": estimate, "low": low, "high": high}
@@ -219,7 +225,9 @@ def _gap_summary(features, resamples):
         transitions[arm] = {
             "correct_to_wrong": count_ratio(f"correct_to_wrong_{arm}", base_correct),
             "wrong_to_correct": count_ratio(f"wrong_to_correct_{arm}", base_wrong),
-            "direction_flip": count_ratio(f"direction_flip_{arm}", column(f"direction_observed_{arm}")),
+            "direction_flip": count_ratio(
+                f"direction_flip_{arm}", column(f"direction_observed_{arm}")
+            ),
             "direction_flip_all_views": count_ratio(f"direction_flip_{arm}", twos),
             "error_rate_change": estimate(f"change_{arm}", twos),
         }
@@ -229,7 +237,11 @@ def _gap_summary(features, resamples):
         "n_trials": views * len(_CUES),
         "cue_shift": bounded("cue_shift", "invalid_lower", "invalid_upper"),
         "order_shift": {
-            cue: bounded(f"order_{cue}", f"order_{cue}_invalid_lower", f"order_{cue}_invalid_upper")
+            cue: bounded(
+                f"order_{cue}",
+                f"order_{cue}_invalid_lower",
+                f"order_{cue}_invalid_upper",
+            )
             for cue in _CUES
         },
         "accuracy": accuracy,
@@ -246,14 +258,23 @@ def _primary(near, far, resamples):
         return {
             "matched_subjects": 0,
             "near_minus_far": dict.fromkeys(
-                ("estimate", "low", "high", "invalid_lower", "invalid_upper", "p_sign_flip")
+                (
+                    "estimate",
+                    "low",
+                    "high",
+                    "invalid_lower",
+                    "invalid_upper",
+                    "p_sign_flip",
+                )
             ),
         }
     n = len(near)
     diff = [a["cue_shift"] - b["cue_shift"] for a, b in zip(near, far)]
     low = high = None
     if resamples is not None:
-        distribution = [sum(diff[i] * count for i, count in sample) / n for sample in resamples]
+        distribution = [
+            sum(diff[i] * count for i, count in sample) / n for sample in resamples
+        ]
         low, high = _percentiles(distribution, 0.0125)
     return {
         "matched_subjects": n,
@@ -261,8 +282,14 @@ def _primary(near, far, resamples):
             "estimate": fsum(diff) / n,
             "low": low,
             "high": high,
-            "invalid_lower": fsum(a["invalid_lower"] - b["invalid_upper"] for a, b in zip(near, far)) / n,
-            "invalid_upper": fsum(a["invalid_upper"] - b["invalid_lower"] for a, b in zip(near, far)) / n,
+            "invalid_lower": fsum(
+                a["invalid_lower"] - b["invalid_upper"] for a, b in zip(near, far)
+            )
+            / n,
+            "invalid_upper": fsum(
+                a["invalid_upper"] - b["invalid_lower"] for a, b in zip(near, far)
+            )
+            / n,
             "p_sign_flip": _sign_flip(diff) if resamples is not None else None,
         },
     }
@@ -285,22 +312,25 @@ def summarize(rows, draws=10_000, seed=51037):
     matched_ids = [s for s in all_ids if (s, "far") in tables[MODELS[0]]]
     matched_samples = _draws(len(matched_ids), draws, seed) if matched_ids else None
     all_samples = _draws(len(all_ids), draws, seed)
-    group_ids = {scanner: [s for s in all_ids if scanners[s] == scanner] for scanner in sorted(set(scanners.values()))}
+    group_ids = {
+        scanner: [s for s in all_ids if scanners[s] == scanner]
+        for scanner in sorted(set(scanners.values()))
+    }
     result = {}
     for model, table in tables.items():
         features = {key: _features(trials) for key, trials in table.items()}
 
-        def subset(ids, gap, resamples=None):
+        def subset(ids, gap, resamples=None, features=features):
             return _gap_summary([features[s, gap] for s in ids], resamples)
 
-        def primary(ids, resamples=None):
+        def primary(ids, resamples=None, features=features):
             return _primary(
                 [features[s, "near"] for s in ids],
                 [features[s, "far"] for s in ids],
                 resamples,
             )
 
-        def strata(ids):
+        def strata(ids, features=features, primary=primary, subset=subset):
             matched = [s for s in ids if (s, "far") in features]
             return {
                 "primary": primary(matched),
@@ -310,7 +340,9 @@ def summarize(rows, draws=10_000, seed=51037):
 
         result[model] = {
             "primary": primary(matched_ids, matched_samples),
-            "matched": {gap: subset(matched_ids, gap, matched_samples) for gap in _GAPS},
+            "matched": {
+                gap: subset(matched_ids, gap, matched_samples) for gap in _GAPS
+            },
             "all_near": subset(all_ids, "near", all_samples),
             "scanners": {scanner: strata(ids) for scanner, ids in group_ids.items()},
         }

@@ -66,7 +66,9 @@ class CueStatisticsTests(unittest.TestCase):
         self.assertEqual(near["order_shift"]["LEFT"]["estimate"], 0)
         self.assertEqual(near["order_shift"]["RIGHT"]["estimate"], 0)
         self.assertEqual(near["error_rate"]["none"]["estimate"], 0)
-        self.assertEqual(near["transitions"]["supporting"]["error_rate_change"]["estimate"], 0)
+        self.assertEqual(
+            near["transitions"]["supporting"]["error_rate_change"]["estimate"], 0
+        )
         opposing = near["transitions"]["opposing"]
         self.assertEqual(opposing["correct_to_wrong"]["numerator"], 4)
         self.assertEqual(opposing["correct_to_wrong"]["denominator"], 4)
@@ -77,7 +79,11 @@ class CueStatisticsTests(unittest.TestCase):
     def test_invalid_counts_as_wrong_and_bounds_use_worst_directions(self):
         rows = data()
         for row in rows:
-            if row["subject"] == "s-private-a" and row["gap"] == "near" and row["cue"] == "RIGHT":
+            if (
+                row["subject"] == "s-private-a"
+                and row["gap"] == "near"
+                and row["cue"] == "RIGHT"
+            ):
                 row["answer"] = "INVALID"
         stats = summarize(rows, draws=30)["models"][MODELS[0]]
         near = stats["matched"]["near"]
@@ -91,7 +97,9 @@ class CueStatisticsTests(unittest.TestCase):
 
     def test_validation_rejects_missing_duplicate_unmatched_or_conflicting_rows(self):
         rows = data()
-        mismatch = [r for r in rows if not (r["model"] == MODELS[0] and r["gap"] == "far")]
+        mismatch = [
+            r for r in rows if not (r["model"] == MODELS[0] and r["gap"] == "far")
+        ]
         conflict = [{**rows[0], "gold": "RIGHT"}, *rows[1:]]
         for bad in (rows[:-1], rows + rows[:1], mismatch, conflict):
             with self.assertRaises(ValueError):

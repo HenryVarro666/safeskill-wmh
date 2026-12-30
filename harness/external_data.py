@@ -7,13 +7,13 @@ Use --verify for a read-only check after acquisition.
 """
 
 import argparse
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
-from pathlib import Path
 import tempfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from time import sleep
 from urllib.request import urlopen
 

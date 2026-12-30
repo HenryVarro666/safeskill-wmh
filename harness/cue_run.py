@@ -48,23 +48,23 @@ def plan():
         for m in MODELS:
             for cue in CUES:
                 jobs.append(
-                    dict(
-                        model=m,
-                        sha=sh,
-                        image=r["image"],
-                        cue=cue,
-                        key=identity(m, prompt(cue), sh),
-                    )
+                    {
+                        "model": m,
+                        "sha": sh,
+                        "image": r["image"],
+                        "cue": cue,
+                        "key": identity(m, prompt(cue), sh),
+                    }
                 )
     check(len(jobs) == len({j["key"] for j in jobs}) == 2580, "design size")
     random.Random(SEED_ORDER).shuffle(jobs)
-    spec = dict(
-        manifest=MANIFEST,
-        prompts={c: prompt(c) for c in CUES},
-        seed=SEED_ORDER,
-        jobs=jobs,
-        protocol=digest((ROOT / "EVIDENCE.md").read_bytes()),
-    )
+    spec = {
+        "manifest": MANIFEST,
+        "prompts": {c: prompt(c) for c in CUES},
+        "seed": SEED_ORDER,
+        "jobs": jobs,
+        "protocol": digest((ROOT / "EVIDENCE.md").read_bytes()),
+    }
     return spec
 
 

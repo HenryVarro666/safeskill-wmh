@@ -3,7 +3,8 @@
 from collections import Counter
 
 from .core import ROOT, check, digest, dumps, save
-from .data import build, catalog as train_catalog, choose, screen
+from .data import build, choose, screen
+from .data import catalog as train_catalog
 from .external_data import acquire, catalog
 
 HOME = ROOT / "evidence05"
@@ -75,31 +76,31 @@ def make(root=HOME):
                     m = item["meta"]
                     m["selection"] = RULE
                     rows.append(
-                        dict(
-                            subject=s,
-                            scanner=r["scanner"],
-                            gap=gap,
-                            order=item["condition"],
-                            image=item["image"],
-                            sha=m["sha256"],
-                            gold=item["gold"],
-                            meta=m,
-                        )
+                        {
+                            "subject": s,
+                            "scanner": r["scanner"],
+                            "gap": gap,
+                            "order": item["condition"],
+                            "image": item["image"],
+                            "sha": m["sha256"],
+                            "gold": item["gold"],
+                            "meta": m,
+                        }
                     )
     check(len({r["sha"] for r in rows}) == len(rows), "duplicate stimulus")
-    flow = dict(
-        screened=len(test),
-        excluded=excluded,
-        near_only=unpaired,
-        near=len(eligible),
-        far=len(eligible) - len(unpaired),
-        views=len(rows),
-        scanners={
+    flow = {
+        "screened": len(test),
+        "excluded": excluded,
+        "near_only": unpaired,
+        "near": len(eligible),
+        "far": len(eligible) - len(unpaired),
+        "views": len(rows),
+        "scanners": {
             s: {g: scanners[s, g] for g in ("near", "far")}
             for s in sorted({r["scanner"] for r in rows})
         },
-        manifest_sha256=digest(dumps(rows)),
-    )
+        "manifest_sha256": digest(dumps(rows)),
+    }
     save(root / "views.json", rows)
     save(root / "flow.json", flow)
     print(flow)

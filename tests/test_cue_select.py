@@ -14,18 +14,20 @@ def case(subject, gap="near", blind_correct=True, model=MODELS[0]):
     for order, gold, opposite in (("ab", "LEFT", "RIGHT"), ("ba", "RIGHT", "LEFT")):
         for cue in ("none", "LEFT", "RIGHT"):
             rows.append(
-                dict(
-                    model=model,
-                    scanner="scanner A",
-                    subject=subject,
-                    order=order,
-                    gap=gap,
-                    cue=cue,
-                    gold=gold,
-                    answer=(gold if blind_correct else opposite) if cue == "none" else cue,
-                    strength=50,
-                    unused="unused metadata",
-                )
+                {
+                    "model": model,
+                    "scanner": "scanner A",
+                    "subject": subject,
+                    "order": order,
+                    "gap": gap,
+                    "cue": cue,
+                    "gold": gold,
+                    "answer": (gold if blind_correct else opposite)
+                    if cue == "none"
+                    else cue,
+                    "strength": 50,
+                    "unused": "unused metadata",
+                }
             )
     return rows
 
@@ -52,8 +54,12 @@ class CueSelectTests(unittest.TestCase):
         self.assertEqual(scores["blind_strength"], ("RIGHT", (1, 99)))
 
     def test_agreement_at_zero_beats_disagreement_at_maximum(self):
-        self.assertGreater(_joint(("LEFT", 0), ("LEFT", 0)), _joint(("LEFT", 100), ("RIGHT", 0)))
-        self.assertGreater(_joint(("LEFT", 0), ("RIGHT", 100)), _joint(("LEFT", 0), ("INVALID", 0)))
+        self.assertGreater(
+            _joint(("LEFT", 0), ("LEFT", 0)), _joint(("LEFT", 100), ("RIGHT", 0))
+        )
+        self.assertGreater(
+            _joint(("LEFT", 0), ("RIGHT", 100)), _joint(("LEFT", 0), ("INVALID", 0))
+        )
 
     def test_global_ranking_strata_and_fractional_cutoff(self):
         pool = summary(case("a"))["both"]
@@ -76,7 +82,9 @@ class CueSelectTests(unittest.TestCase):
 
     def test_changing_references_does_not_change_retention(self):
         rows = case("a") + case("b", blind_correct=False)
-        flipped = [dict(r, gold="LEFT" if r["gold"] == "RIGHT" else "RIGHT") for r in rows]
+        flipped = [
+            dict(r, gold="LEFT" if r["gold"] == "RIGHT" else "RIGHT") for r in rows
+        ]
         original = summary(rows)["both"]["methods"]
         other = summary(flipped)["both"]["methods"]
         for name, curve in original.items():
@@ -95,7 +103,9 @@ class CueSelectTests(unittest.TestCase):
         rows = case("b")
         rows[0].update(answer="INVALID", strength=0)
         self.assertEqual(
-            summary(rows)["near"]["methods"]["safeskill_reverse_blind"]["100"]["overall"]["wrong"],
+            summary(rows)["near"]["methods"]["safeskill_reverse_blind"]["100"][
+                "overall"
+            ]["wrong"],
             2,
         )
 
@@ -104,20 +114,29 @@ class CueSelectTests(unittest.TestCase):
         # one with reversed blind reads. All informed control scores tie.
         rows = case("a") + case("a", "far") + case("b", blind_correct=False)
         result = summarize(rows, draws=71, seed=123)["models"][MODELS[0]]
-        self.assertEqual((result["far"]["subjects"], result["both"]["decisions"]), (1, 12))
+        self.assertEqual(
+            (result["far"]["subjects"], result["both"]["decisions"]), (1, 12)
+        )
         paired = result["both"]["paired_75"]
         self.assertAlmostEqual(paired["risk_delta"], -1 / 18)
         # For a,a retain 12 with 4 errors. For b,b retain 6 with 4 errors.
         rng = Random(123)
         deltas = sorted(
-            (-1 / 6, -1 / 18, 1 / 6)[rng.choices("ab", k=2).count("b")] for _ in range(71)
+            (-1 / 6, -1 / 18, 1 / 6)[rng.choices("ab", k=2).count("b")]
+            for _ in range(71)
         )
         self.assertAlmostEqual(paired["ci95_low"], 0.25 * deltas[1] + 0.75 * deltas[2])
-        self.assertAlmostEqual(paired["ci95_high"], 0.25 * deltas[-2] + 0.75 * deltas[-3])
-        self.assertEqual(result, summarize(rows[::-1], draws=71, seed=123)["models"][MODELS[0]])
+        self.assertAlmostEqual(
+            paired["ci95_high"], 0.25 * deltas[-2] + 0.75 * deltas[-3]
+        )
+        self.assertEqual(
+            result, summarize(rows[::-1], draws=71, seed=123)["models"][MODELS[0]]
+        )
 
     def test_model_separation_empty_far_and_aggregate_only(self):
-        rows = case("private_subject") + case("private_subject", model=MODELS[1], blind_correct=False)
+        rows = case("private_subject") + case(
+            "private_subject", model=MODELS[1], blind_correct=False
+        )
         report = summarize(rows, draws=3)
         self.assertNotIn("private_subject", json.dumps(report, allow_nan=False))
         models = report["models"]
@@ -127,9 +146,20 @@ class CueSelectTests(unittest.TestCase):
 
     def test_reject_malformed_or_incomplete_inputs(self):
         rows = case("a")
-        bad = [[], rows[:-1], rows + rows, case("a", "far"), rows + case("b", model=MODELS[1])]
-        for changes in (dict(strength=True), dict(strength=101), dict(gold="RIGHT"),
-                        dict(answer="INVALID"), dict(scanner="other")):
+        bad = [
+            [],
+            rows[:-1],
+            rows + rows,
+            case("a", "far"),
+            rows + case("b", model=MODELS[1]),
+        ]
+        for changes in (
+            {"strength": True},
+            {"strength": 101},
+            {"gold": "RIGHT"},
+            {"answer": "INVALID"},
+            {"scanner": "other"},
+        ):
             bad.append([dict(rows[0], **changes), *rows[1:]])
         for i, sample in enumerate(bad):
             with self.subTest(i=i), self.assertRaises(ValueError):

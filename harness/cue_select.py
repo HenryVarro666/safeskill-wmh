@@ -24,11 +24,20 @@ def _index(rows):
         order, cue, scanner = r["order"], r["cue"], r["scanner"]
         gold, answer, strength = r["gold"], r["answer"], r["strength"]
         check(model in MODELS and gap in ("near", "far"), "invalid model or gap")
-        check(all(isinstance(x, str) and x.strip() for x in (subject, scanner)), "bad identity")
+        check(
+            all(isinstance(x, str) and x.strip() for x in (subject, scanner)),
+            "bad identity",
+        )
         check(scanners.setdefault(subject, scanner) == scanner, "scanner mismatch")
         check((order, cue) in _CELLS and gold in ("LEFT", "RIGHT"), "bad view")
-        check(answer in _FLIP and type(strength) is int and 0 <= strength <= 100, "bad reading")
-        check(answer != "INVALID" or strength == 0, "invalid reading requires zero strength")
+        check(
+            answer in _FLIP and type(strength) is int and 0 <= strength <= 100,
+            "bad reading",
+        )
+        check(
+            answer != "INVALID" or strength == 0,
+            "invalid reading requires zero strength",
+        )
         ab_gold = gold if order == "ab" else _FLIP[gold]
         key = subject, gap
         check(labels.setdefault(key, ab_gold) == ab_gold, "inconsistent reference")
@@ -38,7 +47,10 @@ def _index(rows):
     for cases in tables.values():
         check(cases.keys() == labels.keys(), "unmatched models")
         for (subject, _), table in cases.items():
-            check((subject, "near") in cases and table.keys() == _CELLS, "incomplete subject")
+            check(
+                (subject, "near") in cases and table.keys() == _CELLS,
+                "incomplete subject",
+            )
     return tables, labels
 
 
@@ -89,7 +101,9 @@ def _trials(cases, labels, gap):
                 gold = _FLIP[gold]
             for cue in ("LEFT", "RIGHT"):
                 for name, (answer, score) in _rank(table, order, cue).items():
-                    methods[name].append((score, subject, int(answer != gold), cue == gold))
+                    methods[name].append(
+                        (score, subject, int(answer != gold), cue == gold)
+                    )
     return methods
 
 
@@ -198,7 +212,10 @@ def _paired(methods, draws, seed):
 
 def summarize(rows, draws=5000, seed=51371):
     """Pool decisions, including both gaps when available. No participant IDs are exported."""
-    check(type(draws) is int and draws > 0 and type(seed) is int, "invalid bootstrap settings")
+    check(
+        type(draws) is int and draws > 0 and type(seed) is int,
+        "invalid bootstrap settings",
+    )
     tables, labels = _index(rows)
     models = {}
     for model in sorted(tables):
