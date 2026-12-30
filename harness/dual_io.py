@@ -48,9 +48,10 @@ def parse(text):
     return (m[1], int(m[2])) if m else ("INVALID", 0)
 
 
-def image_bytes(image):
-    f = (WORK / image).resolve()
-    check(f.parent == (WORK / "images").resolve() and f.suffix == ".png", "unexpected image path")
+def image_bytes(image, work=None):
+    work = work or WORK
+    f = (work / image).resolve()
+    check(f.parent == (work / "images").resolve() and f.suffix == ".png", "unexpected image path")
     b = f.read_bytes()
     check(b.startswith(b"\x89PNG\r\n\x1a\n"), "expected PNG")
     return b
@@ -70,9 +71,10 @@ def version():
 
 
 @contextmanager
-def lock():
-    HOME.mkdir(exist_ok=True)
-    with (HOME / ".lock").open("a") as f:
+def lock(home=None):
+    home = home or HOME
+    home.mkdir(exist_ok=True)
+    with (home / ".lock").open("a") as f:
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
@@ -82,9 +84,9 @@ def identity(model, text, sha):
     return digest(dumps([model, "medium", digest(text), sha]))
 
 
-def fetch(model, text, sha=None, image=None, live=False):
+def fetch(model, text, sha=None, image=None, live=False, *, home=None, work=None):
     key = identity(model, text, sha)
-    folder = HOME / ("readers" if sha else "editors") / model
+    folder = (home or HOME) / ("readers" if sha else "editors") / model
     dst = folder / (key + ".json")
     marker = dst.with_suffix(".pending")
     check(not marker.exists(), "unresolved " + str(marker))
@@ -92,7 +94,7 @@ def fetch(model, text, sha=None, image=None, live=False):
     created = False
     if not dst.exists():
         check(live, "no cached response " + key)
-        attachment = image_bytes(image) if image else None
+        attachment = image_bytes(image, work) if image else None
         check((digest(attachment) if attachment else None) == sha, "input mismatch")
         folder.mkdir(exist_ok=True, parents=True)
         cli = version()

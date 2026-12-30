@@ -31,3 +31,6 @@
 !/reports/paired_deltas.csv
 !/reports/paired_risk.svg
 !/reports/paired_trajectory.json
+
+!/EVIDENCE.md
+!/reports/reference_gap.json
