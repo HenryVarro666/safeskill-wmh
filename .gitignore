@@ -1,0 +1,25 @@
+# Deny by default. Local archive, scans, drafts, model logs and environments stay private.
+/*
+!/.gitignore
+!/README.md
+!/PROTOCOL.md
+!/DATA.md
+!/requirements-data.txt
+!/harness/
+!/tests/
+!/reports/
+/harness/*
+!/harness/*.py
+!/harness/*.html.in
+!/harness/catalog.json
+/tests/*
+!/tests/test_*.py
+/reports/*
+!/reports/RESULTS.md
+!/reports/results.json
+!/reports/policies.json
+!/reports/trajectory.json
+!/reports/counts.csv
+**/__pycache__/
+**/*.pyc
+.DS_Store

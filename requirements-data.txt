@@ -1,0 +1,4 @@
+# Only to re-check pixels or reconstruct numeric transformations. No ML dependencies.
+numpy==2.5.5
+nibabel==5.5.0
+Pillow==13.0.0
