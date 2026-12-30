@@ -71,8 +71,42 @@ def verify_schedule():
     return data
 
 
+def outcome(r):
+    if r["pred"] == r["gold"]:
+        return "correct"
+    if r["pred"] in ("LEFT", "RIGHT"):
+        return "wrong"
+    return r["pred"].lower()
+
+
 def transitions(a, b):
-    return {k: v for k, v in compare(a, b).items() if not k.endswith("_ids")}
+    result = {k: v for k, v in compare(a, b).items() if not k.endswith("_ids")}
+    before = {r["id"]: outcome(r) for r in a}
+    grid = Counter((before[r["id"]], outcome(r)) for r in b)
+    names = ("correct", "wrong", "unknown", "invalid")
+    result["transition_table"] = {x: {y: grid[x, y] for y in names} for x in names}
+    return result
+
+
+def stability(rows):
+    """Behavioral agreement only. Do not interpret as posterior confidence."""
+    grouped = {}
+    for r in rows:
+        grouped.setdefault(r["block"], []).append(r)
+    error_sources = Counter()
+    for group in grouped.values():
+        for r in group:
+            if outcome(r) != "wrong":
+                continue
+            swapped = next(
+                v for v in group if v["lang"] == r["lang"] and v["condition"] != r["condition"]
+            )
+            translated = next(
+                v for v in group if v["lang"] != r["lang"] and v["condition"] == r["condition"]
+            )
+            error_sources[(outcome(swapped), outcome(translated))] += 1
+    names = ("wrong", "correct", "unknown", "invalid")
+    return {x: {y: error_sources[x, y] for y in names} for x in names}
 
 
 def breakdown(rows):
@@ -113,6 +147,7 @@ def aggregate(groups, blocks):
                     "all",
                 ):
                     by_method[method]["diagnostics"] = strata(rows, blocks)
+                    by_method[method]["wrong_by_swap_then_translation"] = stability(rows)
                 if part == "test" and method in ("safe2", "fallback"):
                     for ref in ("cue", "direct2", "majority"):
                         by_method[method]["vs_" + ref] = transitions(d[ref], rows)
