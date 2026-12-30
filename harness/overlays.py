@@ -5,25 +5,29 @@ annotations and outputs are local review material.
 """
 
 import argparse
-from collections import defaultdict
 import hashlib
-from io import BytesIO
-from itertools import product
 import json
 import math
+from collections import defaultdict
+from io import BytesIO
+from itertools import product
 from pathlib import Path
 
 import nibabel as nib
 import numpy as np
 from PIL import Image
 
-
 PROJECT = Path(__file__).resolve().parents[1]
 PANEL = 384
 SIDE_FIELDS = ("z", "pixels", "mm2")
 SOURCE_FIELDS = (
-    "flair_source", "mask_source", "flair_sha1", "mask_sha1", "shape",
-    "pixel_mm2", "window_positive_p005_p997",
+    "flair_source",
+    "mask_source",
+    "flair_sha1",
+    "mask_sha1",
+    "shape",
+    "pixel_mm2",
+    "window_positive_p005_p997",
 )
 
 
@@ -51,11 +55,14 @@ def ordered_rows(block):
             raise ValueError(f"Language variants disagree in {row['block']}")
     ab_meta, ba_meta = ab["meta"], ba["meta"]
     geometry_fields = ("corner_error_mm", "corner_limit_mm", "max_index_error_voxels")
-    if (ab["source"] != ba["source"]
-            or any(ab_meta.get(key) != ba_meta.get(key) for key in (*SOURCE_FIELDS, *geometry_fields))):
+    if ab["source"] != ba["source"] or any(
+        ab_meta.get(key) != ba_meta.get(key) for key in (*SOURCE_FIELDS, *geometry_fields)
+    ):
         raise ValueError(f"Source volume changes between orders in {ab['block']}")
     for side, opposite in (("left", "right"), ("right", "left")):
-        if any(ab_meta[f"{side}_{field}"] != ba_meta[f"{opposite}_{field}"] for field in SIDE_FIELDS):
+        if any(
+            ab_meta[f"{side}_{field}"] != ba_meta[f"{opposite}_{field}"] for field in SIDE_FIELDS
+        ):
             raise ValueError(f"Panels do not reverse in {ab['block']}")
     if ab_meta["left_z"] >= ab_meta["right_z"]:
         raise ValueError(f"Expected ascending axial indices in AB for {ab['block']}")
@@ -79,13 +86,17 @@ def render_panels(meta, raw_dirs):
     flair = load_volume(meta, "flair", raw_dirs)
     mask = load_volume(meta, "mask", raw_dirs)
     for vol in (flair, mask):
-        if (len(vol.shape) != 3 or list(vol.shape) != meta["shape"]
-                or nib.aff2axcodes(vol.affine) != ("R", "A", "S")
-                or vol.header.get_xyzt_units()[0] != "mm"):
+        if (
+            len(vol.shape) != 3
+            or list(vol.shape) != meta["shape"]
+            or nib.aff2axcodes(vol.affine) != ("R", "A", "S")
+            or vol.header.get_xyzt_units()[0] != "mm"
+        ):
             raise ValueError("Source geometry differs from manifest")
     corners = list(product(*[(0, n - 1) for n in flair.shape]))
-    delta = (nib.affines.apply_affine(flair.affine, corners)
-             - nib.affines.apply_affine(mask.affine, corners))
+    delta = nib.affines.apply_affine(flair.affine, corners) - nib.affines.apply_affine(
+        mask.affine, corners
+    )
     corner_error = float(np.linalg.norm(delta, axis=1).max())
     if not math.isclose(corner_error, meta["corner_error_mm"], rel_tol=1e-8, abs_tol=1e-8):
         raise ValueError("World-space corner error differs from manifest")
@@ -94,12 +105,17 @@ def render_panels(meta, raw_dirs):
         raise ValueError(f"FLAIR and annotation corners disagree by at least {corner_limit} mm")
     if "max_index_error_voxels" in meta:
         index_error = max(
-            float(np.abs(nib.affines.apply_affine(
-                np.linalg.solve(target.affine, source.affine), corners
-            ) - corners).max())
+            float(
+                np.abs(
+                    nib.affines.apply_affine(np.linalg.solve(target.affine, source.affine), corners)
+                    - corners
+                ).max()
+            )
             for source, target in ((flair, mask), (mask, flair))
         )
-        if not math.isclose(index_error, meta["max_index_error_voxels"], rel_tol=1e-8, abs_tol=1e-8):
+        if not math.isclose(
+            index_error, meta["max_index_error_voxels"], rel_tol=1e-8, abs_tol=1e-8
+        ):
             raise ValueError("Voxel-space corner error differs from manifest")
         if not index_error < 0.5:
             raise ValueError("FLAIR and annotation differ by at least half a voxel along one axis")
@@ -136,9 +152,9 @@ def render_panels(meta, raw_dirs):
             raise ValueError(f"Label-1 area differs on slice {z}")
 
         alpha = Image.new("L", (PANEL, PANEL))
-        alpha.paste(Image.fromarray(np.uint8(wmh) * 144).resize(
-            size, Image.Resampling.NEAREST
-        ), offset)
+        alpha.paste(
+            Image.fromarray(np.uint8(wmh) * 144).resize(size, Image.Resampling.NEAREST), offset
+        )
         if set(np.unique(np.asarray(alpha))) != {0, 144}:
             raise ValueError(f"Empty or interpolated annotation on slice {z}")
         overlay = Image.new("RGBA", alpha.size, (255, 0, 0, 0))
@@ -146,9 +162,12 @@ def render_panels(meta, raw_dirs):
 
         gray = np.clip((intensities[:, :, z].T[::-1] - lo) / (hi - lo), 0, 1)
         panel = Image.new("L", alpha.size)
-        panel.paste(Image.fromarray(np.rint(255 * gray).astype("uint8")).resize(
-            size, Image.Resampling.LANCZOS
-        ), offset)
+        panel.paste(
+            Image.fromarray(np.rint(255 * gray).astype("uint8")).resize(
+                size, Image.Resampling.LANCZOS
+            ),
+            offset,
+        )
         panels[z] = panel, overlay
     return panels
 
@@ -175,7 +194,11 @@ def render_order(row, panels, dataset):
         display.paste(panel, (x, 0))
         overlay.paste(mask, (x, 0))
     with Image.open(image_path) as frozen:
-        if (frozen.mode, frozen.size, frozen.tobytes()) != (display.mode, display.size, display.tobytes()):
+        if (frozen.mode, frozen.size, frozen.tobytes()) != (
+            display.mode,
+            display.size,
+            display.tobytes(),
+        ):
             raise ValueError(f"Re-rendered FLAIR pixels differ: {image_path}")
     return image_path.name, overlay
 
@@ -201,7 +224,9 @@ def build(dataset, raw_dirs, subjects, reference_dir=None):
             if legacy_path is not None and legacy_path.is_file():
                 with Image.open(legacy_path) as legacy:
                     if (legacy.mode, legacy.size, legacy.tobytes()) != (
-                        overlay.mode, overlay.size, overlay.tobytes()
+                        overlay.mode,
+                        overlay.size,
+                        overlay.tobytes(),
                     ):
                         raise ValueError(f"Legacy overlay pixels differ: {legacy_path}")
                 legacy_matches += 1
@@ -231,15 +256,21 @@ def build(dataset, raw_dirs, subjects, reference_dir=None):
     print(f"Verified {4 * len(blocks)} items and wrote {len(overlays)} overlays.")
     if reference_dir is not None:
         print(f"Matched {legacy_matches} legacy overlays pixel for pixel.")
-    print(f"Display rasterization changes or ties the area order in {order_changes} ordered panel pairs.")
+    print(
+        f"Display rasterization changes or ties the area order in {order_changes} ordered panel pairs."
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=PROJECT / "wmh60")
-    parser.add_argument("--raw-dir", type=Path, action="append", help="Additional local volume directory")
+    parser.add_argument(
+        "--raw-dir", type=Path, action="append", help="Additional local volume directory"
+    )
     parser.add_argument("--subjects", type=int, default=60)
-    parser.add_argument("--reference-dir", type=Path, help="Compare existing reference PNGs pixel for pixel")
+    parser.add_argument(
+        "--reference-dir", type=Path, help="Compare existing reference PNGs pixel for pixel"
+    )
     args = parser.parse_args()
     raw_dirs = [
         args.dataset / "raw",

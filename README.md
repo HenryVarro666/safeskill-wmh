@@ -1,0 +1,76 @@
+# SafeSkill WMH
+
+**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. A reader returns `LEFT`, `RIGHT`, or `UNKNOWN`. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+
+[Results](reports/RESULTS.md) · [Study protocol](PROTOCOL.md) · [Data and attribution](DATA.md) · [Aggregate counts](reports/counts.csv) · [Exact policies](reports/policies.json)
+
+![Coverage and outcomes by method](reports/outcomes.svg)
+
+## Evaluation
+
+The 60 participants come from the [WMH Challenge training release](https://doi.org/10.34894/AECRSD). An earlier pilot exposed 24 participants. We reuse its baseline outputs, split these participants into 12 for development and 12 for validation, and reserve the 36 additional participants for the final comparison. Four related views per participant cover both orders and two languages. Use the patient, not the individual view, as the unit of inference.
+
+| Approach | What changes | Reader calls for one prediction |
+|---|---|---:|
+| Generic | Original policy permits UNKNOWN | 1 |
+| Cue | Strengthen the abstention instruction | 1 |
+| Direct | Two rounds of free-form prompt editing | 1 |
+| SafeSkill RSI | Two rounds of structured, failure-driven skill editing | 1 |
+| Swap agreement | Align reversed panels and require agreement | 2 |
+| Majority / unanimity | Normalize four predictions and require three or four votes | 4 |
+| SafeSkill fallback | Trust concordant baseline and revised predictions, otherwise use baseline majority | Up to 5 |
+| Defer | Abstain on every item | 0 |
+
+Multi-view rules reuse recorded decisions. One four-view block yields four correlated predictions under each rule. For a full block, the fallback uses eight recorded predictions. It is a separate compute condition. Costs in the table exclude development and prompt editing.
+
+### What RSI changes
+
+Here RSI means an iterative policy revision loop. An Astra editor receives aggregate development outcomes from both readers, including wrong choices in both orders and cases that keep choosing the same screen position. It revises the instruction, the readers are evaluated again on the same development participants, then the editor sees the new errors for its own arm. Direct and SafeSkill share the initial feedback and the same editor budget. SafeSkill adds explicit triggers, priorities and a regression check. The editor can only return text. No model weights, inference code, cohort membership or references are edited. The final policies are locked before validation and held-out use.
+
+We report coverage, error among answered items, full-cohort correctness, mistakes turned into correct answers, mistakes deferred, and correct answers lost. Utility uses an illustrative payoff of +1 for a correct side, −2 for a wrong or invalid answer, and 0 for abstention. An always-defer reader has undefined conditional risk. Safety and clinical benefit cannot be inferred from this pilot.
+
+## Try it
+
+The published [results JSON](reports/results.json), [counts table](reports/counts.csv), and [revision trace](reports/trajectory.json) can be inspected without data or model access. The code uses Python 3.12+. Start with the offline unit tests.
+
+```sh
+python3 -B -m harness.audit
+python3 -B -m unittest discover -s tests -v
+python3 -B -m harness.run
+```
+
+For a new research workspace, review [data terms](DATA.md) first. Only the preparation step needs imaging dependencies. The following commands fetch public training files and create private local inputs. They do not run models.
+
+```sh
+python3 -m venv wmh60/.venv
+wmh60/.venv/bin/python -m pip install -r requirements-data.txt
+wmh60/.venv/bin/python -m harness.data --fetch
+wmh60/.venv/bin/python -m harness.overlays
+wmh60/.venv/bin/python -m harness.observers --fetch
+wmh60/.venv/bin/python -m harness.diagnostics
+```
+
+### Optional hosted run
+
+This opt-in step sends images to OpenAI through an authenticated Codex CLI on a POSIX host with access to `gpt-6.3-astra` and `gpt-6.2-sol`. It uses the configured hosted account and may consume substantial quota. A fresh run schedules 1,728 reader requests and four editor requests. The study reused 192 previously verified replies. No weights or inference server are needed locally. A new hosted run can produce a different revision path.
+
+```sh
+python3 -B -m harness.run --send-to-codex
+```
+
+Without the explicit send option the runner only shows cache counts. The optional `--import-previous` flag requires a matching historical archive outside this public repository. Requests with verified local replies are skipped. A stale `.pending` marker means the remote state was uncertain. Inspect the original request and local record before taking any recovery action. The runner never silently retries an unresolved request.
+
+### Offline analysis from a completed private run
+
+```sh
+python3 -B -m harness.analyze
+python3 -B -m harness.analyze --verify
+```
+
+The first command writes the review page and tables once. The second rebuilds them in memory and checks byte identity. Neither contacts a model. The review page embeds unmarked pairs and toggleable annotations and supports side swaps, method and error filters.
+
+## Related work
+
+The uncertainty control is motivated by [work on ambiguous visual inputs](https://arxiv.org/abs/2505.11804). The text revision loop is related to [optimization by prompting](https://arxiv.org/abs/2309.03409). The agreement rules are inspired by [self-consistency](https://arxiv.org/abs/2203.11171), but here diversity comes from reversing the panels and translating the question. These are task-specific comparators, not reproductions of those papers' results.
+
+**Research use only.** The data belong to their respective contributors. See [Kuijf et al. 2022, DataverseNL V1](https://doi.org/10.34894/AECRSD) and [the challenge paper](https://doi.org/10.1109/TMI.2019.2905770). No scans, patient-level outcomes or private inference logs are distributed in this repository.

@@ -19,7 +19,6 @@ errors removed, corrected, and baseline correct answers lost are retained.
 import math
 import random
 
-
 _LANGUAGES = ("en", "zh")
 _ORDERS = ("ab", "ba")
 _CELLS = {(lang, order) for lang in _LANGUAGES for order in _ORDERS}
@@ -36,7 +35,7 @@ def _validate(rows):
     blocks = {}
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
-            raise ValueError(f"Record {index} must be a dict")
+            raise TypeError(f"Record {index} must be a dict")
         for field in ("id", "block"):
             if not isinstance(row.get(field), str) or not row[field].strip():
                 raise ValueError(f"Record {index} needs a nonempty string {field}")
@@ -110,9 +109,7 @@ def summarize(rows):
         "always_higher_slice_blocks": 0,
     }
     for block in blocks.values():
-        result["all_correct_blocks"] += all(
-            row["pred"] == row["gold"] for row in block.values()
-        )
+        result["all_correct_blocks"] += all(row["pred"] == row["gold"] for row in block.values())
         higher_slice_choices = sum(
             row["pred"] == _HIGH_SIDE[row["condition"]] for row in block.values()
         )
@@ -124,9 +121,7 @@ def summarize(rows):
             outcomes = _outcome(ab), _outcome(ba)
             result["both_correct_order_pairs"] += outcomes == ("correct", "correct")
             result["both_wrong_order_pairs"] += outcomes == ("wrong", "wrong")
-            result["fixed_side_order_pairs"] += (
-                ab["pred"] in _SIDES and ab["pred"] == ba["pred"]
-            )
+            result["fixed_side_order_pairs"] += ab["pred"] in _SIDES and ab["pred"] == ba["pred"]
         for order in _ORDERS:
             en, zh = (block[lang, order]["pred"] for lang in _LANGUAGES)
             result["answered_language_pairs"] += en in _SIDES and zh in _SIDES
@@ -141,9 +136,7 @@ def summarize(rows):
         ("higher_slice_choices", answered),
         ("always_higher_slice_blocks", n_blocks),
     ):
-        result[f"{count_field}_rate"] = (
-            result[count_field] / denominator if denominator else None
-        )
+        result[f"{count_field}_rate"] = result[count_field] / denominator if denominator else None
     answered_pairs = result["answered_language_pairs"]
     result["agree_answered_language_pairs_rate"] = (
         result["agree_language_pairs"] / answered_pairs if answered_pairs else None
@@ -164,9 +157,7 @@ def _percentile(ordered_values, probability):
     lower = math.floor(position)
     upper = math.ceil(position)
     weight = position - lower
-    return ordered_values[lower] + weight * (
-        ordered_values[upper] - ordered_values[lower]
-    )
+    return ordered_values[lower] + weight * (ordered_values[upper] - ordered_values[lower])
 
 
 def compare(a, b):

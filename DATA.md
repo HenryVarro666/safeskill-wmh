@@ -1,0 +1,33 @@
+# Data provenance and boundaries
+
+This project uses the training portion of Kuijf et al. (2022), [Data of the White Matter Hyperintensity (WMH) Segmentation Challenge, V1](https://doi.org/10.34894/AECRSD), DataverseNL. The [dataset landing page](https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/AECRSD) provides the access conditions and the [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license. Consult those terms before use. The [challenge paper](https://doi.org/10.1109/TMI.2019.2905770) describes the underlying segmentation task. This repository evaluates a new pairwise task. It does not claim results on the official test set.
+
+No scans, annotations, individual replies, case-level outcome tables or rendered review pages are included here. The public catalog lists the release's training-file identifiers and published checksums. Use the data only within your permissions. The optional live path sends individual research PNGs to a hosted provider. Keep restricted or identifiable data out of that path.
+
+## Selection and display
+
+1. Resolve the three centers from the public V1 release. Verify file checksums. Load the 60 preprocessed FLAIR volumes and primary masks, as well as the additional O3 and O4 annotations for sensitivity analyses. Reorient to RAS. Check dimensions, units, geometry and finite pixel values. The [release guide](https://dataverse.nl/api/access/datafile/326371) describes label 1 as WMH in the primary masks. Other labels do not enter the area calculation.
+2. Compute native axial area as the label-1 pixel count times the magnitude of the cross product of the in-plane affine vectors. Ignore the scaled image when scoring. Enumerate same-person pairs with both areas at least 10 mm², a difference of at least two native pixels, and a relative difference up to 15% of the larger area.
+3. The first eight numerical training IDs at each center form the historical cohort. Preserve that group's selection. Optimize the other 12 per center separately. Within each cohort, minimize the imbalance in which anatomical level has larger area, maximize the sum of the smaller areas, prefer central slices, then break ties deterministically. This favors cases with appreciable lesions. Masks define the task, so it cannot estimate performance on an unscreened cohort.
+4. Display both slices using the same within-volume intensity window and physical scale. Each panel is centered on a 384 × 384 canvas. Concatenate two panels. The model sees just the image, question and policy. It does not receive the annotated overlay, subject ID, area, slice index or feedback. Use both orders and both languages in independent sessions.
+5. For the review page only, render the primary mask in red via nearest-neighbor interpolation. On four pairs this changes the visual ordering of colored pixel counts. The stored reference is always computed on native pixels. The report includes a sensitivity check omitting these pairs.
+6. In two of the 36 new cases, maximum corner disagreement exceeds the historical 0.01 mm tolerance. For the extension we require less than 0.2 mm at all corners **and** less than 0.5 voxel in each index coordinate under the forward and inverse transforms. The maximum absolute deviations for those two scans are approximately 0.145 and 0.015 voxel. The nearest index remains the same. No mask was resampled for scoring.
+
+## Extra annotations
+
+For each selected pair, use the same axial indices in the two extra masks and derive the larger side by native label-1 area. Keep all three directions separately. These are calculated comparisons of human markings, not people answering the displayed question. Across 60 pairs, both extra directions match the primary reference on 22, one matches on 25, and neither matches on 13. No extra comparison is tied. These differences are especially relevant because selected areas were deliberately close under the primary mask. O3 and O4 never determine the prompt, selected pair, policy edit or primary outcome.
+
+## Local artifacts
+
+| Directory under `wmh60/` | Contents |
+|---|---|
+| `raw/`, `observers/` | Checksum-verified numeric inputs and dataset metadata |
+| `images/`, `overlays/` | Unmarked input pairs and separate review layers |
+| `items.jsonl`, `screening.json` | Selection details and bilingual items |
+| `observer_checks.json`, `diagnostics.json` | Native reference comparisons and diagnostic strata |
+| `plans/`, `edits/` | Frozen prompts, request hashes, editor inputs and revised skills |
+| `results/` | One client record per direct prediction |
+| `private/` | Derived row-level results for offline inspection |
+| `aggregate/` | Candidate public aggregates, reviewed separately before publication |
+
+The repository uses an allowlist for public files. Check staged content before publishing. Keep all clinical data outside public paths.

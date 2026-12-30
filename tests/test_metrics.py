@@ -77,8 +77,7 @@ class MetricsTests(unittest.TestCase):
     def test_validates_ids_cells_and_paired_gold(self):
         valid = block("a")
         swapped_gold = [
-            {**row, "gold": "LEFT" if row["gold"] == "RIGHT" else "RIGHT"}
-            for row in valid
+            {**row, "gold": "LEFT" if row["gold"] == "RIGHT" else "RIGHT"} for row in valid
         ]
         with self.assertRaisesRegex(ValueError, "identical request IDs"):
             compare(valid, block("b"))

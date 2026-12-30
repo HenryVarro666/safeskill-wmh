@@ -2,7 +2,6 @@
 
 from collections import Counter
 
-
 _SIDES = ("LEFT", "RIGHT")
 _SWAP = {"LEFT": "RIGHT", "RIGHT": "LEFT", "UNKNOWN": "UNKNOWN", "INVALID": "INVALID"}
 _CELLS = {(lang, condition) for lang in ("en", "zh") for condition in ("ab", "ba")}
@@ -18,7 +17,7 @@ def _validate(rows):
     group = None
     for row in rows:
         if not isinstance(row, dict):
-            raise ValueError("Prediction records must be dictionaries")
+            raise TypeError("Prediction records must be dictionaries")
         for key in ("id", "block", "split", "model"):
             if not isinstance(row.get(key), str) or not row[key].strip():
                 raise ValueError(f"Prediction records require a nonempty {key}")
@@ -72,10 +71,7 @@ def derive(baseline, safe):
     unanimity = {}
     same_language = {}
     for block_id, block in blocks.items():
-        votes = {
-            cell: _orient(row["pred"], cell[1])
-            for cell, row in block.items()
-        }
+        votes = {cell: _orient(row["pred"], cell[1]) for cell, row in block.items()}
         counts = Counter(votes.values())
         majority[block_id] = next((side for side in _SIDES if counts[side] >= 3), "UNKNOWN")
         unanimity[block_id] = next((side for side in _SIDES if counts[side] == 4), "UNKNOWN")
@@ -93,7 +89,9 @@ def derive(baseline, safe):
             "swap": _orient(same_language[block_id, row["lang"]], condition),
             "majority": majority_pred,
             "unanimity": _orient(unanimity[block_id], condition),
-            "fallback": base_pred if base_pred in _SIDES and base_pred == safe_pred else majority_pred,
+            "fallback": base_pred
+            if base_pred in _SIDES and base_pred == safe_pred
+            else majority_pred,
             "defer": "UNKNOWN",
         }
         for method, pred in predictions.items():
