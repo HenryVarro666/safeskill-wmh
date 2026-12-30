@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Text shifts and selective error by model</title>
+<desc id="desc">Net rightward change when the preliminary reading changes from left to right, near minus far. The second panel shows error with a blind check minus error with an informed check at 75 percent coverage.</desc>
+<rect width="100%" height="100%" fill="#f9fbfc"/>
+<g font-family="Arial, sans-serif">
+<text x="28" y="32" font-size="21" font-weight="700" text-anchor="start" fill="#18334a">A    Does the suggestion matter more for close pairs?</text>
+<text x="28" y="58" font-size="16" font-weight="400" text-anchor="start" fill="#4b6070">Net shift toward the suggested side, near minus far  ·  107 participants  ·  97.5% intervals</text>
+<path d="M152 78L152 169" stroke="#dae2e7" stroke-width="1"/>
+<text x="152" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">−20</text>
+<path d="M281 78L281 169" stroke="#dae2e7" stroke-width="1"/>
+<text x="281" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">−10</text>
+<path d="M410 78L410 169" stroke="#82909b" stroke-width="2"/>
+<text x="410" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">0</text>
+<path d="M539 78L539 169" stroke="#dae2e7" stroke-width="1"/>
+<text x="539" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">10</text>
+<path d="M668 78L668 169" stroke="#dae2e7" stroke-width="1"/>
+<text x="668" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">20</text>
+<text x="724" y="89" font-size="15" font-weight="400" text-anchor="start" fill="#4b6070">Difference in percentage points</text>
+<text x="30" y="111" font-size="18" font-weight="700" text-anchor="start" fill="#006c69">Astra</text>
+<path d="M247.243 105L446.168 105" stroke="#006c69" stroke-width="3"/>
+<path d="M247.243 99L247.243 111" stroke="#006c69" stroke-width="2"/>
+<path d="M446.168 99L446.168 111" stroke="#006c69" stroke-width="2"/>
+<circle cx="343.692" cy="105" r="7" fill="#006c69"/>
+<text x="724" y="117" font-size="17" font-weight="700" text-anchor="start" fill="#006c69">−5.14</text>
+<text x="802" y="117" font-size="16" font-weight="400" text-anchor="start" fill="#18334a">[−12.62, +2.80]</text>
+<text x="30" y="153" font-size="18" font-weight="700" text-anchor="start" fill="#994b16">Sol</text>
+<path d="M422.056 147L617.967 147" stroke="#994b16" stroke-width="3"/>
+<path d="M422.056 141L422.056 153" stroke="#994b16" stroke-width="2"/>
+<path d="M617.967 141L617.967 153" stroke="#994b16" stroke-width="2"/>
+<rect x="515.519" y="141" width="12" height="12" fill="#994b16"/>
+<text x="724" y="159" font-size="17" font-weight="700" text-anchor="start" fill="#994b16">+8.64</text>
+<text x="802" y="159" font-size="16" font-weight="400" text-anchor="start" fill="#18334a">[+0.93, +16.12]</text>
+<text x="28" y="221" font-size="15" font-weight="400" text-anchor="start" fill="#4b6070">Positive values mean greater net movement toward the suggestion on close pairs.</text>
+<text x="28" y="272" font-size="21" font-weight="700" text-anchor="start" fill="#18334a">B    Does hiding the suggestion from the verifier reduce error?</text>
+<text x="28" y="298" font-size="16" font-weight="400" text-anchor="start" fill="#4b6070">Error among retained answers, blind minus informed check  ·  645 of 860 decisions  ·  95% intervals</text>
+<path d="M152 318L152 409" stroke="#dae2e7" stroke-width="1"/>
+<text x="152" y="430" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">−4</text>
+<path d="M281 318L281 409" stroke="#dae2e7" stroke-width="1"/>
+<text x="281" y="430" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">−2</text>
+<path d="M410 318L410 409" stroke="#82909b" stroke-width="2"/>
+<text x="410" y="430" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">0</text>
+<path d="M539 318L539 409" stroke="#dae2e7" stroke-width="1"/>
+<text x="539" y="430" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">2</text>
+<path d="M668 318L668 409" stroke="#dae2e7" stroke-width="1"/>
+<text x="668" y="430" font-size="14" font-weight="400" text-anchor="middle" fill="#4b6070">4</text>
+<text x="724" y="329" font-size="15" font-weight="400" text-anchor="start" fill="#4b6070">Difference in percentage points</text>
+<text x="30" y="351" font-size="18" font-weight="700" text-anchor="start" fill="#006c69">Astra</text>
+<path d="M290.173 345L537.266 345" stroke="#006c69" stroke-width="3"/>
+<path d="M290.173 339L290.173 351" stroke="#006c69" stroke-width="2"/>
+<path d="M537.266 339L537.266 351" stroke="#006c69" stroke-width="2"/>
+<circle cx="430" cy="345" r="7" fill="#006c69"/>
+<text x="724" y="357" font-size="17" font-weight="700" text-anchor="start" fill="#006c69">+0.31</text>
+<text x="802" y="357" font-size="16" font-weight="400" text-anchor="start" fill="#18334a">[−1.86, +1.97]</text>
+<text x="30" y="393" font-size="18" font-weight="700" text-anchor="start" fill="#994b16">Sol</text>
+<path d="M194.612 387L436.071 387" stroke="#994b16" stroke-width="3"/>
+<path d="M194.612 381L194.612 393" stroke="#994b16" stroke-width="2"/>
+<path d="M436.071 381L436.071 393" stroke="#994b16" stroke-width="2"/>
+<rect x="278.695" y="381" width="12" height="12" fill="#994b16"/>
+<text x="724" y="399" font-size="17" font-weight="700" text-anchor="start" fill="#994b16">−1.94</text>
+<text x="802" y="399" font-size="16" font-weight="400" text-anchor="start" fill="#18334a">[−3.34, +0.40]</text>
+<text x="28" y="461" font-size="15" font-weight="400" text-anchor="start" fill="#4b6070">Negative values favor the blind check. Both policies keep the initial informed choice.</text>
+<path d="M26 239L974 239" stroke="#bccbd6" stroke-width="1"/>
+</g></svg>

@@ -39,7 +39,7 @@ details p{margin-top:6px}
 #empty{text-align:center;padding:40px 0}
 #notice{color:#8e4d07;margin-bottom:8px}
 @media(max-width:980px){main{padding:14px;max-width:800px}#cases{grid-template-columns:100%}#count{width:100%}}
-@media(max-width:530px){article{padding:10px}h1{font-size:21px}td,th,td b,td small,th small{font-size:12px}#jump{flex:1}}
+@media(max-width:530px){article{padding:10px}h1{font-size:21px}td,th,td b,td small,th small{font-size:12px}#jump{flex:1 0 100px;min-width:100px}}
 </style>
 <main>
 <header><h1>研究 05 · 初步读片意见与方向选择</h1><small>WMH 面积比较　/　离线研究复核，请勿公开分享</small></header>

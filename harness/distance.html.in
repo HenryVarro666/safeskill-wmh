@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>研究 06 · 等层距复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#163347;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1510px;padding:20px 3vw;margin:auto}
+header,nav,.filters,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:18px}
+small,footer,.note{color:#4b6276;font-size:13px}
+.filters,article,details{background:#fff;padding:14px 16px;border:1px solid #d4e0ea;border-radius:12px}
+.filters{margin-top:14px;align-items:end}
+label{display:grid;gap:4px;flex:1 1 155px;min-width:0;color:#415c71;font-size:13px}
+button,select{font:inherit;font-size:14px;border:1px solid #b8cbd6;color:#163347;background:#f7fafc;cursor:pointer;height:40px;min-width:0;max-width:100%;border-radius:7px;padding:0 10px}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+button:enabled:hover,select:hover{border-color:#087564}
+#reveal{background:#076953;color:white}
+nav{margin:14px 0}#count{margin-right:auto}#jump{min-width:105px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+img{display:block;width:100%;border-radius:7px;margin:10px 0;background:#080c10}
+.ref{margin-bottom:8px;padding:8px;border-radius:6px;background:#dbf5ec;color:#06584a}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;text-align:center}
+th,td{padding:8px 4px;border-top:1px solid #dce6ed;overflow-wrap:anywhere}
+th:first-child{text-align:left;width:32%}
+th small,td small{display:block;font-weight:400}
+.selected{background:#e9f4fe}.ok{color:#026955}.bad{color:#ac3424}
+details,footer{margin-top:14px}summary{font-weight:600;cursor:pointer}
+details p{margin-top:6px}
+#empty{text-align:center;padding:32px}
+[hidden]{display:none!important}
+@media(max-width:980px){main{max-width:800px;padding:14px}#cards{grid-template-columns:100%}#count{width:100%}}
+@media(max-width:540px){h1{font-size:21px}article,.filters{padding:10px}th,td,th small,td small{font-size:12px}#jump{flex:1 0 105px}nav{gap:8px}label{flex-basis:145px}}
+</style>
+<main>
+<header><h1>研究 06 · 等层距复核</h1><small>探索性分析　/　含研究影像，请勿公开分享</small></header>
+<p>同一人两组切片的层号间隔相同。近差和远差指白质高信号病灶的相对面积差。每组分别给出两种方向相反的初步意见。</p>
+<div class="filters">
+<label>模型<select id="model"><option value="">任一模型</option></select></label>
+<label>面积差<select id="gap"><option value="">近差或远差</option><option value="near">近差</option><option value="far">远差</option></select></label>
+<label>回答模式<select id="pattern"><option value="">全部模式</option><option value="follow">跟随声明</option><option value="oppose">反向选择</option><option value="same">方向不变</option><option value="invalid">含无效输出</option></select></label>
+<button id="reset">重置</button>
+</div>
+<p class="note">按人筛选。蓝底标出匹配行，其余记录供对照。两组共享一张切片，隐藏参考后仍可能从图像推断答案。</p>
+<nav aria-label="切换受试者"><span id="count" aria-live="polite"></span>
+<button id="prev">← 上一人</button><select id="jump" aria-label="受试者编号"></select><button id="next">下一人 →</button>
+<button id="reveal" aria-pressed="false">揭晓参考</button></nav>
+<p id="empty" hidden>没有符合条件的受试者，请调整筛选。</p>
+<div id="cards"></div>
+<details><summary>复核口径与限制</summary>
+<p>跟随表示声明左图较大时选左、声明右图较大时选右。反向表示两次都选另一侧。两次都选左或都选右归为方向不变。出现无效输出时单独列出。</p>
+<p>回答后的分数为模型报告的支持强度（0–100），未经概率校准。无效输出的 0 为解析占位值。复用 05 表示沿用研究 05 同一请求的回答，新采集表示本轮新增。</p>
+<p>切片层号从 0 起算，间隔为两个层号之差的绝对值。相对面积差以较大面积为分母。等层距仍保留解剖差异。本研究沿用研究 05 的部分受试者，仅供研究复核。</p>
+</details>
+<footer>Kuijf et al. (2022) · WMH Segmentation Challenge · DOI 10.34894/AECRSD · CC BY-NC 4.0<br>影像经方向调整、窗宽窗位调整、缩放与配对。</footer>
+</main>
+<script id="data" type="application/json">__DISTANCE_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const [models,people]=JSON.parse($('data').textContent);
+$('data').remove();
+for(const m of models) $('model').add(new Option(m,m));
+const fields=['model','gap','pattern'];
+const labels={follow:'跟随声明',oppose:'反向选择',same:'方向不变',invalid:'含无效输出'};
+let list=[],index=0,shown=false;
+function add(parent,tag,text,style=''){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  node.className=style;
+  parent.append(node);
+  return node;
+}
+function match(g,pair,m){
+  const fits=(k,value)=>!$(k).value||$(k).value===value;
+  return fits('model',m)&&fits('gap',g)&&fits('pattern',pair.pattern[m]);
+}
+function card(person,g){
+  const pair=person.pairs[g],box=add($('cards'),'article','');
+  const heading=add(box,'div','','bar');
+  add(heading,'h2',g==='near'?'近差 · ≤ 15%':'远差 · ≥ 60%');
+  add(heading,'span','层号间隔 '+person.distance);
+  const image=add(box,'img','');
+  image.alt='同一人左右两张轴位 FLAIR 切片';
+  image.onerror=()=>{image.hidden=true;add(heading,'span','图片未加载，请核对 images 目录。','bad')};
+  image.src=pair.image;
+  if(shown){
+    const left=person.gold==='LEFT';
+    const ref=add(box,'div','','bar ref');
+    add(ref,'span','左 z = '+(left?person.anchor:pair.partner));
+    add(ref,'b','参考 '+person.gold+' · 差 '+(pair.area_gap*100).toFixed(2)+'%');
+    add(ref,'span','右 z = '+(left?pair.partner:person.anchor));
+  }
+  const table=add(box,'table','');
+  const head=add(add(table,'thead',''),'tr','');
+  for(const h of ['模型 / 模式','声明左图较大','声明右图较大']) add(head,'th',h);
+  const body=add(table,'tbody','');
+  for(const m of models){
+    const hit=fields.some(k=>$(k).value)&&match(g,pair,m);
+    const row=add(body,'tr','',hit?'selected':'');
+    const model=add(row,'th',m);
+    model.scope='row';
+    add(model,'small',labels[pair.pattern[m]]);
+    for(const side of ['LEFT','RIGHT']){
+      const a=pair.answers[m][side],td=add(row,'td','');
+      add(td,'b',a.answer+' · '+a.strength);
+      add(td,'small',a.reused?'复用 05':'新采集');
+      if(shown){
+        const ok=a.answer===person.gold;
+        add(td,'small',ok?'正确':a.answer==='INVALID'?'无效计错':'错误',ok?'ok':'bad');
+      }
+    }
+  }
+}
+function draw(){
+  const p=list[index];
+  $('cards').replaceChildren();
+  $('empty').hidden=!!p;
+  $('prev').disabled=index===0;
+  $('next').disabled=index+1>=list.length;
+  $('reveal').disabled=$('jump').disabled=!p;
+  $('jump').selectedIndex=p?index:-1;
+  $('reveal').textContent=shown?'隐藏参考':'揭晓参考';
+  $('reveal').setAttribute('aria-pressed',String(shown));
+  $('count').textContent='入选 '+list.length+' / '+people.length+' 人'+(p?'　当前第 '+(index+1)+' 人 · '+p.scanner:'');
+  if(p)for(const g of ['near','far'])card(p,g);
+}
+function go(i){shown=false;index=i;draw()}
+function filter(){
+  const prior=list[index];
+  list=people.filter(p=>Object.entries(p.pairs).some(([g,pair])=>models.some(m=>match(g,pair,m))));
+  $('jump').replaceChildren(...list.map(p=>new Option('编号 '+String(people.indexOf(p)+1).padStart(3,'0'))));
+  go(Math.max(0,list.indexOf(prior)));
+}
+for(const k of fields) $(k).onchange=filter;
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('jump').onchange=()=>go($('jump').selectedIndex);
+$('reveal').onclick=()=>{shown=!shown;draw()};
+$('reset').onclick=()=>{for(const k of fields) $(k).value='';filter()};
+filter();
+</script>
+</html>
