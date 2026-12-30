@@ -8,7 +8,7 @@
 
 ## Evaluation
 
-The 60 participants come from the [WMH Challenge training release](https://doi.org/10.34894/AECRSD). An earlier pilot exposed 24 participants. We reuse its baseline outputs, split these participants into 12 for development and 12 for validation, and reserve the 36 additional participants for the final comparison. Four related views per participant cover both orders and two languages. Use the patient, not the individual view, as the unit of inference.
+The 60 participants come from the [WMH Challenge training release](https://doi.org/10.34894/AECRSD). An earlier pilot exposed 24 participants. We reuse its baseline outputs, split these participants into 12 for development and 12 for validation, and reserve the 36 additional participants for the final comparison. Four related views per participant cover both orders and two languages. The participant is the unit of inference.
 
 | Approach | What changes | Reader calls for one prediction |
 |---|---|---:|
@@ -49,6 +49,7 @@ wmh60/.venv/bin/python -m harness.data --fetch
 wmh60/.venv/bin/python -m harness.overlays
 wmh60/.venv/bin/python -m harness.observers --fetch
 wmh60/.venv/bin/python -m harness.diagnostics
+wmh60/.venv/bin/python -m harness.salience
 ```
 
 ### Optional hosted run
@@ -66,9 +67,11 @@ Without the explicit send option the runner only shows cache counts. The optiona
 ```sh
 python3 -B -m harness.analyze
 python3 -B -m harness.analyze --verify
+python3 -B -m harness.explain
+python3 -B -m harness.explain --verify
 ```
 
-The first command writes the review page and tables once. The second rebuilds them in memory and checks byte identity. Neither contacts a model. The review page embeds unmarked pairs and toggleable annotations and supports side swaps, method and error filters.
+Each module writes its outputs once. Verification rebuilds them in memory and checks byte identity. The analysis and post-hoc comparisons run offline. The review page embeds unmarked pairs and toggleable annotations and supports side swaps, method and error filters. The optional imaging tests run in the data environment and are skipped when its dependencies are absent.
 
 ## Related work
 

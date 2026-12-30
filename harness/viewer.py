@@ -23,6 +23,8 @@ def render(items, rows, root) -> str:
         a["block"]: a for a in json.loads((root / "observer_checks.json").read_text())["subjects"]
     }
     flags = json.loads((root / "diagnostics.json").read_text())
+    proxy_path = root / "private" / "salience.json"
+    proxies = json.loads(proxy_path.read_text()) if proxy_path.is_file() else {}
     fields = ("left_z", "right_z", "left_mm2", "right_mm2", "gap")
     for item in items:
         key = item["id"]
@@ -46,6 +48,12 @@ def render(items, rows, root) -> str:
             q["observers"][obs] = pair if q["condition"] == "ab" else pair[::-1]
         q["stratum"] = flags[q["block"]]["annotation"]
         q["display_flip"] = flags[q["block"]]["display_flip"]
+        if proxies:
+            side_map = {"LEFT": "RIGHT", "RIGHT": "LEFT", "TIE": "TIE"}
+            q["proxies"] = {
+                k: v if q["condition"] == "ab" else side_map[v]
+                for k, v in proxies[q["block"]].items()
+            }
         questions[key] = q
 
     seen = set()

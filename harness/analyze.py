@@ -40,6 +40,14 @@ LOCAL = WORK / "private"
 def verify_schedule():
     freeze()
     data = items()
+    check(
+        all(
+            r["meta"]["left_z"] != r["meta"]["right_z"]
+            and (r["condition"] == "ab") == (r["meta"]["left_z"] < r["meta"]["right_z"])
+            for r in data
+        ),
+        "unexpected anatomical order",
+    )
     check(len({r["source"] for r in data}) == 60, "duplicate subject")
     check(
         Counter((r["split"], r["meta"]["site"]) for r in data)
@@ -127,6 +135,26 @@ def confusion(rows):
     }
 
 
+def by_level(rows):
+    """Post-hoc error breakdown by the anatomical location of the larger mask."""
+    summary = {}
+    for level in ("higher", "lower"):
+        group = [
+            r
+            for r in rows
+            if ((r["condition"] == "ab") == (r["gold"] == "RIGHT")) == (level == "higher")
+        ]
+        if not group:
+            summary[level] = None
+            continue
+        s = summarize(group)
+        summary[level] = {
+            k: s[k]
+            for k in ("n_blocks", "correct", "wrong", "unknown", "invalid", "higher_slice_choices")
+        }
+    return summary
+
+
 def aggregate(groups, blocks, calibration):
     result = {}
     decisions = []
@@ -141,7 +169,11 @@ def aggregate(groups, blocks, calibration):
                     d[name] = vote(d, name, spec["minimum"])
             by_method = {}
             for method, rows in d.items():
-                by_method[method] = {"scores": breakdown(rows), "confusion": confusion(rows)}
+                by_method[method] = {
+                    "scores": breakdown(rows),
+                    "confusion": confusion(rows),
+                    "by_level": by_level(rows),
+                }
                 if part != "all":
                     decisions.extend(rows)
                 if method != "baseline" and part == "test":

@@ -44,3 +44,10 @@ After seeing the 12-person validation results but before inspecting any held-out
 Each reader and method uses a separate validation-only threshold. At least half the validation items must receive a directional decision. Among qualifying thresholds, maximize the primary illustrative utility, break ties by higher coverage and then by lower threshold. If none qualify, use the lowest threshold and explicitly report that validation coverage missed the floor. Freeze the table before looking at held-out predictions. UNKNOWN and invalid replies contribute no directional vote. Never assume that votes on related views are independent or calibrated. A higher score cannot be attributed exclusively to the prompt or the skill.
 
 For this run the same-input vote floor was 3/3 on both models. The twelve-vote floors were 9/12 for Astra and 8/12 for Sol. These are logged before reading held-out scores. Recomputing the policy trajectory on a future backend may produce different floors.
+
+## Retrospective diagnostics
+
+After inspecting the completed baseline and cue comparisons, we added two descriptive checks. Both revision paths and voting thresholds had already been frozen. Neither check affects decisions or enters the editor.
+
+1. In each primary label-1 mask on the original axial plane, measure the area of the largest 8-connected component, count such components and average unwindowed FLAIR intensity within the entire mask. Classify each pair according to whether the larger feature value is on the same side as the larger total area, the opposite side or tied. Compare the original baseline's errors among answered items within each stratum. These proxies can covary with slice position, contrast, area gap and annotation ambiguity. They give no direct access to what a reader attended to.
+2. Check whether the higher axial level has larger area. This is balanced for the original 24 together and for the 36 new subjects. The development and validation subsets have opposite imbalances (10/12 and 2/12 higher, respectively). Check performance in both strata. Reversing the image panels balances screen position but leaves anatomical level unchanged.

@@ -55,7 +55,7 @@ td b{font:600 14px ui-monospace,monospace}
 <label>左右顺序<select id="condition"><option value="">两种顺序</option><option value="ab">A 左 · B 右</option><option value="ba">B 左 · A 右</option></select></label>
 <label>模型<select id="model"><option value="">任一模型</option></select></label>
 <label>方法<select id="method"><option value="">任一方法</option></select></label>
-<label>结果<select id="result"><option value="">全部结果</option><option value="wrong">答错且未弃答</option><option value="unknown">UNKNOWN 弃答</option><option value="fix">纠正基线错误</option><option value="break">基线正确变答错</option><option value="invalid">INVALID 无效</option><option value="right">答对</option></select></label>
+<label>结果<select id="result"><option value="">全部结果</option><option value="wrong">答错且未弃答</option><option value="unknown">UNKNOWN 弃答</option><option value="fix">纠正基线错误</option><option value="withheld">基线错误转弃答</option><option value="lost">基线正确转弃答</option><option value="break">基线正确变答错</option><option value="invalid">INVALID 无效</option><option value="right">答对</option></select></label>
 <button id="reset">重置</button>
 </div>
 <nav aria-label="题目导航">
@@ -72,6 +72,7 @@ td b{font:600 14px ui-monospace,monospace}
 <div class="bar"><strong id="gold"></strong><span id="gap"></span></div>
 <p class="note">相对差 = 面积差绝对值 ÷ 较大面积。z 为切片索引。面积按原始标注计算。下方 O3 和 O4 为额外标注，不参与选片和模型决策。</p>
 <div id="rest" class="reading"></div><div class="bar"><b id="o" style="font-size:14px"></b><button id="flip">查看左右互换</button></div>
+<p class="note" id="proxies"></p>
 <p class="note" id="warning" style="color:#914c16"></p>
 </article>
 <aside>
@@ -116,6 +117,8 @@ function change(q,r){
   const base=q.rows.find(b=>b.model===r.model && b.method==='baseline');
   if(!base) return '';
   if(status(q,base)==='wrong' && status(q,r)==='right') return 'fix';
+  if(status(q,base)==='wrong' && status(q,r)==='unknown') return 'withheld';
+  if(status(q,base)==='right' && status(q,r)==='unknown') return 'lost';
   if(status(q,base)==='right' && status(q,r)==='wrong') return 'break';
   return '';
 }
@@ -169,6 +172,8 @@ function show(){
   }
   $('o').textContent={all_agree:'三套标注的面积排序一致',one_opposite:'一套额外标注与主参考相反',both_opposite:'两套额外标注均与主参考相反',any_tie:'有标注面积相等'}[q.stratum];
   $('warning').textContent=q.display_flip?'本例叠层缩放后的像素面积顺序发生变化。请以原始面积为准。':'';
+  const p=q.proxies;
+  $('proxies').textContent=p?'按主标注事后计算，最大单块面积较大侧为 '+p.largest+'，连通块较多侧为 '+p.count+'，平均信号较高侧为 '+p.brightness+'。TIE 表示相等。这些数值未提供给模型。':'';
   $('flip').onclick=()=>{
     const other=items.find(x=>x.block===q.block&&x.lang===q.lang&&x.condition!==q.condition);
     if(!list.includes(other)){for(const k of filters) $(k).value='';filter()}

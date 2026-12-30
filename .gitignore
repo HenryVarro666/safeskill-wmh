@@ -19,6 +19,7 @@
 !/reports/results.json
 !/reports/policies.json
 !/reports/trajectory.json
+!/reports/proxies.json
 !/reports/counts.csv
 **/__pycache__/
 **/*.pyc
