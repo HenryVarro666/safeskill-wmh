@@ -195,7 +195,7 @@ function show(){
       if(['model','method','result'].some(k=>$(k).value)&&hit(q,r)) td.className='focus';
       const state=status(q,r);
       add(td,'b',r.pred,state);
-      add(td,'small',({fix:'纠错',break:'由对变错'})[change(q,r)]||
+      add(td,'small',({fix:'纠错',break:'由对变错',withheld:'由错转弃答',lost:'由对转弃答'})[change(q,r)]||
         ({right:'正确',wrong:'答错',invalid:'无效',unknown:'弃答'})[state],state);
       if(mixed) add(td,'small',kind(r));
     }
@@ -207,8 +207,13 @@ $('mask').onchange=()=>{$('overlay').hidden=!$('mask').checked||$('mask').disabl
 $('prev').onclick=()=>{index--;show()};
 $('next').onclick=()=>{index++;show()};
 $('reset').onclick=()=>{for(const k of filters) $(k).value='';list=[];index=0;$('mask').checked=false;filter()};
-$('split').value='test';filter();
-const linked=items.find(x=>x.id===location.hash.slice(1));
-if(linked){$('split').value=linked.split;filter();index=list.indexOf(linked);show()}
+function openItem(){
+  const linked=items.find(x=>x.id===location.hash.slice(1));
+  for(const k of filters) $(k).value='';
+  $('split').value=linked?.split||'test';filter();
+  if(linked){index=list.indexOf(linked);show()}
+}
+window.addEventListener('hashchange',openItem);
+openItem();
 </script>
 </html>
