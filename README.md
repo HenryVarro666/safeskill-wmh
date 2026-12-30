@@ -2,9 +2,23 @@
 
 **When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. A reader returns `LEFT`, `RIGHT`, or `UNKNOWN`. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
 
+## Experiment 04 · Which answers should be withheld?
+
+[Matched-coverage report](reports/RSI_RESULTS.md) · [Protocol and commands](RSI.md) · [Editing trajectory](reports/paired_trajectory.json) · [Risk by coverage](reports/paired_risk.csv) · [Paired differences](reports/paired_deltas.csv)
+
+Astra and Sol each ran three rounds of prompt and skill editing. One call proposes a side. Another checks the reversed image without seeing the first judgment. The selector can keep the proposed side or return UNKNOWN. Both edited candidates failed the validation guard, so the final strategy rolled back to the original two-stage prompts for each reader.
+
+At 75% coverage the rejected candidates each made 26 errors among 54 retained decisions. The initial versions made 27.5 expected errors for Astra and 27 for Sol. Both paired intervals for the change include zero. The evaluation reused the previous 36 participants and their English views. It is exploratory.
+
+![Paired error rates at fixed coverage](reports/paired_risk.svg)
+
+Run `python3 -B -m harness.dual_audit` to check the published tables, selection, rollback and chart offline. Private artifacts stay outside Git.
+
+## Experiment 03 · Bilingual baseline and joint revision
+
 [Results](reports/RESULTS.md) · [Study protocol](PROTOCOL.md) · [Data and attribution](DATA.md) · [Aggregate counts](reports/counts.csv) · [Exact policies](reports/policies.json)
 
-**Main result** · In 480 baseline judgments the readers chose a wrong side 204 times and abstained only three times. On 36 held-out participants the two-round skill gave Sol six more correct answers with zero abstentions. Astra lost nine correct answers. Neither reader showed a clear advantage over free-form editing. [See paired intervals and error transitions](reports/RESULTS.md).
+**Earlier result** · In 480 baseline judgments the readers chose a wrong side 204 times and abstained only three times. On 36 held-out participants the two-round skill gave Sol six more correct answers with zero abstentions. Astra lost nine correct answers. Neither reader showed a clear advantage over free-form editing. [See paired intervals and error transitions](reports/RESULTS.md).
 
 ![Coverage and outcomes by method](reports/outcomes.svg)
 

@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="732" viewBox="0 0 1060 732" role="img" aria-labelledby="title desc">
+<title id="title">Risk at matched coverage by model</title>
+<desc id="desc">Two panels compare error rates when methods answer the same number of questions. The highlighted column marks 54 of 72 answered. A table compares risks at that coverage and lists methods whose full curves coincide.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1060" height="732" rx="0" fill="#f0f4f8" stroke="none"/>
+<text x="28" y="42" font-size="30" fill="#183149" font-weight="700" text-anchor="start">Risk at matched coverage</text>
+<text x="28" y="70" font-size="16" fill="#435d70" font-weight="400" text-anchor="start">Risk = fraction of directional answers that are wrong.</text>
+<rect x="24" y="92" width="494" height="359" rx="10" fill="#ffffff" stroke="#d1dce5"/>
+<text x="44" y="125" font-size="22" fill="#183149" font-weight="700" text-anchor="start">gpt-6.3-astra</text>
+<rect x="275.5" y="148" width="28" height="246" rx="0" fill="#e0f2ee" stroke="none"/>
+<line x1="85.0" y1="394.0" x2="494.0" y2="394.0" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="75" y="399.0" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">0%</text>
+<line x1="85.0" y1="344.8" x2="494.0" y2="344.8" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="75" y="349.8" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">16%</text>
+<line x1="85.0" y1="295.6" x2="494.0" y2="295.6" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="75" y="300.6" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">32%</text>
+<line x1="85.0" y1="246.4" x2="494.0" y2="246.4" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="75" y="251.4" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">48%</text>
+<line x1="85.0" y1="197.2" x2="494.0" y2="197.2" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="75" y="202.2" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">64%</text>
+<line x1="85.0" y1="148.0" x2="494.0" y2="148.0" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="75" y="153.0" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">80%</text>
+<line x1="85.0" y1="394" x2="85.0" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="85.0" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">50%</text>
+<line x1="221.33" y1="394" x2="221.33" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="221.33" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">67%</text>
+<line x1="289.5" y1="394" x2="289.5" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="289.5" y="417" font-size="14" fill="#136c62" font-weight="700" text-anchor="middle">75%</text>
+<line x1="357.67" y1="394" x2="357.67" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="357.67" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">83%</text>
+<line x1="494.0" y1="394" x2="494.0" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="494.0" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">100%</text>
+<text x="289" y="438" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">Coverage</text>
+<line x1="85.0" y1="265.88" x2="221.33" y2="238.11" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="221.33" y1="238.11" x2="289.5" y2="237.4" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="289.5" y1="237.4" x2="357.67" y2="235.12" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="357.67" y1="235.12" x2="494.0" y2="240.25" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="85.0" y1="248.79" x2="221.33" y2="241.85" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="221.33" y1="241.85" x2="289.5" y2="245.94" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="289.5" y1="245.94" x2="357.67" y2="244.09" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="357.67" y1="244.09" x2="494.0" y2="244.52" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="85.0" y1="248.79" x2="221.33" y2="240.25" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="221.33" y1="240.25" x2="289.5" y2="242.15" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="289.5" y1="242.15" x2="357.67" y2="235.12" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="357.67" y1="235.12" x2="494.0" y2="240.25" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="85.0" y1="240.25" x2="221.33" y2="240.25" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="221.33" y1="240.25" x2="289.5" y2="240.25" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="289.5" y1="240.25" x2="357.67" y2="240.25" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="357.67" y1="240.25" x2="494.0" y2="240.25" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="85.0" y1="238.08" x2="221.33" y2="238.08" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<line x1="221.33" y1="238.08" x2="289.5" y2="238.08" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<line x1="289.5" y1="238.08" x2="357.67" y2="238.08" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<g><title>36/72 answered, 41.7% risk: seed, guarded</title>
+<circle cx="85.0" cy="265.88" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 50.7% risk: seed, guarded</title>
+<circle cx="221.33" cy="238.11" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 50.9% risk: seed, guarded</title>
+<rect x="285.5" y="233.4" width="8" height="8" rx="1" fill="#ffffff" stroke="#183149"/>
+</g>
+<g><title>60/72 answered, 51.7% risk: seed, guarded, self</title>
+<circle cx="357.67" cy="235.12" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>72/72 answered, 50.0% risk: seed, guarded, self, swap</title>
+<circle cx="494.0" cy="240.25" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>36/72 answered, 47.2% risk: challenger, self</title>
+<circle cx="85.0" cy="248.79" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 49.5% risk: challenger</title>
+<circle cx="221.33" cy="241.85" r="3" fill="#945b0c" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 48.1% risk: challenger</title>
+<rect x="285.5" y="241.94" width="8" height="8" rx="1" fill="#ffffff" stroke="#945b0c"/>
+</g>
+<g><title>60/72 answered, 48.8% risk: challenger</title>
+<circle cx="357.67" cy="244.09" r="3" fill="#945b0c" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>72/72 answered, 48.6% risk: challenger</title>
+<circle cx="494.0" cy="244.52" r="3" fill="#945b0c" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 50.0% risk: self, swap</title>
+<circle cx="221.33" cy="240.25" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 49.4% risk: self</title>
+<rect x="285.5" y="238.15" width="8" height="8" rx="1" fill="#ffffff" stroke="#684298"/>
+</g>
+<g><title>36/72 answered, 50.0% risk: swap</title>
+<circle cx="85.0" cy="240.25" r="3" fill="#245bb0" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 50.0% risk: swap</title>
+<rect x="285.5" y="236.25" width="8" height="8" rx="1" fill="#ffffff" stroke="#245bb0"/>
+</g>
+<g><title>60/72 answered, 50.0% risk: swap</title>
+<circle cx="357.67" cy="240.25" r="3" fill="#245bb0" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>36/72 answered, 50.7% risk: old_safe2</title>
+<circle cx="85.0" cy="238.08" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 50.7% risk: old_safe2</title>
+<circle cx="221.33" cy="238.08" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 50.7% risk: old_safe2</title>
+<rect x="285.5" y="234.08" width="8" height="8" rx="1" fill="#ffffff" stroke="#a84742"/>
+</g>
+<g><title>60/72 answered, 50.7% risk: old_safe2</title>
+<circle cx="357.67" cy="238.08" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<rect x="542" y="92" width="494" height="359" rx="10" fill="#ffffff" stroke="#d1dce5"/>
+<text x="562" y="125" font-size="22" fill="#183149" font-weight="700" text-anchor="start">gpt-6.2-sol</text>
+<rect x="793.5" y="148" width="28" height="246" rx="0" fill="#e0f2ee" stroke="none"/>
+<line x1="603.0" y1="394.0" x2="1012.0" y2="394.0" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="593" y="399.0" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">0%</text>
+<line x1="603.0" y1="344.8" x2="1012.0" y2="344.8" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="593" y="349.8" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">16%</text>
+<line x1="603.0" y1="295.6" x2="1012.0" y2="295.6" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="593" y="300.6" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">32%</text>
+<line x1="603.0" y1="246.4" x2="1012.0" y2="246.4" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="593" y="251.4" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">48%</text>
+<line x1="603.0" y1="197.2" x2="1012.0" y2="197.2" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="593" y="202.2" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">64%</text>
+<line x1="603.0" y1="148.0" x2="1012.0" y2="148.0" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="593" y="153.0" font-size="14" fill="#435d70" font-weight="400" text-anchor="end">80%</text>
+<line x1="603.0" y1="394" x2="603.0" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="603.0" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">50%</text>
+<line x1="739.33" y1="394" x2="739.33" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="739.33" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">67%</text>
+<line x1="807.5" y1="394" x2="807.5" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="807.5" y="417" font-size="14" fill="#136c62" font-weight="700" text-anchor="middle">75%</text>
+<line x1="875.67" y1="394" x2="875.67" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="875.67" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">83%</text>
+<line x1="1012.0" y1="394" x2="1012.0" y2="398" stroke="#879dae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1012.0" y="417" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">100%</text>
+<text x="807" y="438" font-size="14" fill="#435d70" font-weight="400" text-anchor="middle">Coverage</text>
+<line x1="603.0" y1="240.25" x2="739.33" y2="244.52" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="739.33" y1="244.52" x2="807.5" y2="240.25" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="807.5" y1="240.25" x2="875.67" y2="250.5" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="875.67" y1="250.5" x2="1012.0" y2="244.52" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="603.0" y1="201.81" x2="739.33" y2="233.84" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="739.33" y1="233.84" x2="807.5" y2="245.94" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="807.5" y1="245.94" x2="875.67" y2="250.5" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="875.67" y1="250.5" x2="1012.0" y2="235.98" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<line x1="603.0" y1="229.15" x2="739.33" y2="246.66" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="739.33" y1="246.66" x2="807.5" y2="248.79" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="807.5" y1="248.79" x2="875.67" y2="250.5" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="875.67" y1="250.5" x2="1012.0" y2="244.52" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<line x1="603.0" y1="245.55" x2="739.33" y2="245.55" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="739.33" y1="245.55" x2="807.5" y2="245.55" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="807.5" y1="245.55" x2="875.67" y2="245.38" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="875.67" y1="245.38" x2="1012.0" y2="244.52" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<line x1="603.0" y1="265.88" x2="739.33" y2="265.88" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<line x1="739.33" y1="265.88" x2="807.5" y2="265.88" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<line x1="807.5" y1="265.88" x2="875.67" y2="265.88" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<line x1="875.67" y1="265.88" x2="1012.0" y2="265.88" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<g><title>36/72 answered, 50.0% risk: seed, guarded</title>
+<circle cx="603.0" cy="240.25" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 48.6% risk: seed, guarded</title>
+<circle cx="739.33" cy="244.52" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 50.0% risk: seed, guarded</title>
+<rect x="803.5" y="236.25" width="8" height="8" rx="1" fill="#ffffff" stroke="#183149"/>
+</g>
+<g><title>60/72 answered, 46.7% risk: seed, guarded, challenger, self</title>
+<circle cx="875.67" cy="250.5" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>72/72 answered, 48.6% risk: seed, guarded, self, swap</title>
+<circle cx="1012.0" cy="244.52" r="3" fill="#183149" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>36/72 answered, 62.5% risk: challenger</title>
+<circle cx="603.0" cy="201.81" r="3" fill="#945b0c" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 52.1% risk: challenger</title>
+<circle cx="739.33" cy="233.84" r="3" fill="#945b0c" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 48.1% risk: challenger</title>
+<rect x="803.5" y="241.94" width="8" height="8" rx="1" fill="#ffffff" stroke="#945b0c"/>
+</g>
+<g><title>72/72 answered, 51.4% risk: challenger</title>
+<circle cx="1012.0" cy="235.98" r="3" fill="#945b0c" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>36/72 answered, 53.6% risk: self</title>
+<circle cx="603.0" cy="229.15" r="3" fill="#684298" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 47.9% risk: self</title>
+<circle cx="739.33" cy="246.66" r="3" fill="#684298" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 47.2% risk: self</title>
+<rect x="803.5" y="244.79" width="8" height="8" rx="1" fill="#ffffff" stroke="#684298"/>
+</g>
+<g><title>36/72 answered, 48.3% risk: swap</title>
+<circle cx="603.0" cy="245.55" r="3" fill="#245bb0" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 48.3% risk: swap</title>
+<circle cx="739.33" cy="245.55" r="3" fill="#245bb0" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 48.3% risk: swap</title>
+<rect x="803.5" y="241.55" width="8" height="8" rx="1" fill="#ffffff" stroke="#245bb0"/>
+</g>
+<g><title>60/72 answered, 48.3% risk: swap</title>
+<circle cx="875.67" cy="245.38" r="3" fill="#245bb0" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>36/72 answered, 41.7% risk: old_safe2</title>
+<circle cx="603.0" cy="265.88" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>48/72 answered, 41.7% risk: old_safe2</title>
+<circle cx="739.33" cy="265.88" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>54/72 answered, 41.7% risk: old_safe2</title>
+<rect x="803.5" y="261.88" width="8" height="8" rx="1" fill="#ffffff" stroke="#a84742"/>
+</g>
+<g><title>60/72 answered, 41.7% risk: old_safe2</title>
+<circle cx="875.67" cy="265.88" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<g><title>72/72 answered, 41.7% risk: old_safe2</title>
+<circle cx="1012.0" cy="265.88" r="3" fill="#a84742" stroke="#ffffff" stroke-width="1"/>
+</g>
+<rect x="24" y="466" width="1012" height="240" rx="10" fill="#ffffff" stroke="#d1dce5"/>
+<text x="44" y="497" font-size="21" fill="#183149" font-weight="700" text-anchor="start">Risk at 75% coverage</text>
+<text x="296" y="497" font-size="15" fill="#435d70" font-weight="400" text-anchor="start">54 of 72 questions answered</text>
+<text x="727" y="497" font-size="16" fill="#183149" font-weight="700" text-anchor="end">gpt-6.3-astra</text>
+<text x="992" y="497" font-size="16" fill="#183149" font-weight="700" text-anchor="end">gpt-6.2-sol</text>
+<line x1="44" y1="509" x2="1016" y2="509" stroke="#d4dfe8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="45" y1="525" x2="78" y2="525" stroke="#44546a" stroke-width="2.5" stroke-dasharray="9 4" stroke-linecap="round"/>
+<text x="89" y="530" font-size="15" fill="#183149" font-weight="400" text-anchor="start">seed  /  Initial two-stage</text>
+<text x="727" y="530" font-size="15" fill="#183149" font-weight="400" text-anchor="end">50.9%</text>
+<text x="992" y="530" font-size="15" fill="#183149" font-weight="400" text-anchor="end">50.0%</text>
+<line x1="45" y1="548" x2="78" y2="548" stroke="#945b0c" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+<text x="89" y="553" font-size="15" fill="#183149" font-weight="400" text-anchor="start">challenger  /  Dev-selected challenger</text>
+<text x="727" y="553" font-size="15" fill="#183149" font-weight="400" text-anchor="end">48.1%</text>
+<text x="992" y="553" font-size="15" fill="#183149" font-weight="400" text-anchor="end">48.1%</text>
+<line x1="45" y1="571" x2="78" y2="571" stroke="#136c62" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="89" y="576" font-size="15" fill="#183149" font-weight="400" text-anchor="start">guarded  /  After validation guard</text>
+<text x="727" y="576" font-size="15" fill="#183149" font-weight="400" text-anchor="end">50.9%</text>
+<text x="992" y="576" font-size="15" fill="#183149" font-weight="400" text-anchor="end">50.0%</text>
+<line x1="45" y1="594" x2="78" y2="594" stroke="#684298" stroke-width="2.5" stroke-dasharray="10 4 2 4" stroke-linecap="round"/>
+<text x="89" y="599" font-size="15" fill="#183149" font-weight="400" text-anchor="start">self  /  Same guarded vision, self rating</text>
+<text x="727" y="599" font-size="15" fill="#183149" font-weight="400" text-anchor="end">49.4%</text>
+<text x="992" y="599" font-size="15" fill="#183149" font-weight="400" text-anchor="end">47.2%</text>
+<line x1="45" y1="617" x2="78" y2="617" stroke="#245bb0" stroke-width="2.5" stroke-dasharray="12 5" stroke-linecap="round"/>
+<text x="89" y="622" font-size="15" fill="#183149" font-weight="400" text-anchor="start">swap  /  Same guarded vision, reverse check</text>
+<text x="727" y="622" font-size="15" fill="#183149" font-weight="400" text-anchor="end">50.0%</text>
+<text x="992" y="622" font-size="15" fill="#183149" font-weight="400" text-anchor="end">48.3%</text>
+<line x1="45" y1="640" x2="78" y2="640" stroke="#a84742" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<text x="89" y="645" font-size="15" fill="#183149" font-weight="400" text-anchor="start">old_safe2  /  Prior skill</text>
+<text x="727" y="645" font-size="15" fill="#183149" font-weight="400" text-anchor="end">50.7%</text>
+<text x="992" y="645" font-size="15" fill="#183149" font-weight="400" text-anchor="end">41.7%</text>
+<text x="44" y="670" font-size="14" fill="#435d70" font-weight="400" text-anchor="start">Overlapping curves for gpt-6.3-astra: seed = guarded</text>
+<text x="44" y="690" font-size="14" fill="#435d70" font-weight="400" text-anchor="start">Overlapping curves for gpt-6.2-sol: seed = guarded</text>
+</g>
+</svg>
