@@ -259,7 +259,8 @@ def select(get):
         gates.append(
             (errors if errors is not None else 25, sum(r if r is not None else 2 for r in other), j)
         )
-    g = min(gates)[-1]
+    # Collapse machine differences between mathematically identical fractional ties.
+    g = min(gates, key=lambda t: (round(t[0], 12), round(t[1], 12), t[2]))[-1]
     return {
         "vision": v,
         "check": g,
