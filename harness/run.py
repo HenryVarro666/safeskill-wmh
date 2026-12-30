@@ -3,6 +3,7 @@
 import argparse
 import fcntl
 
+from .calibrate import POLICIES, thresholds
 from .core import (
     MODELS,
     PREVIOUS,
@@ -15,7 +16,7 @@ from .core import (
     save,
 )
 from .hosted import batch
-from .revise import edit
+from .revise import edit, observed
 
 
 def freeze(live=False):
@@ -57,6 +58,10 @@ def run(args):
             collect("direct1:dev", "safe1:dev")
     freeze(True)
     collect("direct2:validation", "safe2:validation")
+    save(
+        WORK / "plans/vote_thresholds.json",
+        thresholds({p: list(observed(p, "validation")) for p in POLICIES}),
+    )
     collect("baseline:test", "cue:test", "direct2:test", "safe2:test")
 
 

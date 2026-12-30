@@ -19,6 +19,7 @@ The 60 participants come from the [WMH Challenge training release](https://doi.o
 | Swap agreement | Align reversed panels and require agreement | 2 |
 | Majority / unanimity | Normalize four predictions and require three or four votes | 4 |
 | SafeSkill fallback | Trust concordant baseline and revised predictions, otherwise use baseline majority | Up to 5 |
+| Triage3 / pool12 (exploratory) | Validation-selected vote floor across the three policies, with one or four presentations | 3 / 12 |
 | Defer | Abstain on every item | 0 |
 
 Multi-view rules reuse recorded decisions. One four-view block yields four correlated predictions under each rule. For a full block, the fallback uses eight recorded predictions. It is a separate compute condition. Costs in the table exclude development and prompt editing.

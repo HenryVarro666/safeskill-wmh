@@ -60,13 +60,13 @@ class IntegrationTest(unittest.TestCase):
             ),
         ):
             _, rows, public = analyze.build()
-        self.assertEqual(len(rows), 3168)
+        self.assertEqual(len(rows), 3744)
         self.assertNotIn("_ab_", public["results.json"])
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             for k, content in public.items():
                 (folder / k).write_text(content)
-            self.assertEqual(audit.audit(folder), 32)
+            self.assertEqual(audit.audit(folder), 36)
             (folder / "outcomes.svg").write_text("altered")
             with self.assertRaises(ValueError):
                 audit.audit(folder)

@@ -3,8 +3,10 @@
 import argparse
 import csv
 import io
+import json
 from collections import Counter
 
+from .calibrate import thresholds, vote
 from .core import (
     MODELS,
     WORK,
@@ -30,7 +32,7 @@ SCHEDULE = {
     "validation": ("baseline", "direct2", "safe2"),
     "test": ("baseline", "cue", "direct2", "safe2"),
 }
-DERIVED = ("swap", "majority", "unanimity", "fallback", "defer")
+DERIVED = ("swap", "majority", "unanimity", "fallback", "defer", "triage3", "pool12")
 EXPORT = WORK / "aggregate"
 LOCAL = WORK / "private"
 
@@ -125,7 +127,7 @@ def confusion(rows):
     }
 
 
-def aggregate(groups, blocks):
+def aggregate(groups, blocks, calibration):
     result = {}
     decisions = []
 
@@ -135,6 +137,8 @@ def aggregate(groups, blocks):
             d = {k: [r for r in rows if r["model"] == model] for k, rows in arms.items()}
             if part == "test":
                 d.update(derive(d["baseline"], d["safe2"]))
+                for name, spec in calibration[model].items():
+                    d[name] = vote(d, name, spec["minimum"])
             by_method = {}
             for method, rows in d.items():
                 by_method[method] = {"scores": breakdown(rows), "confusion": confusion(rows)}
@@ -148,7 +152,7 @@ def aggregate(groups, blocks):
                 ):
                     by_method[method]["diagnostics"] = strata(rows, blocks)
                     by_method[method]["wrong_by_swap_then_translation"] = stability(rows)
-                if part == "test" and method in ("safe2", "fallback"):
+                if part == "test" and method in ("safe2", "fallback", "triage3", "pool12"):
                     for ref in ("cue", "direct2", "majority"):
                         by_method[method]["vs_" + ref] = transitions(d[ref], rows)
             result[part][model] = by_method
@@ -165,8 +169,10 @@ def build():
         for split, methods in SCHEDULE.items()
     }
     groups["all"] = {"baseline": [row for v in groups.values() for row in v["baseline"]]}
-    stats, decisions = aggregate(groups, blocks)
-    check(len(decisions) == 3168, "expected 1728 direct and 1440 derived decisions")
+    calibration = thresholds(groups["validation"])
+    stats, decisions = aggregate(groups, blocks, calibration)
+    stats["vote_selection"] = calibration
+    check(len(decisions) == 3744, "expected 1728 direct and 2016 derived decisions")
     check(
         len({(r["id"], r["model"], r["method"]) for r in decisions}) == len(decisions),
         "duplicate decision",
@@ -234,6 +240,8 @@ def deliver(verify=False):
     from .viewer import render
 
     data, decisions, public = build()
+    locked = read(WORK / "plans" / "vote_thresholds.json")
+    check(locked == json.loads(public["results.json"])["vote_selection"], "changed thresholds")
 
     def put(p, text):
         if verify:
@@ -250,7 +258,7 @@ def deliver(verify=False):
     writer.writerows(decisions)
     put(LOCAL / "predictions.csv", "\ufeff" + f.getvalue())
     put(WORK / "离线复查.html", render(data, decisions, WORK))
-    print("Verified 1728 model replies, 1440 derived decisions, 4 edits and 240 input questions.")
+    print("Verified 1728 model replies, 2016 derived decisions, 4 edits and 240 input questions.")
     print(public["counts.csv"].splitlines()[0])
     for line in public["counts.csv"].splitlines()[1:]:
         if line.startswith(("test,", "all,")):

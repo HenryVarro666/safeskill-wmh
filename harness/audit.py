@@ -17,7 +17,7 @@ def audit(directory):
         for m in MODELS
         for arm in stats[part][m]
     }
-    check(len(rows) == len(targets) == 32, "missing aggregate row")
+    check(len(rows) == len(targets) == 36, "missing aggregate row")
     for r in rows:
         key = r["split"], r["model"], r["method"]
         targets.remove(key)

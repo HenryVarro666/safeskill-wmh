@@ -5,7 +5,7 @@ from math import isfinite
 
 _MODELS = ("gpt-6.3-astra", "gpt-6.2-sol")
 _DIRECT = ("baseline", "cue", "direct2", "safe2")
-_OFFLINE = ("swap", "majority", "unanimity", "fallback", "defer")
+_OFFLINE = ("swap", "majority", "unanimity", "fallback", "triage3", "pool12", "defer")
 _COLORS = {"correct": "#14766d", "wrong": "#ae422e", "unknown": "#c6d3e1", "invalid": "#6b4fa1"}
 _INK = "#172f43"
 _MUTED = "#485f72"
@@ -24,8 +24,8 @@ def render(stats) -> str:
     test = stats["test"]
     out = [
         (
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 694" '
-            'width="1300" height="694" role="img" aria-labelledby="title desc">'
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 776" '
+            'width="1300" height="776" role="img" aria-labelledby="title desc">'
         ),
         '<title id="title">WMH test set: answers by model and method</title>',
         (
@@ -47,7 +47,7 @@ def render(stats) -> str:
             f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(text))}</text>'
         )
 
-    rect(0, 0, 1300, 694, "#f0f4f8")
+    rect(0, 0, 1300, 776, "#f0f4f8")
     label(32, 44, "WMH  /  Held-out test set", 30, weight=700)
     label(
         32,
@@ -63,7 +63,7 @@ def render(stats) -> str:
     for origin, model in zip((20, 660), _MODELS):
         scores = {m: test[model][m]["scores"] for m in _DIRECT + _OFFLINE}
         n = scores["baseline"]["n"]
-        rect(origin, 100, 620, 520, "#ffffff", 14)
+        rect(origin, 100, 620, 602, "#ffffff", 14)
         label(origin + 18, 137, model, 25, weight=700)
         label(origin + 600, 136, f"{n} questions", 18, _MUTED, anchor="end")
         for heading, y, methods in (
@@ -107,13 +107,13 @@ def render(stats) -> str:
 
     label(
         32,
-        650,
+        732,
         "Risk = wrong / answered. Coverage = answered / all questions. Only LEFT and RIGHT count as answers.",
         18,
     )
     label(
         32,
-        677,
+        759,
         "A dash means no directional answers. Narrow segments omit count labels. Offline methods reuse existing model responses.",
         17,
         _MUTED,

@@ -33,3 +33,14 @@ Main comparison on 36 held-out subjects, separately for Astra and Sol. Report co
 ## Execution log
 
 Before looking at held-out predictions, the two non-adaptive controls (baseline **and cue**) were queued together in randomized order while the development rounds were running. The initial plan explicitly mentioned advance collection only for baseline. Both control prompts were fixed before collection. The editor has no access to either control's held-out answers. Final revisions are locked before validation or test requests for those arms. The CLI and backend may vary over time. This local protocol records the actual workflow and is not a third-party preregistration.
+
+## Secondary analysis added after validation
+
+After seeing the 12-person validation results but before inspecting any held-out predictions, we added two **exploratory** offline comparisons. They do not change the four primary arms, the five original decision rules, or the readers' queries. The motive was a divergence in the effects of the final skill between the two readers on validation.
+
+* **triage3** pools predictions on the very same input from baseline, Direct 2 and SafeSkill 2. It considers thresholds of 2 and 3 supporting votes.
+* **pool12** pools those same policies over all four presentations of that person after aligning left and right. It considers 7 through 12 supporting votes. This is an expensive multi-view analysis, not an individual model response.
+
+Each reader and method uses a separate validation-only threshold. At least half the validation items must receive a directional decision. Among qualifying thresholds, maximize the primary illustrative utility, break ties by higher coverage and then by lower threshold. If none qualify, use the lowest threshold and explicitly report that validation coverage missed the floor. Freeze the table before looking at held-out predictions. UNKNOWN and invalid replies contribute no directional vote. Never assume that votes on related views are independent or calibrated. A higher score cannot be attributed exclusively to the prompt or the skill.
+
+For this run the same-input vote floor was 3/3 on both models. The twelve-vote floors were 9/12 for Astra and 8/12 for Sol. These are logged before reading held-out scores. Recomputing the policy trajectory on a future backend may produce different floors.

@@ -177,7 +177,7 @@ function show(){
   for(const m of methods(q.rows)){
     const rows=q.rows.filter(r=>r.method===m);
     const tr=add($('body'),'tr','');
-    const labels={baseline:'原始基线',cue:'明确弃答',direct1:'自由修订 1',direct2:'自由修订 2',safe1:'SafeSkill 1',safe2:'SafeSkill 2',swap:'换序一致',majority:'四次至少三票',unanimity:'四票全同',fallback:'SafeSkill + 投票',defer:'始终弃答'};
+    const labels={baseline:'原始基线',cue:'明确弃答',direct1:'自由修订 1',direct2:'自由修订 2',safe1:'SafeSkill 1',safe2:'SafeSkill 2',swap:'换序一致',majority:'四次至少三票',unanimity:'四票全同',fallback:'SafeSkill + 投票',triage3:'同图三策略',pool12:'三策略四视图',defer:'始终弃答'};
     const label=add(tr,'th',labels[m]||m);
     label.scope='row';
     const kind=r=>r.kind==='direct'?'原始回答':'合成结果';
