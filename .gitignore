@@ -25,3 +25,9 @@
 **/*.pyc
 .DS_Store
 !/reports/outcomes.svg
+!/RSI.md
+!/reports/RSI_RESULTS.md
+!/reports/paired_risk.csv
+!/reports/paired_deltas.csv
+!/reports/paired_risk.svg
+!/reports/paired_trajectory.json
