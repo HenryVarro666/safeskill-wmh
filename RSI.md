@@ -17,3 +17,7 @@ We reuse the [previous WMH cohort and split](PROTOCOL.md). The aggregate outcome
 ## Data handling
 
 The previous archive remains unchanged. Additional requests, responses, exact hard decisions and the private review page live under the ignored `rsi04/` directory. The public repository retains code, prompts, aggregate results and diagnostics. See [data terms](DATA.md) for original contributors, restrictions and the processing used in this study. This research exercise does not establish clinical safety.
+
+## Additional frozen diagnostics
+
+During seed development, before the first revision and before computing any new validation or evaluation scores, we added a low-cost transfer check. Apply the guarded G scores to the archived English Baseline, Direct 2 and SafeSkill 2 choices. Recompute agreement relative to each old direction and preserve every prior abstention. Compare each such ranking to uniform thinning on the identical directional pool. This isolates the effect of adding a check to an existing reader, with one additional check per view. It does not affect candidate selection.

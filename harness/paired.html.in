@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WMH · 固定覆盖率复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f6;color:#163347;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1620px;margin:auto;padding:22px 3vw}
+header,nav,.tools,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}
+small,footer,.note{font-size:13px;color:#4d6272}
+.tools,article,aside{background:#fff;border:1px solid #d8e2ea;border-radius:14px;padding:16px}
+.tools{margin-top:15px;align-items:end}
+.tools label{display:grid;gap:3px;flex:1 1 155px;min-width:0;font-size:13px;color:#496072}
+select,button{height:37px;background:#f7fafc;color:#153547;border:1px solid #bccdd7;border-radius:7px;padding:0 10px;font:inherit;font-size:14px;max-width:100%;min-width:0;cursor:pointer}
+select:hover,button:enabled:hover{border-color:#0b7168}
+button:disabled{opacity:.45;cursor:default}
+input{accent-color:#086955}
+nav{margin:14px 0}
+#count{margin-right:auto}
+#review{display:grid;gap:16px;grid-template-columns:minmax(0,1.1fr) minmax(535px,1fr);align-items:start}
+[hidden]{display:none!important}
+figure{margin:10px 0 6px;position:relative;overflow:hidden;background:#000;border-radius:8px}
+img{display:block;width:100%}
+#mask{position:absolute;inset:0;height:100%}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.areas div{padding:8px;text-align:center;border-radius:7px;background:#edf2f6}
+.areas .gold{background:#dcf5ea;color:#07604e;font-weight:650}
+#gold{color:#075e52}
+aside{overflow:auto}
+section+section{margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:500px;margin-top:8px;font-size:14px}
+th,td{padding:7px 5px;border-top:1px solid #e4eaf0;text-align:right;white-space:nowrap}
+th:first-child{text-align:left;max-width:160px;white-space:normal;overflow-wrap:anywhere}
+thead{color:#597181;font-size:13px}
+tr.focus{background:#e4f2fb}
+.right,.fix{color:#02634f}.wrong,.harm{color:#aa302d}.skip{color:#8d5605}.short{color:#5b6372}
+#empty{text-align:center;padding:40px 0}#notice{color:#8d5605;margin-bottom:6px}
+footer{margin-top:18px}
+@media(max-width:1100px){#review{grid-template-columns:100%}main{max-width:850px;padding:14px}aside,article{padding:12px}}
+@media(max-width:600px){#count{width:100%}#jump{flex:1}table{font-size:13px;min-width:460px}h1{font-size:22px}}
+</style>
+<main>
+<header><h1>WMH · 固定覆盖率复核</h1><small>英文测试题　·　离线文件含研究影像，请勿公开分享</small></header>
+<p>每个模型、每种方法的目标覆盖率为 <b>75%</b>。若分数在入选边界并列，汇总时按剩余名额均分期望权重。逐题示例展示一次具体取舍。</p>
+<p class="note">例如，4 题同分、只剩 1 个名额时，每题的期望权重均为 25%，示例只保留其中 1 题。筛选依据示例中的实际取舍。覆盖不足时不判定取舍。</p>
+<div class="tools">
+<label>模型<select id="model"><option value="">任一模型</option></select></label>
+<label>方法<select id="method"><option value="">任一方法</option></select></label>
+<label>结果<select id="result">
+<option value="">全部结果</option><option value="fix">纠错 · seed 错 → 对</option><option value="harm">退步 · seed 对 → 错</option>
+<option value="skip">弃答</option><option value="wrong">保留且答错</option><option value="right">保留且答对</option>
+<option value="short">覆盖不足</option><option value="tie">边界并列 · 部分权重</option></select></label>
+<label>左右顺序<select id="condition"><option value="">两种顺序</option><option value="ab">A 左 · B 右</option><option value="ba">B 左 · A 右</option></select></label>
+<button id="reset">重置</button>
+</div>
+<nav aria-label="题目导航"><span id="count" aria-live="polite"></span>
+<button id="prev">← 上题</button><select id="jump" aria-label="题号"></select><button id="next">下题 →</button>
+<button id="swap">左右互换</button></nav>
+<p id="notice" role="status"></p>
+<p id="empty" hidden>没有匹配的题目，请调整筛选条件。</p>
+<div id="review" hidden>
+<article>
+<div class="bar"><h2 id="qid"></h2><label><input id="toggle" type="checkbox"> 显示参考标注</label></div>
+<figure><img id="scan" alt="同一人的两张轴位 FLAIR 切片"><img id="mask" alt="参考标注" hidden></figure>
+<div class="areas"><div id="left"></div><div id="right"></div></div>
+<div class="bar"><b id="gold"></b><span id="gap"></span></div>
+<p class="note">金标为白质高信号病灶总面积较大的一侧。左右互换会调出同一人的另一道题及其独立记录。</p>
+</article>
+<aside>
+<p class="note">蓝底为匹配项。主方法为 guarded，基准为 seed，候选为 challenger。仅当同一模型的两种方法均保留方向答案时，才判断纠错或退步。</p>
+<div id="tables"></div>
+<p class="note">原预测显示筛选前的方向或状态。期望权重表示汇总时的保留比例，并非答对概率。破折号表示无可用数值或没有可比较的方向变化。</p>
+</aside>
+</div>
+<footer>Kuijf et al. (2022) · WMH Segmentation Challenge · DOI 10.34894/AECRSD · CC BY-NC 4.0<br>影像经方向调整、窗宽窗位调整、缩放与配对，仅供研究复核。</footer>
+</main>
+<script type="application/json" id="data">__PAIRED_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const [items,images]=JSON.parse($('data').textContent);
+$('data').remove();
+const allArms=items.flatMap(q=>Object.values(q.models));
+const models=[...new Set(items.flatMap(q=>Object.keys(q.models)))].sort().reverse();
+const names=new Set(allArms.flatMap(o=>Object.keys(o)));
+const methods=[...new Set(['guarded','seed','challenger',...names])].filter(m=>names.has(m));
+for(const m of models) $('model').add(new Option(m,m));
+for(const m of methods) $('method').add(new Option(m,m));
+const fields=['model','method','result','condition'];
+const initial=()=>{for(const k of fields) $(k).value='';if(names.has('guarded')) $('method').value='guarded'};
+const match=(k,v)=>!$(k).value||$(k).value===v;
+function outcome(q,a){
+  if(a.keep===null) return 'short';
+  if(!a.keep) return 'skip';
+  if(a.pred!=='LEFT'&&a.pred!=='RIGHT') return 'invalid';
+  return a.pred===q.gold?'right':'wrong';
+}
+function change(q,arms,a){
+  if(!arms.seed) return '';
+  const base=outcome(q,arms.seed), current=outcome(q,a);
+  if(base==='right'&&current==='wrong') return 'harm';
+  if(base==='wrong'&&current==='right') return 'fix';
+  return '';
+}
+function hit(q,model,name){
+  const arms=q.models[model], a=arms[name];
+  return match('model',model)&&match('method',name)&&
+    (match('result',outcome(q,a))||match('result',change(q,arms,a))||
+    ($('result').value==='tie'&&a.weight>0&&a.weight<1));
+}
+function included(q){
+  return match('condition',q.condition)&&Object.entries(q.models).some(([m,arms])=>
+    Object.keys(arms).some(name=>hit(q,m,name)));
+}
+function add(parent,tag,text,style=''){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  node.className=style;
+  parent.append(node);
+  return node;
+}
+const labels={short:'覆盖不足',skip:'弃答',invalid:'无方向',wrong:'保留 · 错',right:'保留 · 对',fix:'纠错',harm:'退步'};
+function compare(q){
+  $('tables').replaceChildren();
+  for(const model of models){
+    const arms=q.models[model];
+    if(!arms) continue;
+    const section=add($('tables'),'section','');
+    add(section,'h2',model);
+    const table=add(section,'table','');
+    const header=add(add(table,'thead',''),'tr','');
+    for(const title of ['方法','原预测','分数','期望权重','示例取舍','对比 seed']) add(header,'th',title);
+    const body=add(table,'tbody','');
+    for(const name of methods){
+      if(!Object.hasOwn(arms,name)) continue;
+      const a=arms[name], state=outcome(q,a), delta=change(q,arms,a);
+      const row=add(body,'tr','',hit(q,model,name)?'focus':'');
+      add(row,'th',name).scope='row';
+      add(row,'td',a.pred);
+      add(row,'td',a.score===null?'—':String(+a.score.toPrecision(5))).title=String(a.score??'');
+      add(row,'td',a.weight===null?'—':+(100*a.weight).toFixed(2)+'%').title=String(a.weight??'');
+      add(row,'td',labels[state],state);
+      add(row,'td',labels[delta]||'—',delta);
+    }
+  }
+}
+let list=[],index=0;
+function other(q){return items.find(x=>x.block===q.block&&x.condition!==q.condition)}
+function draw(){
+  const q=list[index];
+  $('count').textContent=new Set(list.map(x=>x.block)).size+' 人 · '+list.length+' 题'+(q?'　当前第 '+(index+1)+' 题':'');
+  $('empty').hidden=!!q;
+  $('review').hidden=!q;
+  $('prev').disabled=index===0;
+  $('next').disabled=index+1>=list.length;
+  $('swap').disabled=!q||!other(q);
+  $('jump').disabled=!q;
+  $('jump').selectedIndex=q?index:-1;
+  const hash=q?'#'+encodeURIComponent(q.id):'';
+  if(location.hash!==hash) history.replaceState(null,'',hash||location.href.split('#')[0]);
+  if(!q) return;
+  $('qid').textContent=q.id+' · '+q.condition.toUpperCase();
+  const [scan,mask]=images[q.image];
+  $('scan').src=scan;
+  $('toggle').disabled=!mask;
+  if(mask) $('mask').src=mask;
+  else $('mask').removeAttribute('src');
+  $('mask').hidden=!mask||!$('toggle').checked;
+  for(const side of ['left','right']){
+    $(side).textContent=(side==='left'?'左图':'右图')+' · '+q[side+'_mm2'].toFixed(2)+' mm²';
+    $(side).className=q.gold===side.toUpperCase()?'gold':'';
+  }
+  $('gold').textContent='金标　'+q.gold;
+  $('gap').textContent='面积差　'+Math.abs(q.left_mm2-q.right_mm2).toFixed(2)+' mm²';
+  compare(q);
+}
+function filter(preferred,force=false){
+  $('notice').textContent='';
+  if(force&&preferred&&!included(preferred)){
+    if($('condition').value) $('condition').value=preferred.condition;
+    if(!included(preferred)) $('result').value='';
+    if(!included(preferred)) $('model').value=$('method').value='';
+    $('notice').textContent='为显示指定题目，已调整不匹配的筛选条件。';
+  }
+  list=items.filter(included);
+  index=list.indexOf(preferred);
+  if(index<0) index=Math.max(0,list.findIndex(x=>x.block===preferred?.block));
+  $('jump').replaceChildren(...list.map(q=>new Option(q.id,q.id)));
+  draw();
+}
+function fromHash(){
+  let id=location.hash.slice(1);
+  try{id=decodeURIComponent(id)}catch{}
+  const q=items.find(x=>x.id===id);
+  filter(q,true);
+  if(id&&!q) $('notice').textContent='未找到指定题目。';
+}
+function go(i){$('notice').textContent='';index=i;draw()}
+for(const k of fields) $(k).onchange=()=>filter(list[index]);
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('jump').onchange=()=>go($('jump').selectedIndex);
+$('swap').onclick=()=>filter(other(list[index]),true);
+$('toggle').onchange=()=>{$('mask').hidden=!$('toggle').checked||$('toggle').disabled};
+$('reset').onclick=()=>{initial();$('toggle').checked=false;filter()};
+window.addEventListener('hashchange',fromHash);
+initial();
+fromHash();
+</script>
+</html>

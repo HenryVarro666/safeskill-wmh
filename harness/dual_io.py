@@ -48,11 +48,19 @@ def parse(text):
     return (m[1], int(m[2])) if m else ("INVALID", 0)
 
 
+def image_bytes(image):
+    f = (WORK / image).resolve()
+    check(f.parent == (WORK / "images").resolve() and f.suffix == ".png", "unexpected image path")
+    b = f.read_bytes()
+    check(b.startswith(b"\x89PNG\r\n\x1a\n"), "expected PNG")
+    return b
+
+
 def cohort(part):
     data = [r for r in items() if r["split"] == part and r["lang"] == "en"]
     check(len(data) == {"dev": 24, "validation": 24, "test": 72}[part], "part count")
     for r in data:
-        check(digest((WORK / r["image"]).read_bytes()) == r["meta"]["sha256"], "image hash")
+        check(digest(image_bytes(r["image"])) == r["meta"]["sha256"], "image hash")
     return data
 
 
@@ -80,10 +88,11 @@ def fetch(model, text, sha=None, image=None, live=False):
     dst = folder / (key + ".json")
     marker = dst.with_suffix(".pending")
     check(not marker.exists(), "unresolved " + str(marker))
-    meta = dict(key=key, prompt=text, image_sha256=sha)
+    meta = {"key": key, "prompt": text, "image_sha256": sha}
+    created = False
     if not dst.exists():
         check(live, "no cached response " + key)
-        attachment = (WORK / image).read_bytes() if image else None
+        attachment = image_bytes(image) if image else None
         check((digest(attachment) if attachment else None) == sha, "input mismatch")
         folder.mkdir(exist_ok=True, parents=True)
         cli = version()
@@ -93,11 +102,13 @@ def fetch(model, text, sha=None, image=None, live=False):
             with tempfile.TemporaryDirectory(prefix="wmh-blind-") as job:
                 reply = submit(model, text, job, attachment)
             save(dst, {**meta, **reply, "cli": cli})
-        marker.unlink()
+        created = True
     r = read(dst)
     check(all(r[k] == v for k, v in meta.items()), "metadata mismatch")
     check(r["model"] == model and r["provider"] == "openai" and r["effort"] == "medium", "model")
     check(r["output_sha256"] == digest(r["output"]) and not r["tool_markers"], "response integrity")
+    if created:
+        marker.unlink()
     return r
 
 
