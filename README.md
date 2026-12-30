@@ -1,6 +1,25 @@
 # SafeSkill WMH
 
-**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. A reader returns `LEFT`, `RIGHT`, or `UNKNOWN`. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. In experiment 03 a reader could choose `LEFT`, `RIGHT` or `UNKNOWN`. Later readings require a direction and a support score. In 04 and 05 a separate selector decides whether to withhold that direction. Experiment 06 measures sensitivity to opposing statements without deferral. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+
+## Experiments 05 and 06 · When the image and preliminary reading disagree
+
+[Findings and limitations](reports/CUE_RESULTS.md) · [Locked design](EVIDENCE.md) · [Distance sensitivity](DISTANCE.md) · [All operating points](reports/cue_risk.csv)
+
+We screened the 110 participants in the original WMH challenge test partition. On the 107 participants with both close and widely separated area pairs, Sol moved toward the suggested side more often on close pairs. Astra moved against the suggestion on average in both groups. This is an experiment with synthetic claims on two-slice comparisons. It measures behavior against an annotation-derived reference.
+
+![Net movement toward the suggestion and retained error](reports/cue_effects.svg)
+
+At 75% overall coverage, hiding the suggestion from a second reader changed retained error by +0.31 percentage points for Astra and −1.94 for Sol. Both intervals included zero. With 75% retained **within close pairs**, the respective blind-check error rates remained 48.83% and 49.69%. The follow-up controlled slice spacing in 86 of the same participants. The two studies used 3,200 unique hosted readings, with 68 further uses of cached responses.
+
+Run the following checks offline from a clone. They validate aggregate arithmetic, the primary contrast distribution, case mix, the chart and the distance control. They require no model account or image downloads.
+
+```sh
+python3 -B -m harness.cue_report
+python3 -B -m harness.cue_mix
+python3 -B -m harness.cue_plot
+python3 -B -m harness.distance_eval
+```
 
 ## Experiment 04 · Which answers should be withheld?
 
@@ -22,7 +41,7 @@ Run `python3 -B -m harness.dual_audit` to check the published tables, selection,
 
 ![Coverage and outcomes by method](reports/outcomes.svg)
 
-## Evaluation
+## Evaluation in experiment 03
 
 The 60 participants come from the [WMH Challenge training release](https://doi.org/10.34894/AECRSD). An earlier pilot exposed 24 participants. We reuse its baseline outputs, split these participants into 12 for development and 12 for validation, and reserve the 36 additional participants for the final comparison. Four related views per participant cover both orders and two languages. The participant is the unit of inference.
 

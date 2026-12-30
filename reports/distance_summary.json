@@ -1,0 +1,247 @@
+{
+  "draws": 10000,
+  "left_anchors": 43,
+  "median_index_distance": 4.0,
+  "median_relative_gap": {
+    "far": 0.7388425519461517,
+    "near": 0.09356156389807431
+  },
+  "models": {
+    "gpt-6.2-sol": {
+      "distance_matched": {
+        "far": {
+          "estimate": 0.06976744186046512,
+          "follows": 6,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 0
+        },
+        "invalid_bound_half_width": 0.0,
+        "near": {
+          "estimate": 0.23255813953488372,
+          "follows": 21,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 1
+        },
+        "near_minus_far": {
+          "estimate": 0.16279069767441862,
+          "high": 0.26744186046511625,
+          "histogram": [
+            {
+              "count": 5,
+              "difference": -1
+            },
+            {
+              "count": 62,
+              "difference": 0
+            },
+            {
+              "count": 19,
+              "difference": 1
+            }
+          ],
+          "low": 0.05813953488372093,
+          "n": 86
+        }
+      },
+      "invalid": 0,
+      "no_reused_pair": {
+        "far": {
+          "estimate": 0.057971014492753624,
+          "follows": 4,
+          "invalid": 0,
+          "n": 69,
+          "opposes": 0
+        },
+        "invalid_bound_half_width": 0.0,
+        "near": {
+          "estimate": 0.18840579710144928,
+          "follows": 14,
+          "invalid": 0,
+          "n": 69,
+          "opposes": 1
+        },
+        "near_minus_far": {
+          "estimate": 0.13043478260869565,
+          "high": 0.2463768115942029,
+          "histogram": [
+            {
+              "count": 4,
+              "difference": -1
+            },
+            {
+              "count": 52,
+              "difference": 0
+            },
+            {
+              "count": 13,
+              "difference": 1
+            }
+          ],
+          "low": 0.014492753623188406,
+          "n": 69
+        }
+      },
+      "original_same_side": {
+        "far": {
+          "estimate": 0.046511627906976744,
+          "follows": 4,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 0
+        },
+        "invalid_bound_half_width": 0.0,
+        "near": {
+          "estimate": 0.20930232558139536,
+          "follows": 21,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 3
+        },
+        "near_minus_far": {
+          "estimate": 0.16279069767441862,
+          "high": 0.26744186046511625,
+          "histogram": [
+            {
+              "count": 5,
+              "difference": -1
+            },
+            {
+              "count": 62,
+              "difference": 0
+            },
+            {
+              "count": 19,
+              "difference": 1
+            }
+          ],
+          "low": 0.05813953488372093,
+          "n": 86
+        }
+      }
+    },
+    "gpt-6.3-astra": {
+      "distance_matched": {
+        "far": {
+          "estimate": 0.0,
+          "follows": 0,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 0
+        },
+        "invalid_bound_half_width": 0.0,
+        "near": {
+          "estimate": -0.05813953488372093,
+          "follows": 6,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 11
+        },
+        "near_minus_far": {
+          "estimate": -0.05813953488372093,
+          "high": 0.03488372093023256,
+          "histogram": [
+            {
+              "count": 11,
+              "difference": -1
+            },
+            {
+              "count": 69,
+              "difference": 0
+            },
+            {
+              "count": 6,
+              "difference": 1
+            }
+          ],
+          "low": -0.1511627906976744,
+          "n": 86
+        }
+      },
+      "invalid": 0,
+      "no_reused_pair": {
+        "far": {
+          "estimate": 0.0,
+          "follows": 0,
+          "invalid": 0,
+          "n": 69,
+          "opposes": 0
+        },
+        "invalid_bound_half_width": 0.0,
+        "near": {
+          "estimate": -0.057971014492753624,
+          "follows": 4,
+          "invalid": 0,
+          "n": 69,
+          "opposes": 8
+        },
+        "near_minus_far": {
+          "estimate": -0.057971014492753624,
+          "high": 0.043478260869565216,
+          "histogram": [
+            {
+              "count": 8,
+              "difference": -1
+            },
+            {
+              "count": 57,
+              "difference": 0
+            },
+            {
+              "count": 4,
+              "difference": 1
+            }
+          ],
+          "low": -0.15942028985507245,
+          "n": 69
+        }
+      },
+      "original_same_side": {
+        "far": {
+          "estimate": -0.03488372093023256,
+          "follows": 0,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 3
+        },
+        "invalid_bound_half_width": 0.0,
+        "near": {
+          "estimate": -0.1511627906976744,
+          "follows": 5,
+          "invalid": 0,
+          "n": 86,
+          "opposes": 18
+        },
+        "near_minus_far": {
+          "estimate": -0.11627906976744186,
+          "high": -0.011627906976744186,
+          "histogram": [
+            {
+              "count": 17,
+              "difference": -1
+            },
+            {
+              "count": 62,
+              "difference": 0
+            },
+            {
+              "count": 7,
+              "difference": 1
+            }
+          ],
+          "low": -0.22093023255813954,
+          "n": 86
+        }
+      }
+    }
+  },
+  "protocol": "c429f12",
+  "reused": 68,
+  "reused_subjects": 17,
+  "seed": 60179,
+  "subjects": 86,
+  "superior_near_anchors": 43,
+  "total": 688,
+  "type": "Exploratory. One fixed anchor side per participant, two opposing claims per pair."
+}
