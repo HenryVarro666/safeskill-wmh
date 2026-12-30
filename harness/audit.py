@@ -4,9 +4,8 @@ import csv
 from math import isclose
 
 from .core import MODELS, ROOT, check, read
-from .explain import audit as audit_proxies
 from .plot import render
-from .release import PUBLIC_CUES
+from .release import check_public
 
 
 def audit(directory):
@@ -60,8 +59,6 @@ def audit(directory):
                 "higher_slice_choices",
             ):
                 check(sum(d[key] for d in (higher, lower) if d) == s[key], "slice level counts")
-        else:
-            check(part in ("dev", "validation"), "missing slice level counts")
         for ref, d in record.items():
             if not ref.startswith("vs_"):
                 continue
@@ -93,7 +90,7 @@ def audit(directory):
 if __name__ == "__main__":
     directory = ROOT / "reports"
     print("Consistent public rows:", audit(directory))
-    audit_proxies(read(directory / "results.json"), read(directory / "proxies.json"), PUBLIC_CUES)
+    check_public(read(directory / "results.json"), read(directory / "proxies.json"))
     changes = read(directory / "trajectory.json")["changes"]
     check(
         {c["method"] for c in changes} == {"safe1", "safe2", "direct1", "direct2"},

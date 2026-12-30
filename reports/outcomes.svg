@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 776" width="1300" height="776" role="img" aria-labelledby="title desc">
+<title id="title">WMH test set: answers by model and method</title>
+<desc id="desc">Bars show shares of all questions. Direct model responses are separate from decisions computed offline from existing responses. Risk is the error rate among directional answers.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.000" y="0" width="1300.000" height="776" rx="0" fill="#f0f4f8"/>
+<text x="32.000" y="44" fill="#172f43" font-size="30" font-weight="700" text-anchor="start">WMH  /  Held-out test set</text>
+<text x="32.000" y="77" fill="#485f72" font-size="18" font-weight="400" text-anchor="start">Each bar represents all questions for one method. Numbers inside bars are counts.</text>
+<rect x="761.000" y="28" width="18.000" height="18" rx="3" fill="#14766d"/>
+<text x="787.000" y="44" fill="#172f43" font-size="18" font-weight="400" text-anchor="start">Correct</text>
+<rect x="892.000" y="28" width="18.000" height="18" rx="3" fill="#ae422e"/>
+<text x="918.000" y="44" fill="#172f43" font-size="18" font-weight="400" text-anchor="start">Wrong</text>
+<rect x="1015.000" y="28" width="18.000" height="18" rx="3" fill="#c6d3e1"/>
+<text x="1041.000" y="44" fill="#172f43" font-size="18" font-weight="400" text-anchor="start">Abstained</text>
+<rect x="1170.000" y="28" width="18.000" height="18" rx="3" fill="#6b4fa1"/>
+<text x="1196.000" y="44" fill="#172f43" font-size="18" font-weight="400" text-anchor="start">Invalid</text>
+<rect x="20.000" y="100" width="620.000" height="602" rx="14" fill="#ffffff"/>
+<text x="38.000" y="137" fill="#172f43" font-size="25" font-weight="700" text-anchor="start">gpt-6.3-astra</text>
+<text x="620.000" y="136" fill="#485f72" font-size="18" font-weight="400" text-anchor="end">144 questions</text>
+<rect x="30.000" y="153" width="600.000" height="32" rx="5" fill="#e9eff5"/>
+<text x="38.000" y="176" fill="#485f72" font-size="16" font-weight="700" text-anchor="start">DIRECT RESPONSES</text>
+<text x="512.000" y="176" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Risk</text>
+<text x="620.000" y="176" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Coverage</text>
+<g><title>gpt-6.3-astra / baseline: 81 correct, 61 wrong, 2 unknown, 0 invalid. Risk 43.0%, coverage 98.6%.</title>
+<text x="38.000" y="212" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">baseline</text>
+<rect x="151.000" y="194" width="154.125" height="25" rx="0" fill="#14766d"/>
+<text x="228.062" y="212" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">81</text>
+<rect x="305.125" y="194" width="116.069" height="25" rx="0" fill="#ae422e"/>
+<text x="363.160" y="212" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">61</text>
+<rect x="421.194" y="194" width="3.806" height="25" rx="0" fill="#c6d3e1"/>
+<text x="512.000" y="212" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">43.0%</text>
+<text x="620.000" y="212" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">98.6%</text>
+</g>
+<g><title>gpt-6.3-astra / cue: 55 correct, 34 wrong, 55 unknown, 0 invalid. Risk 38.2%, coverage 61.8%.</title>
+<text x="38.000" y="253" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">cue</text>
+<rect x="151.000" y="235" width="104.653" height="25" rx="0" fill="#14766d"/>
+<text x="203.326" y="253" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">55</text>
+<rect x="255.653" y="235" width="64.694" height="25" rx="0" fill="#ae422e"/>
+<text x="288.000" y="253" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">34</text>
+<rect x="320.347" y="235" width="104.653" height="25" rx="0" fill="#c6d3e1"/>
+<text x="372.674" y="253" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">55</text>
+<text x="512.000" y="253" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">38.2%</text>
+<text x="620.000" y="253" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">61.8%</text>
+</g>
+<g><title>gpt-6.3-astra / direct2: 68 correct, 63 wrong, 13 unknown, 0 invalid. Risk 48.1%, coverage 91.0%.</title>
+<text x="38.000" y="294" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">direct2</text>
+<rect x="151.000" y="276" width="129.389" height="25" rx="0" fill="#14766d"/>
+<text x="215.694" y="294" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">68</text>
+<rect x="280.389" y="276" width="119.875" height="25" rx="0" fill="#ae422e"/>
+<text x="340.326" y="294" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">63</text>
+<rect x="400.264" y="276" width="24.736" height="25" rx="0" fill="#c6d3e1"/>
+<text x="512.000" y="294" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">48.1%</text>
+<text x="620.000" y="294" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">91.0%</text>
+</g>
+<g><title>gpt-6.3-astra / safe2: 72 correct, 66 wrong, 6 unknown, 0 invalid. Risk 47.8%, coverage 95.8%.</title>
+<text x="38.000" y="335" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">safe2</text>
+<rect x="151.000" y="317" width="137.000" height="25" rx="0" fill="#14766d"/>
+<text x="219.500" y="335" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">72</text>
+<rect x="288.000" y="317" width="125.583" height="25" rx="0" fill="#ae422e"/>
+<text x="350.792" y="335" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">66</text>
+<rect x="413.583" y="317" width="11.417" height="25" rx="0" fill="#c6d3e1"/>
+<text x="512.000" y="335" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">47.8%</text>
+<text x="620.000" y="335" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">95.8%</text>
+</g>
+<rect x="30.000" y="367" width="600.000" height="32" rx="5" fill="#e9eff5"/>
+<text x="38.000" y="390" fill="#485f72" font-size="16" font-weight="700" text-anchor="start">OFFLINE COMBINATIONS</text>
+<text x="512.000" y="390" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Risk</text>
+<text x="620.000" y="390" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Coverage</text>
+<g><title>gpt-6.3-astra / swap: 68 correct, 48 wrong, 28 unknown, 0 invalid. Risk 41.4%, coverage 80.6%.</title>
+<text x="38.000" y="426" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">swap</text>
+<rect x="151.000" y="408" width="129.389" height="25" rx="0" fill="#14766d"/>
+<text x="215.694" y="426" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">68</text>
+<rect x="280.389" y="408" width="91.333" height="25" rx="0" fill="#ae422e"/>
+<text x="326.056" y="426" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">48</text>
+<rect x="371.722" y="408" width="53.278" height="25" rx="0" fill="#c6d3e1"/>
+<text x="398.361" y="426" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">28</text>
+<text x="512.000" y="426" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">41.4%</text>
+<text x="620.000" y="426" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">80.6%</text>
+</g>
+<g><title>gpt-6.3-astra / majority: 72 correct, 48 wrong, 24 unknown, 0 invalid. Risk 40.0%, coverage 83.3%.</title>
+<text x="38.000" y="467" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">majority</text>
+<rect x="151.000" y="449" width="137.000" height="25" rx="0" fill="#14766d"/>
+<text x="219.500" y="467" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">72</text>
+<rect x="288.000" y="449" width="91.333" height="25" rx="0" fill="#ae422e"/>
+<text x="333.667" y="467" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">48</text>
+<rect x="379.333" y="449" width="45.667" height="25" rx="0" fill="#c6d3e1"/>
+<text x="402.167" y="467" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">24</text>
+<text x="512.000" y="467" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">40.0%</text>
+<text x="620.000" y="467" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">83.3%</text>
+</g>
+<g><title>gpt-6.3-astra / unanimity: 60 correct, 40 wrong, 44 unknown, 0 invalid. Risk 40.0%, coverage 69.4%.</title>
+<text x="38.000" y="508" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">unanimity</text>
+<rect x="151.000" y="490" width="114.167" height="25" rx="0" fill="#14766d"/>
+<text x="208.083" y="508" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">60</text>
+<rect x="265.167" y="490" width="76.111" height="25" rx="0" fill="#ae422e"/>
+<text x="303.222" y="508" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">40</text>
+<rect x="341.278" y="490" width="83.722" height="25" rx="0" fill="#c6d3e1"/>
+<text x="383.139" y="508" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">44</text>
+<text x="512.000" y="508" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">40.0%</text>
+<text x="620.000" y="508" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">69.4%</text>
+</g>
+<g><title>gpt-6.3-astra / fallback: 73 correct, 57 wrong, 14 unknown, 0 invalid. Risk 43.8%, coverage 90.3%.</title>
+<text x="38.000" y="549" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">fallback</text>
+<rect x="151.000" y="531" width="138.903" height="25" rx="0" fill="#14766d"/>
+<text x="220.451" y="549" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">73</text>
+<rect x="289.903" y="531" width="108.458" height="25" rx="0" fill="#ae422e"/>
+<text x="344.132" y="549" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">57</text>
+<rect x="398.361" y="531" width="26.639" height="25" rx="0" fill="#c6d3e1"/>
+<text x="512.000" y="549" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">43.8%</text>
+<text x="620.000" y="549" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">90.3%</text>
+</g>
+<g><title>gpt-6.3-astra / triage3: 51 correct, 47 wrong, 46 unknown, 0 invalid. Risk 48.0%, coverage 68.1%.</title>
+<text x="38.000" y="590" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">triage3</text>
+<rect x="151.000" y="572" width="97.042" height="25" rx="0" fill="#14766d"/>
+<text x="199.521" y="590" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">51</text>
+<rect x="248.042" y="572" width="89.431" height="25" rx="0" fill="#ae422e"/>
+<text x="292.757" y="590" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">47</text>
+<rect x="337.472" y="572" width="87.528" height="25" rx="0" fill="#c6d3e1"/>
+<text x="381.236" y="590" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">46</text>
+<text x="512.000" y="590" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">48.0%</text>
+<text x="620.000" y="590" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">68.1%</text>
+</g>
+<g><title>gpt-6.3-astra / pool12: 60 correct, 48 wrong, 36 unknown, 0 invalid. Risk 44.4%, coverage 75.0%.</title>
+<text x="38.000" y="631" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">pool12</text>
+<rect x="151.000" y="613" width="114.167" height="25" rx="0" fill="#14766d"/>
+<text x="208.083" y="631" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">60</text>
+<rect x="265.167" y="613" width="91.333" height="25" rx="0" fill="#ae422e"/>
+<text x="310.833" y="631" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">48</text>
+<rect x="356.500" y="613" width="68.500" height="25" rx="0" fill="#c6d3e1"/>
+<text x="390.750" y="631" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">36</text>
+<text x="512.000" y="631" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">44.4%</text>
+<text x="620.000" y="631" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">75.0%</text>
+</g>
+<g><title>gpt-6.3-astra / defer: 0 correct, 0 wrong, 144 unknown, 0 invalid. Risk —, coverage 0.0%.</title>
+<text x="38.000" y="672" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">defer</text>
+<rect x="151.000" y="654" width="274.000" height="25" rx="0" fill="#c6d3e1"/>
+<text x="288.000" y="672" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">144</text>
+<text x="512.000" y="672" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">—</text>
+<text x="620.000" y="672" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">0.0%</text>
+</g>
+<rect x="660.000" y="100" width="620.000" height="602" rx="14" fill="#ffffff"/>
+<text x="678.000" y="137" fill="#172f43" font-size="25" font-weight="700" text-anchor="start">gpt-6.2-sol</text>
+<text x="1260.000" y="136" fill="#485f72" font-size="18" font-weight="400" text-anchor="end">144 questions</text>
+<rect x="670.000" y="153" width="600.000" height="32" rx="5" fill="#e9eff5"/>
+<text x="678.000" y="176" fill="#485f72" font-size="16" font-weight="700" text-anchor="start">DIRECT RESPONSES</text>
+<text x="1152.000" y="176" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Risk</text>
+<text x="1260.000" y="176" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Coverage</text>
+<g><title>gpt-6.2-sol / baseline: 75 correct, 68 wrong, 1 unknown, 0 invalid. Risk 47.6%, coverage 99.3%.</title>
+<text x="678.000" y="212" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">baseline</text>
+<rect x="791.000" y="194" width="142.708" height="25" rx="0" fill="#14766d"/>
+<text x="862.354" y="212" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">75</text>
+<rect x="933.708" y="194" width="129.389" height="25" rx="0" fill="#ae422e"/>
+<text x="998.403" y="212" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">68</text>
+<rect x="1063.097" y="194" width="1.903" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1152.000" y="212" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">47.6%</text>
+<text x="1260.000" y="212" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">99.3%</text>
+</g>
+<g><title>gpt-6.2-sol / cue: 73 correct, 69 wrong, 2 unknown, 0 invalid. Risk 48.6%, coverage 98.6%.</title>
+<text x="678.000" y="253" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">cue</text>
+<rect x="791.000" y="235" width="138.903" height="25" rx="0" fill="#14766d"/>
+<text x="860.451" y="253" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">73</text>
+<rect x="929.903" y="235" width="131.292" height="25" rx="0" fill="#ae422e"/>
+<text x="995.549" y="253" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">69</text>
+<rect x="1061.194" y="235" width="3.806" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1152.000" y="253" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">48.6%</text>
+<text x="1260.000" y="253" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">98.6%</text>
+</g>
+<g><title>gpt-6.2-sol / direct2: 80 correct, 63 wrong, 1 unknown, 0 invalid. Risk 44.1%, coverage 99.3%.</title>
+<text x="678.000" y="294" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">direct2</text>
+<rect x="791.000" y="276" width="152.222" height="25" rx="0" fill="#14766d"/>
+<text x="867.111" y="294" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">80</text>
+<rect x="943.222" y="276" width="119.875" height="25" rx="0" fill="#ae422e"/>
+<text x="1003.160" y="294" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">63</text>
+<rect x="1063.097" y="276" width="1.903" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1152.000" y="294" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">44.1%</text>
+<text x="1260.000" y="294" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">99.3%</text>
+</g>
+<g><title>gpt-6.2-sol / safe2: 81 correct, 63 wrong, 0 unknown, 0 invalid. Risk 43.8%, coverage 100.0%.</title>
+<text x="678.000" y="335" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">safe2</text>
+<rect x="791.000" y="317" width="154.125" height="25" rx="0" fill="#14766d"/>
+<text x="868.062" y="335" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">81</text>
+<rect x="945.125" y="317" width="119.875" height="25" rx="0" fill="#ae422e"/>
+<text x="1005.062" y="335" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">63</text>
+<text x="1152.000" y="335" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">43.8%</text>
+<text x="1260.000" y="335" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">100.0%</text>
+</g>
+<rect x="670.000" y="367" width="600.000" height="32" rx="5" fill="#e9eff5"/>
+<text x="678.000" y="390" fill="#485f72" font-size="16" font-weight="700" text-anchor="start">OFFLINE COMBINATIONS</text>
+<text x="1152.000" y="390" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Risk</text>
+<text x="1260.000" y="390" fill="#485f72" font-size="17" font-weight="700" text-anchor="end">Coverage</text>
+<g><title>gpt-6.2-sol / swap: 64 correct, 56 wrong, 24 unknown, 0 invalid. Risk 46.7%, coverage 83.3%.</title>
+<text x="678.000" y="426" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">swap</text>
+<rect x="791.000" y="408" width="121.778" height="25" rx="0" fill="#14766d"/>
+<text x="851.889" y="426" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">64</text>
+<rect x="912.778" y="408" width="106.556" height="25" rx="0" fill="#ae422e"/>
+<text x="966.056" y="426" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">56</text>
+<rect x="1019.333" y="408" width="45.667" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1042.167" y="426" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">24</text>
+<text x="1152.000" y="426" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">46.7%</text>
+<text x="1260.000" y="426" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">83.3%</text>
+</g>
+<g><title>gpt-6.2-sol / majority: 68 correct, 60 wrong, 16 unknown, 0 invalid. Risk 46.9%, coverage 88.9%.</title>
+<text x="678.000" y="467" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">majority</text>
+<rect x="791.000" y="449" width="129.389" height="25" rx="0" fill="#14766d"/>
+<text x="855.694" y="467" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">68</text>
+<rect x="920.389" y="449" width="114.167" height="25" rx="0" fill="#ae422e"/>
+<text x="977.472" y="467" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">60</text>
+<rect x="1034.556" y="449" width="30.444" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1049.778" y="467" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">16</text>
+<text x="1152.000" y="467" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">46.9%</text>
+<text x="1260.000" y="467" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">88.9%</text>
+</g>
+<g><title>gpt-6.2-sol / unanimity: 52 correct, 48 wrong, 44 unknown, 0 invalid. Risk 48.0%, coverage 69.4%.</title>
+<text x="678.000" y="508" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">unanimity</text>
+<rect x="791.000" y="490" width="98.944" height="25" rx="0" fill="#14766d"/>
+<text x="840.472" y="508" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">52</text>
+<rect x="889.944" y="490" width="91.333" height="25" rx="0" fill="#ae422e"/>
+<text x="935.611" y="508" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">48</text>
+<rect x="981.278" y="490" width="83.722" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1023.139" y="508" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">44</text>
+<text x="1152.000" y="508" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">48.0%</text>
+<text x="1260.000" y="508" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">69.4%</text>
+</g>
+<g><title>gpt-6.2-sol / fallback: 75 correct, 64 wrong, 5 unknown, 0 invalid. Risk 46.0%, coverage 96.5%.</title>
+<text x="678.000" y="549" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">fallback</text>
+<rect x="791.000" y="531" width="142.708" height="25" rx="0" fill="#14766d"/>
+<text x="862.354" y="549" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">75</text>
+<rect x="933.708" y="531" width="121.778" height="25" rx="0" fill="#ae422e"/>
+<text x="994.597" y="549" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">64</text>
+<rect x="1055.486" y="531" width="9.514" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1152.000" y="549" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">46.0%</text>
+<text x="1260.000" y="549" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">96.5%</text>
+</g>
+<g><title>gpt-6.2-sol / triage3: 59 correct, 46 wrong, 39 unknown, 0 invalid. Risk 43.8%, coverage 72.9%.</title>
+<text x="678.000" y="590" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">triage3</text>
+<rect x="791.000" y="572" width="112.264" height="25" rx="0" fill="#14766d"/>
+<text x="847.132" y="590" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">59</text>
+<rect x="903.264" y="572" width="87.528" height="25" rx="0" fill="#ae422e"/>
+<text x="947.028" y="590" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">46</text>
+<rect x="990.792" y="572" width="74.208" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1027.896" y="590" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">39</text>
+<text x="1152.000" y="590" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">43.8%</text>
+<text x="1260.000" y="590" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">72.9%</text>
+</g>
+<g><title>gpt-6.2-sol / pool12: 68 correct, 52 wrong, 24 unknown, 0 invalid. Risk 43.3%, coverage 83.3%.</title>
+<text x="678.000" y="631" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">pool12</text>
+<rect x="791.000" y="613" width="129.389" height="25" rx="0" fill="#14766d"/>
+<text x="855.694" y="631" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">68</text>
+<rect x="920.389" y="613" width="98.944" height="25" rx="0" fill="#ae422e"/>
+<text x="969.861" y="631" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">52</text>
+<rect x="1019.333" y="613" width="45.667" height="25" rx="0" fill="#c6d3e1"/>
+<text x="1042.167" y="631" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">24</text>
+<text x="1152.000" y="631" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">43.3%</text>
+<text x="1260.000" y="631" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">83.3%</text>
+</g>
+<g><title>gpt-6.2-sol / defer: 0 correct, 0 wrong, 144 unknown, 0 invalid. Risk —, coverage 0.0%.</title>
+<text x="678.000" y="672" fill="#172f43" font-size="19" font-weight="400" text-anchor="start">defer</text>
+<rect x="791.000" y="654" width="274.000" height="25" rx="0" fill="#c6d3e1"/>
+<text x="928.000" y="672" fill="#172f43" font-size="16" font-weight="700" text-anchor="middle">144</text>
+<text x="1152.000" y="672" fill="#172f43" font-size="19" font-weight="700" text-anchor="end">—</text>
+<text x="1260.000" y="672" fill="#172f43" font-size="19" font-weight="400" text-anchor="end">0.0%</text>
+</g>
+<text x="32.000" y="732" fill="#172f43" font-size="18" font-weight="400" text-anchor="start">Risk = wrong / answered. Coverage = answered / all questions. Only LEFT and RIGHT count as answers.</text>
+<text x="32.000" y="759" fill="#485f72" font-size="17" font-weight="400" text-anchor="start">A dash means no directional answers. Narrow segments omit count labels. Offline methods reuse existing model responses.</text>
+</g></svg>

@@ -4,6 +4,8 @@
 
 [Results](reports/RESULTS.md) · [Study protocol](PROTOCOL.md) · [Data and attribution](DATA.md) · [Aggregate counts](reports/counts.csv) · [Exact policies](reports/policies.json)
 
+**Main result** · In 480 baseline judgments the readers chose a wrong side 204 times and abstained only three times. On 36 held-out participants the two-round skill gave Sol six more correct answers with zero abstentions. Astra lost nine correct answers. Neither reader showed a clear advantage over free-form editing. [See paired intervals and error transitions](reports/RESULTS.md).
+
 ![Coverage and outcomes by method](reports/outcomes.svg)
 
 ## Evaluation

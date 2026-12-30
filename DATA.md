@@ -33,4 +33,4 @@ For each selected pair, use the same axial indices in the two extra masks and de
 
 The repository uses an allowlist for public files. Check staged content before publishing. Keep all clinical data outside public paths.
 
-The public release omits geometry and display subsets, the entire largest-component breakdown and small anatomical strata. Publishing both a total and a subtotal can expose a small group through subtraction. The checks reduce this risk but do not provide a formal privacy guarantee. The imaging data license applies to the original research data. No additional license for the code has been assigned.
+The public release omits geometry and display subsets, the entire largest-component breakdown and detailed anatomical strata. Proxy, area-gap and annotation subgroups report wrong decisions per total views only. This avoids linking rare abstentions across subgroup tables. Publishing both a total and a subtotal can expose a small group through subtraction. The checks reduce this risk but do not provide a formal privacy guarantee. The imaging data license applies to the original research data. No additional license for the code has been assigned.

@@ -16,24 +16,62 @@ DIAGNOSTICS = (
     "gt10_le15",
     "gt5_le10",
     "le5",
-    "four_wrong",
-    "four_wrong_despite_agreement",
-    "two_orders_and_languages_all_abstained",
 )
+
+
+def counts(row):
+    """Omit stratum-specific abstentions and denominators that reveal them."""
+    return {k: row[k] for k in ("n_blocks", "n", "wrong")} if row else None
+
+
+def check_public(stats, public):
+    check(set(public) == set(MODELS), "reader coverage")
+    for m in MODELS:
+        check(set(public[m]) == set(PUBLIC_CUES), "unexpected comparison")
+        baseline = stats["all"][m]["baseline"]
+        diag = baseline["diagnostics"]
+        check(
+            set(diag) == {*DIAGNOSTICS, "four_wrong", "four_wrong_despite_agreement"}, "diagnostics"
+        )
+        partitions = [
+            [diag[k] for k in subset]
+            for subset in (
+                ("all_agree", "both_opposite", "one_opposite"),
+                ("gt10_le15", "gt5_le10", "le5"),
+                ("all_agree", "any_disagreement"),
+            )
+        ]
+        for group in public[m].values():
+            check(set(group) == {"aligned", "opposed", "tied"}, "unexpected group")
+            partitions.append(list(group.values()))
+        for rows in partitions:
+            for r in filter(None, rows):
+                check(
+                    r == counts(r) and r["n"] == 4 * r["n_blocks"] and 0 <= r["wrong"] <= r["n"],
+                    "check public diagnostic fields",
+                )
+                check(r["n_blocks"] >= 10, "small group")
+            for k in ("n_blocks", "n", "wrong"):
+                check(sum(r[k] for r in rows if r) == baseline["scores"][k], "partition total")
 
 
 def reduce_tables(stats, proxies):
     """Keep the combined cohort diagnostics, suppress small subdivisions jointly."""
     stats = deepcopy(stats)
-    public = {m: {k: proxies[m][k] for k in PUBLIC_CUES} for m in MODELS}
+    public = {
+        m: {k: {name: counts(row) for name, row in proxies[m][k].items()} for k in PUBLIC_CUES}
+        for m in MODELS
+    }
     for part in ("all", "test", "validation", "dev"):
         for m in MODELS:
             for record in stats[part][m].values():
                 diagnostics = record.pop("diagnostics", {})
                 if part == "all":
-                    record["diagnostics"] = {k: diagnostics[k] for k in DIAGNOSTICS}
+                    record["diagnostics"] = {k: counts(diagnostics[k]) for k in DIAGNOSTICS}
+                    for k in ("four_wrong", "four_wrong_despite_agreement"):
+                        record["diagnostics"][k] = diagnostics[k]
+                del record["by_level"]
                 if part in ("dev", "validation"):
-                    del record["by_level"]
                     record["scores"] = {
                         k: v for k, v in record["scores"].items() if "higher_slice" not in k
                     }
@@ -58,7 +96,7 @@ def package():
     stats, proxies = read(src / "results.json"), read(src / "proxies.json")
     audit(stats, proxies)
     summary, public = reduce_tables(stats, proxies)
-    audit(summary, public, PUBLIC_CUES)
+    check_public(summary, public)
     files = {
         name: (src / name).read_bytes()
         for name in ("counts.csv", "outcomes.svg", "trajectory.json", "policies.json")
