@@ -14,6 +14,7 @@ from .dual_io import fetch, frozen, identity, image_bytes, lock, parallel, parse
 HOME = ROOT / "rsi07"
 EXTERNAL = HOME / "udes"
 BASE = prompt("none")
+UDES_MANIFEST = "db0d588bd886362348064bd2727f01bf226e660960407c5264db546a55876631"
 
 
 def layout(views, external=False):
@@ -27,6 +28,11 @@ def layout(views, external=False):
     random.Random(71019).shuffle(people)
     dev = set(people[:60])
     check(len(people) == (112 if external else 108) and len(by) == 215, "cohort")
+    check(
+        {s for s, g in by if g == "near"} == set(people),
+        "every participant needs a near pair",
+    )
+    check(all(g in ("near", "far") for _, g in by), "unexpected gap")
     rows = []
     for gap in ("near", "far"):
         ids = sorted(s for s, g in by if g == gap)
@@ -58,8 +64,10 @@ def source(part):
     ext = part == "external"
     root = EXTERNAL if ext else OLD
     views = read(root / "views.json")
-    if not ext:
-        check(digest(dumps(views)) == MANIFEST, "old views")
+    check(
+        digest(dumps(views)) == (UDES_MANIFEST if ext else MANIFEST),
+        "view manifest mismatch",
+    )
     return [r for r in layout(views, ext) if r["split"] == part]
 
 
@@ -212,11 +220,32 @@ def develop(live=False, workers=8):
     return results
 
 
+def implementation():
+    names = (
+        "core",
+        "cue_run",
+        "dual_io",
+        "hosted",
+        "rsi_run",
+        "rsi_rules",
+        "rsi_stats",
+        "rsi_eval",
+        "udes_data",
+        "udes_pairs",
+        "cue_pairs",
+        "data",
+    )
+    return {
+        name: digest((ROOT / "harness" / (name + ".py")).read_bytes()) for name in names
+    }
+
+
 def external(freeze=False, live=False, workers=8):
     result = develop()
     views = read(EXTERNAL / "views.json")
     spec = {
         "views": digest(dumps(views)),
+        "implementation": implementation(),
         "choices": digest(dumps(result)),
         "base": BASE,
         "protocol": digest((ROOT / "RSI07.md").read_bytes()),
@@ -245,18 +274,19 @@ if __name__ == "__main__":
         not args.send_to_codex or args.develop or args.external,
         "choose an explicit live stage",
     )
-    with lock(HOME):
-        if args.develop:
-            develop(args.send_to_codex, args.workers)
-        elif args.external or args.freeze_external:
-            external(args.freeze_external, args.send_to_codex, args.workers)
-        else:
-            print(
-                "Offline status",
-                len(list((HOME / "readers").glob("*/*.json"))),
-                "image replies",
-                len(list((HOME / "editors").glob("*/*.json"))),
-                "edits",
-                len(list(HOME.rglob("*.pending"))),
-                "pending",
-            )
+    if args.develop or args.external or args.freeze_external:
+        with lock(HOME):
+            if args.develop:
+                develop(args.send_to_codex, args.workers)
+            else:
+                external(args.freeze_external, args.send_to_codex, args.workers)
+    else:
+        print(
+            "Offline status",
+            len(list((HOME / "readers").glob("*/*.json"))),
+            "image replies",
+            len(list((HOME / "editors").glob("*/*.json"))),
+            "edits",
+            len(list(HOME.rglob("*.pending"))),
+            "pending",
+        )

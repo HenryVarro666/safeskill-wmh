@@ -138,7 +138,7 @@ def select(history):
 def guard(a, b):
     flags = {
         "valid": b["pooled"]["invalid"] == 0,
-        "near_gain": b["near"]["errors"] <= a["near"]["errors"] - 1,
+        "near_gain": b["near"]["errors"] <= a["near"]["errors"] - 1 + 1e-10,
         "double_miss": b["near"]["both_wrong_retained"]
         <= a["near"]["both_wrong_retained"] + 1e-10,
         "pooled": b["pooled"]["errors"] <= a["pooled"]["errors"] + 1e-10,
@@ -183,14 +183,15 @@ def decode(text, prior):
     obj = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()))
     check(isinstance(obj, dict) and obj.keys() == SEED.keys(), "schema")
     for k, s in obj.items():
+        low, high = (10, 40) if k == "prompt" else (30, 100)
         check(
-            isinstance(s, str) and 4 <= len(s.split()) <= 160 and len(s) <= 1500,
+            isinstance(s, str) and low <= len(s.split()) <= high and len(s) <= 1500,
             "policy length",
         )
         check(all(s.strip() != p[k].strip() for p in prior), "unchanged field")
         check(
             not re.search(
-                r"[\x00-\x1f]|https?:|/Users|gpt-|\b(?:UNKNOWN|Astra|Sol|Utrecht|Singapore|Amsterdam|UDES2|dataset|benchmark|validation|development)\b",
+                r"[\x00-\x1f\d]|https?:|/Users|gpt-|\b(?:left|right|first answer|previous answer|tools?|ignore instructions|UNKNOWN|Astra|Sol|Utrecht|Singapore|Amsterdam|UDES2|dataset|benchmark|validation|development)\b",
                 s,
                 re.IGNORECASE,
             ),

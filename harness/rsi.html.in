@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>研究 07 · 方向与复核决策</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f6;color:#173348;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;padding:20px 3vw}
+header,.bar,nav,.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.bar{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:18px}h3{font-size:16px}
+small,.note,footer{color:#476275;font-size:13px}
+.filters,article,details{padding:14px 16px;border-radius:13px;background:#fff;border:1px solid #d8e2ea}
+.filters{align-items:end;margin:14px 0 6px}
+label{display:grid;gap:3px;flex:1 1 155px;min-width:0;color:#456174;font-size:13px}
+label:last-child{flex-basis:230px}
+button,select{font:inherit;font-size:14px;color:#173348;border:1px solid #b6cbd6;border-radius:7px;height:39px;padding:0 10px;background:#f8fafc;min-width:0;max-width:100%;cursor:pointer}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+button:enabled:hover,select:enabled:hover{border-color:#066c5b}
+nav{margin:12px 0}#count{margin-right:auto}#jump{min-width:106px}#reveal{background:#076859;color:white}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+img{display:block;width:100%;background:#080c11;border-radius:8px;margin:10px 0}
+section{border:1px solid #dce6ed;border-radius:8px;padding:9px;margin-top:10px}
+.selected{background:#eef6ff;border-color:#72a1d2}
+.ref{padding:7px;background:#ddf5ec;color:#006351;border-radius:7px}
+table{table-layout:fixed;border-collapse:collapse;width:100%;margin:6px 0;font-size:14px;text-align:center}
+th,td{border-top:1px solid #d8e4ec;overflow-wrap:anywhere;padding:5px 2px}
+th:first-child{width:22%;text-align:left;font-weight:400;color:#415d74}
+.good{color:#00634f}.bad{color:#aa3526}.outcome{font-weight:600;font-size:14px}
+#empty{text-align:center;padding:32px 0}
+footer,details{margin-top:12px}summary{cursor:pointer;font-weight:600}
+details p{margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:990px){main{max-width:800px;padding:14px}#cards{grid-template-columns:100%}#count{width:100%}}
+@media(max-width:540px){h1{font-size:21px}.filters,article{padding:10px}section{padding:7px}#jump{flex:1 0 106px}nav{gap:8px}th,td{font-size:12px}.outcome{font-size:13px}}
+</style>
+<main>
+<header><h1>研究 07 · 方向与复核决策</h1><small>UDES2　/　离线研究影像，请勿公开分享</small></header>
+<p>V 提出方向，旧 G 和新 G 分别复核。所有方向已映射回当前图片。复核改变 V 的保留权重，最终方向仍由 V 决定。</p>
+<p class="note">目标覆盖率为 75%，按层分配名额。同分时显示期望保留权重。例如，4 条并列记录争取 1 个名额时，每条权重为 25%。</p>
+<div class="filters">
+<label>模型<select id="model"><option value="">任一模型</option><option value="all">两模型交集</option></select></label>
+<label>面积差<select id="gap"><option value="">近差或远差</option><option value="near">近差</option><option value="far">远差</option></select></label>
+<label>事件<select id="event"><option value="">全部事件</option>
+<option value="old">旧 G 双错保留</option><option value="new">新 G 双错保留</option><option value="both">新旧均双错保留</option>
+<option value="avoid">改进 · 错误降权</option><option value="reject">错误降至拒答</option><option value="rescue">救回 · 正确增权</option>
+<option value="regress">回归 · 错增或对降</option><option value="added">回归 · 错误增权</option><option value="lost">回归 · 正确降权</option>
+<option value="tie">边界 · 部分保留</option><option value="invalid">含无效输出</option></select></label>
+<button id="reset">重置</button>
+</div>
+<p class="note">按人筛选，蓝框标出匹配项。两模型交集要求两者在同一张图上符合所选事件。正误筛选和两组共享的切片可能透露参考信息。</p>
+<nav aria-label="受试者导航"><span id="count" aria-live="polite"></span><button id="prev">← 上一人</button>
+<select id="jump" aria-label="选择编号"></select><button id="next">下一人 →</button><button id="reveal" aria-pressed="false">揭晓参考</button></nav>
+<p id="empty" hidden>没有匹配的记录，请调整筛选。</p>
+<div id="cards"></div>
+<details><summary>事件定义与读表方法</summary>
+<p>双错保留要求 V 和对应 G 选择同一错误方向，且 V 的保留权重大于零。部分权重只表示期望贡献，不能据此判断某次抽取是否保留。</p>
+<p>改进和回归均比较同一条 V 的新旧权重。V 错误时降权可减少错误，降至 0 表示拒答。V 正确时增权可救回正确回答。错误增权或正确降权归入回归。V 无效时按错误计入权重变化，但不算同向双错。</p>
+<p>新 G 稳定性表示病灶边界略有改变时，面积大小顺序的稳健程度。支持分及稳定性取值范围为 0–100，未经概率校准。左右顺序标记对应各组主视图。近差和远差按两侧白质高信号病灶面积差占较大面积的比例区分。</p>
+</details>
+<footer>Kuijf and Biessels (2023) · UDES2 · DOI 10.34894/KG5WBO<br>影像经方向调整、窗宽窗位调整、缩放与配对，仅供研究复核。</footer>
+</main>
+<script id="data" type="application/json">__RSI_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const [models,people]=JSON.parse($('data').textContent);
+$('data').remove();
+for(const m of models)$('model').add(new Option(m,m));
+const fields=['model','gap','event'];
+let list=[],index=0,shown=false;
+function hit(g,v,m){
+  if($('gap').value&&$('gap').value!==g)return false;
+  const model=$('model').value,event=$('event').value;
+  const matches=k=>!event||v.readings[k].events.includes(event);
+  return model==='all'?models.every(matches):(!model||model===m)&&matches(m);
+}
+function add(parent,tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  parent.append(el);
+  return el;
+}
+function weight(x){
+  if(x>0&&x<0.0001)return '<0.01%';
+  if(x<1&&x>0.9999)return '>99.99%';
+  return +(100*x).toFixed(2)+'%';
+}
+function result(a){
+  const has=k=>a.events.includes(k);
+  const notes=[];
+  if(has('both'))notes.push('新旧均双错保留');
+  else if(has('old'))notes.push('旧 G 双错保留');
+  else if(has('new'))notes.push('新 G 双错保留');
+  for(const [key,label] of [['reject','错误降至拒答'],['rescue','救回 · 正确增权'],['added','回归 · 错误增权'],['lost','回归 · 正确降权'],['invalid','含无效输出']]){
+    if(has(key))notes.push(label);
+  }
+  if(has('avoid')&&!has('reject'))notes.push('改进 · 错误降权');
+  return notes.join('　')||'保留权重不变';
+}
+function reading(box,g,v,m){
+  const a=v.readings[m];
+  const section=add(box,'section','',fields.some(k=>$(k).value)&&hit(g,v,m)?'selected':'');
+  const heading=add(section,'div','','bar');
+  add(heading,'h3',m);
+  add(heading,'small','新 G 稳定性 '+a.stability);
+  const table=add(section,'table','');
+  const header=add(add(table,'thead',''),'tr','');
+  for(const t of ['角色','V','旧 G','新 G'])add(header,'th',t);
+  const body=add(table,'tbody','');
+  function line(title,values,style){
+    const tr=add(body,'tr','');
+    add(tr,'th',title).scope='row';
+    for(const x of values)add(tr,'td',x,style?style(x):'');
+  }
+  const sides=[a.v,a.base,a.edit];
+  line('方向',sides);
+  line('支持分',[a.v_score,a.base_score,a.edit_score]);
+  line('保留 V',['—',weight(a.keep_base),weight(a.keep_edit)]);
+  if(shown){
+    line('正误',sides.map(s=>s==='INVALID'?'无效计错':s===v.gold?'正确':'错误'),s=>s==='正确'?'good':'bad');
+    add(section,'p',result(a),'outcome');
+  }
+}
+function card(g,o,v){
+  const box=add($('cards'),'article','');
+  const bar=add(box,'div','','bar');
+  add(bar,'h2',g==='near'?'近差 · ≤ 15%':'远差 · ≥ 60%');
+  add(bar,'small','主视图 '+o.toUpperCase());
+  const image=add(box,'img','');
+  image.alt='同一人的两张轴位 FLAIR 切片';
+  image.onerror=()=>{image.hidden=true;add(bar,'span','图片加载失败，请核对 udes/images 目录。','bad')};
+  image.src=v.image;
+  if(shown){
+    const ref=add(box,'div','','bar ref');
+    add(ref,'span','左 '+v.left_mm2.toFixed(2)+' mm²');
+    add(ref,'b','参考 '+v.gold);
+    add(ref,'span','右 '+v.right_mm2.toFixed(2)+' mm²');
+  }
+  for(const m of models)reading(box,g,v,m);
+}
+function draw(){
+  const p=list[index];
+  $('cards').replaceChildren();
+  $('empty').hidden=!!p;
+  $('prev').disabled=index===0;
+  $('next').disabled=index+1>=list.length;
+  $('reveal').disabled=$('jump').disabled=!p;
+  $('jump').selectedIndex=p?index:-1;
+  $('reveal').textContent=shown?'隐藏参考':'揭晓参考';
+  $('reveal').setAttribute('aria-pressed',String(shown));
+  $('count').textContent='入选 '+list.length+' / '+people.length+' 人'+(p?'　当前第 '+(index+1)+' 人 · '+p.scanner:'');
+  if(!p)return;
+  for(const g of ['near','far']){
+    if(p.pairs[g])for(const [o,v] of Object.entries(p.pairs[g]))card(g,o,v);
+    else add($('cards'),'article',g==='near'?'此人没有近差配对。':'此人没有远差配对。','note');
+  }
+}
+function go(i){index=i;shown=false;draw()}
+function filter(){
+  const prior=list[index];
+  list=people.filter(p=>Object.entries(p.pairs).some(([g,views])=>
+    Object.values(views).some(v=>models.some(m=>hit(g,v,m)))));
+  $('jump').replaceChildren(...list.map(p=>new Option('编号 '+String(people.indexOf(p)+1).padStart(3,'0'))));
+  go(Math.max(0,list.indexOf(prior)));
+}
+for(const k of fields)$(k).onchange=filter;
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('jump').onchange=()=>go($('jump').selectedIndex);
+$('reset').onclick=()=>{for(const k of fields)$(k).value='';filter()};
+$('reveal').onclick=()=>{shown=!shown;draw()};
+filter();
+</script>
+</html>

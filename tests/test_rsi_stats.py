@@ -1,16 +1,18 @@
+import unittest
 from collections import defaultdict
 from fractions import Fraction
 from random import Random
-import unittest
 
 from harness.rsi_stats import summarize
 
 
 def row(subject, gap, wrong, baseline, challenger):
-    return dict(
-        subject=subject, gap=gap, wrong=wrong,
-        scores=dict(baseline=baseline, challenger=challenger, equal=baseline),
-    )
+    return {
+        "subject": subject,
+        "gap": gap,
+        "wrong": wrong,
+        "scores": {"baseline": baseline, "challenger": challenger, "equal": baseline},
+    }
 
 
 class RiskStatsTests(unittest.TestCase):
@@ -86,12 +88,18 @@ class RiskStatsTests(unittest.TestCase):
             draw = [r for s in chosen for r in clusters[s]]
             values.append(risk(draw, "challenger") - risk(draw, "baseline"))
         values.sort()
-        for key, p in (("ci97_5_low", .0125), ("ci97_5_high", .9875),
-                       ("ci95_low", .025), ("ci95_high", .975)):
+        for key, p in (
+            ("ci97_5_low", 0.0125),
+            ("ci97_5_high", 0.9875),
+            ("ci95_low", 0.025),
+            ("ci95_high", 0.975),
+        ):
             x = p * (len(values) - 1)
             i = int(x)
             expected = values[i] + (values[i + 1] - values[i]) * (x - i)
-            self.assertAlmostEqual(result["pooled"]["methods"]["challenger"][key], expected)
+            self.assertAlmostEqual(
+                result["pooled"]["methods"]["challenger"][key], expected
+            )
 
     def test_empty_far_and_single_subject(self):
         result = summarize([row("a", "near", 1, 7, 0)], draws=12)
@@ -99,14 +107,19 @@ class RiskStatsTests(unittest.TestCase):
         self.assertIsNone(result["far"]["baseline_risk"])
         self.assertIsNone(result["far"]["methods"]["challenger"]["delta"])
         self.assertEqual(result["near"]["baseline_risk"], 1)
-        self.assertTrue(result["near"]["methods"]["challenger"]["degeneracy"]["constant_bootstrap"])
+        self.assertTrue(
+            result["near"]["methods"]["challenger"]["degeneracy"]["constant_bootstrap"]
+        )
 
     def test_rejects_duplicates_and_inconsistent_scores(self):
         a = row("a", "near", 1, 7, 0)
         b = row("b", "near", 0, 6, 2)
-        for invalid in ([a, a], [{**a, "gap": "far"}],
-                        [a, {**b, "scores": {"baseline": 1, "challenger": 2}}],
-                        [{**a, "wrong": True}]):
+        for invalid in (
+            [a, a],
+            [{**a, "gap": "far"}],
+            [a, {**b, "scores": {"baseline": 1, "challenger": 2}}],
+            [{**a, "wrong": True}],
+        ):
             with self.assertRaises(ValueError):
                 summarize(invalid, draws=10)
 
