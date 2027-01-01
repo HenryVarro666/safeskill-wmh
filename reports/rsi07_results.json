@@ -1,0 +1,2078 @@
+{
+  "external_lock_sha256": "fb42b4e87611b5d312d7f95b4116b462097555b217cb1bb58a53d9d6f27414cc",
+  "models": {
+    "gpt-6.2-sol": {
+      "far": {
+        "audit": {
+          "baseline": {
+            "agreement_only": {
+              "coverage": 0.9320388349514563,
+              "errors": 6.0,
+              "near_retained": 0.0,
+              "retained": 96.0,
+              "risk": 0.0625
+            },
+            "mean_min_correct": 72.05555555555556,
+            "mean_min_double": 51.5,
+            "score_concordance": 0.8722222222222222,
+            "support_concordance": 0.8722222222222222
+          },
+          "broken_double": 2,
+          "challenger": {
+            "agreement_only": {
+              "coverage": 0.9223300970873787,
+              "errors": 4.0,
+              "near_retained": 0.0,
+              "retained": 95.0,
+              "risk": 0.042105263157894736
+            },
+            "mean_min_correct": 69.71428571428571,
+            "mean_min_double": 62.25,
+            "mean_stability_correct": 80.07692307692308,
+            "mean_stability_double": 73.75,
+            "score_concordance": 0.7348901098901099,
+            "stability_concordance": 0.7348901098901099,
+            "support_concordance": 0.7129120879120879
+          },
+          "correct_lost": 8.6,
+          "correct_recovered": 9.5,
+          "error_added": 0.1,
+          "error_removed": 1.0,
+          "first_errors": 7,
+          "fresh_double": 0,
+          "fresh_double_kept_edit": 0.0,
+          "invalid": {
+            "base": 0,
+            "edit": 0,
+            "v": 0
+          },
+          "new_double": 4,
+          "new_double_kept_edit": 1.1,
+          "old_double": 6,
+          "old_double_added": 0.1,
+          "old_double_high_kept": 0.0,
+          "old_double_high_support": 0,
+          "old_double_kept_base": 2.0,
+          "old_double_kept_edit": 1.1,
+          "old_double_removed": 1.0,
+          "removed_after_disagreement": 0.0,
+          "removed_despite_agreement": 1.0,
+          "still_double": 4
+        },
+        "baseline_risk": 0.025889967637540454,
+        "curve": {
+          "100": {
+            "baseline": {
+              "coverage": 1.0,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.06796116504854369
+            },
+            "challenger": {
+              "coverage": 1.0,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.06796116504854369
+            },
+            "first_support": {
+              "coverage": 1.0,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.06796116504854369
+            },
+            "guarded": {
+              "coverage": 1.0,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.06796116504854369
+            },
+            "prompt_only": {
+              "coverage": 1.0,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.06796116504854369
+            },
+            "score_only": {
+              "coverage": 1.0,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.06796116504854369
+            }
+          },
+          "50": {
+            "baseline": {
+              "coverage": 0.5,
+              "errors": 0.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.0
+            },
+            "challenger": {
+              "coverage": 0.5,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.019417475728155338
+            },
+            "first_support": {
+              "coverage": 0.5,
+              "errors": 2.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.038834951456310676
+            },
+            "guarded": {
+              "coverage": 0.5,
+              "errors": 0.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.0
+            },
+            "prompt_only": {
+              "coverage": 0.5,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.019417475728155338
+            },
+            "score_only": {
+              "coverage": 0.5,
+              "errors": 0.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.0
+            }
+          },
+          "75": {
+            "baseline": {
+              "coverage": 0.75,
+              "errors": 2.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.025889967637540454
+            },
+            "challenger": {
+              "coverage": 0.75,
+              "errors": 1.1,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.01423948220064725
+            },
+            "first_support": {
+              "coverage": 0.75,
+              "errors": 3.28125,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.04247572815533981
+            },
+            "guarded": {
+              "coverage": 0.75,
+              "errors": 2.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.025889967637540454
+            },
+            "prompt_only": {
+              "coverage": 0.75,
+              "errors": 2.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.025889967637540454
+            },
+            "score_only": {
+              "coverage": 0.75,
+              "errors": 2.0833333333333335,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.02696871628910464
+            }
+          },
+          "90": {
+            "baseline": {
+              "coverage": 0.9,
+              "errors": 5.7,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.061488673139158574
+            },
+            "challenger": {
+              "coverage": 0.9,
+              "errors": 4.0,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.043149946062567425
+            },
+            "first_support": {
+              "coverage": 0.9,
+              "errors": 5.34,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.05760517799352751
+            },
+            "guarded": {
+              "coverage": 0.9,
+              "errors": 5.7,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.061488673139158574
+            },
+            "prompt_only": {
+              "coverage": 0.9,
+              "errors": 3.7,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.039913700107874865
+            },
+            "score_only": {
+              "coverage": 0.9,
+              "errors": 4.7,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.05070118662351672
+            }
+          }
+        },
+        "methods": {
+          "challenger": {
+            "ci95_high": 0.030050855293573733,
+            "ci95_low": -0.038834951456310676,
+            "ci97_5_high": 0.038834951456310676,
+            "ci97_5_low": -0.03948759439050701,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.011650485436893204,
+            "draws": 10000,
+            "paired_losses": 0.1,
+            "paired_wins": 1.0,
+            "risk": 0.01423948220064725
+          },
+          "first_support": {
+            "ci95_high": 0.0517799352750809,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.05501618122977346,
+            "ci97_5_low": -0.0016181229773462764,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.016585760517799353,
+            "draws": 10000,
+            "paired_losses": 1.28125,
+            "paired_wins": 0.0,
+            "risk": 0.04247572815533981
+          },
+          "guarded": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": true,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.025889967637540454
+          },
+          "prompt_only": {
+            "ci95_high": 0.009708737864077666,
+            "ci95_low": -0.012944983818770227,
+            "ci97_5_high": 0.013869625520110954,
+            "ci97_5_low": -0.01747793468667255,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.025889967637540454
+          },
+          "score_only": {
+            "ci95_high": 0.03640776699029126,
+            "ci95_low": -0.03308387270765912,
+            "ci97_5_high": 0.03883495145631068,
+            "ci97_5_low": -0.03843162467252273,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.001078748651564186,
+            "draws": 10000,
+            "paired_losses": 1.0,
+            "paired_wins": 0.9166666666666666,
+            "risk": 0.02696871628910464
+          }
+        },
+        "n": 103,
+        "retained": 77.25,
+        "subjects": 103,
+        "transfer": {
+          "baseline": {
+            "coverage": 0.7572815533980582,
+            "errors": 2.0,
+            "near_retained": 0.0,
+            "point": 262,
+            "retained": 78.0,
+            "risk": 0.02564102564102564,
+            "tie": 1.0
+          },
+          "challenger": {
+            "coverage": 0.8932038834951457,
+            "errors": 4.0,
+            "near_retained": 0.0,
+            "point": 265,
+            "retained": 92.0,
+            "risk": 0.043478260869565216,
+            "tie": 1.0
+          }
+        }
+      },
+      "near": {
+        "audit": {
+          "baseline": {
+            "agreement_only": {
+              "coverage": 0.6785714285714286,
+              "errors": 36.0,
+              "near_retained": 76.0,
+              "retained": 76.0,
+              "risk": 0.47368421052631576
+            },
+            "mean_min_correct": 60.8,
+            "mean_min_double": 59.5,
+            "score_concordance": 0.5288194444444444,
+            "support_concordance": 0.5288194444444444
+          },
+          "broken_double": 6,
+          "challenger": {
+            "agreement_only": {
+              "coverage": 0.7321428571428571,
+              "errors": 38.0,
+              "near_retained": 82.0,
+              "retained": 82.0,
+              "risk": 0.4634146341463415
+            },
+            "mean_min_correct": 59.27272727272727,
+            "mean_min_double": 57.1578947368421,
+            "mean_stability_correct": 69.1590909090909,
+            "mean_stability_double": 67.10526315789474,
+            "score_concordance": 0.569677033492823,
+            "stability_concordance": 0.569677033492823,
+            "support_concordance": 0.5140550239234449
+          },
+          "correct_lost": 4.0,
+          "correct_recovered": 6.0,
+          "error_added": 5.0,
+          "error_removed": 7.0,
+          "first_errors": 57,
+          "fresh_double": 8,
+          "fresh_double_kept_edit": 8.0,
+          "invalid": {
+            "base": 0,
+            "edit": 0,
+            "v": 0
+          },
+          "new_double": 38,
+          "new_double_kept_edit": 38.0,
+          "old_double": 36,
+          "old_double_added": 0.0,
+          "old_double_high_kept": 3.0,
+          "old_double_high_support": 3,
+          "old_double_kept_base": 36.0,
+          "old_double_kept_edit": 31.0,
+          "old_double_removed": 5.0,
+          "removed_after_disagreement": 5.0,
+          "removed_despite_agreement": 0.0,
+          "still_double": 30
+        },
+        "baseline_risk": 0.4880952380952381,
+        "curve": {
+          "100": {
+            "baseline": {
+              "coverage": 1.0,
+              "errors": 57.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.5089285714285714
+            },
+            "challenger": {
+              "coverage": 1.0,
+              "errors": 57.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.5089285714285714
+            },
+            "first_support": {
+              "coverage": 1.0,
+              "errors": 57.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.5089285714285714
+            },
+            "guarded": {
+              "coverage": 1.0,
+              "errors": 57.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.5089285714285714
+            },
+            "prompt_only": {
+              "coverage": 1.0,
+              "errors": 57.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.5089285714285714
+            },
+            "score_only": {
+              "coverage": 1.0,
+              "errors": 57.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.5089285714285714
+            }
+          },
+          "50": {
+            "baseline": {
+              "coverage": 0.5,
+              "errors": 26.2,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.46785714285714286
+            },
+            "challenger": {
+              "coverage": 0.5,
+              "errors": 23.333333333333332,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.4166666666666667
+            },
+            "first_support": {
+              "coverage": 0.5,
+              "errors": 25.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.44642857142857145
+            },
+            "guarded": {
+              "coverage": 0.5,
+              "errors": 26.2,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.46785714285714286
+            },
+            "prompt_only": {
+              "coverage": 0.5,
+              "errors": 26.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.4642857142857143
+            },
+            "score_only": {
+              "coverage": 0.5,
+              "errors": 26.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.4642857142857143
+            }
+          },
+          "75": {
+            "baseline": {
+              "coverage": 0.75,
+              "errors": 41.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.4880952380952381
+            },
+            "challenger": {
+              "coverage": 0.75,
+              "errors": 39.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.4642857142857143
+            },
+            "first_support": {
+              "coverage": 0.75,
+              "errors": 40.06666666666667,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.476984126984127
+            },
+            "guarded": {
+              "coverage": 0.75,
+              "errors": 41.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.4880952380952381
+            },
+            "prompt_only": {
+              "coverage": 0.75,
+              "errors": 39.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.4642857142857143
+            },
+            "score_only": {
+              "coverage": 0.75,
+              "errors": 41.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.4880952380952381
+            }
+          },
+          "90": {
+            "baseline": {
+              "coverage": 0.9,
+              "errors": 50.53333333333333,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.5013227513227513
+            },
+            "challenger": {
+              "coverage": 0.9,
+              "errors": 52.8,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.5238095238095238
+            },
+            "first_support": {
+              "coverage": 0.9,
+              "errors": 50.93333333333333,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.5052910052910053
+            },
+            "guarded": {
+              "coverage": 0.9,
+              "errors": 50.53333333333333,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.5013227513227513
+            },
+            "prompt_only": {
+              "coverage": 0.9,
+              "errors": 52.8,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.5238095238095238
+            },
+            "score_only": {
+              "coverage": 0.9,
+              "errors": 50.53333333333333,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.5013227513227513
+            }
+          }
+        },
+        "methods": {
+          "challenger": {
+            "ci95_high": 0.035714285714285754,
+            "ci95_low": -0.07142857142857151,
+            "ci97_5_high": 0.047619047619047616,
+            "ci97_5_low": -0.08333333333333337,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.023809523809523808,
+            "draws": 10000,
+            "paired_losses": 5.0,
+            "paired_wins": 7.0,
+            "risk": 0.4642857142857143
+          },
+          "first_support": {
+            "ci95_high": 0.04831932773109249,
+            "ci95_low": -0.0714285714285714,
+            "ci97_5_high": 0.059523809523809534,
+            "ci97_5_low": -0.07983318327330927,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.011111111111111092,
+            "draws": 10000,
+            "paired_losses": 8.666666666666668,
+            "paired_wins": 9.6,
+            "risk": 0.476984126984127
+          },
+          "guarded": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": true,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.4880952380952381
+          },
+          "prompt_only": {
+            "ci95_high": 0.0357142857142857,
+            "ci95_low": -0.08333333333333331,
+            "ci97_5_high": 0.047619047619047616,
+            "ci97_5_low": -0.08333333333333337,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.023809523809523808,
+            "draws": 10000,
+            "paired_losses": 5.0,
+            "paired_wins": 7.0,
+            "risk": 0.4642857142857143
+          },
+          "score_only": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.4880952380952381
+          }
+        },
+        "n": 112,
+        "retained": 84.0,
+        "subjects": 112,
+        "transfer": {
+          "baseline": {
+            "coverage": 0.625,
+            "errors": 32.0,
+            "near_retained": 70.0,
+            "point": 242,
+            "retained": 70.0,
+            "risk": 0.45714285714285713,
+            "tie": 1.0
+          },
+          "challenger": {
+            "coverage": 0.6964285714285714,
+            "errors": 36.0,
+            "near_retained": 78.0,
+            "point": 254,
+            "retained": 78.0,
+            "risk": 0.46153846153846156,
+            "tie": 1.0
+          }
+        }
+      },
+      "pooled": {
+        "audit": {
+          "baseline": {
+            "agreement_only": {
+              "coverage": 0.8,
+              "errors": 42.0,
+              "near_retained": 76.0,
+              "retained": 172.0,
+              "risk": 0.2441860465116279
+            },
+            "mean_min_correct": 68.5923076923077,
+            "mean_min_double": 58.357142857142854,
+            "score_concordance": 0.721062271062271,
+            "support_concordance": 0.721062271062271
+          },
+          "broken_double": 8,
+          "challenger": {
+            "agreement_only": {
+              "coverage": 0.8232558139534883,
+              "errors": 42.0,
+              "near_retained": 82.0,
+              "retained": 177.0,
+              "risk": 0.23728813559322035
+            },
+            "mean_min_correct": 66.31111111111112,
+            "mean_min_double": 57.642857142857146,
+            "mean_stability_correct": 76.51851851851852,
+            "mean_stability_double": 67.73809523809524,
+            "score_concordance": 0.7427689594356262,
+            "stability_concordance": 0.7427689594356262,
+            "support_concordance": 0.6972663139329806
+          },
+          "correct_lost": 5.7,
+          "correct_recovered": 9.0,
+          "error_added": 7.3,
+          "error_removed": 10.6,
+          "first_errors": 64,
+          "fresh_double": 8,
+          "fresh_double_kept_edit": 5.3,
+          "invalid": {
+            "base": 0,
+            "edit": 0,
+            "v": 0
+          },
+          "new_double": 42,
+          "new_double_kept_edit": 32.95,
+          "old_double": 42,
+          "old_double_added": 2.0,
+          "old_double_high_kept": 3.0,
+          "old_double_high_support": 3,
+          "old_double_kept_base": 36.25,
+          "old_double_kept_edit": 27.65,
+          "old_double_removed": 10.6,
+          "removed_after_disagreement": 5.166666666666667,
+          "removed_despite_agreement": 5.433333333333334,
+          "still_double": 34
+        },
+        "baseline_risk": 0.2248062015503876,
+        "curve": {
+          "100": {
+            "baseline": {
+              "coverage": 1.0,
+              "errors": 64.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.29767441860465116
+            },
+            "challenger": {
+              "coverage": 1.0,
+              "errors": 64.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.29767441860465116
+            },
+            "first_support": {
+              "coverage": 1.0,
+              "errors": 64.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.29767441860465116
+            },
+            "guarded": {
+              "coverage": 1.0,
+              "errors": 64.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.29767441860465116
+            },
+            "prompt_only": {
+              "coverage": 1.0,
+              "errors": 64.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.29767441860465116
+            },
+            "score_only": {
+              "coverage": 1.0,
+              "errors": 64.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.29767441860465116
+            }
+          },
+          "50": {
+            "baseline": {
+              "coverage": 0.5,
+              "errors": 16.5,
+              "near_retained": 31.75,
+              "retained": 107.5,
+              "risk": 0.15348837209302327
+            },
+            "challenger": {
+              "coverage": 0.5,
+              "errors": 14.34375,
+              "near_retained": 32.25,
+              "retained": 107.5,
+              "risk": 0.13343023255813954
+            },
+            "first_support": {
+              "coverage": 0.5,
+              "errors": 19.666666666666668,
+              "near_retained": 36.5,
+              "retained": 107.5,
+              "risk": 0.18294573643410852
+            },
+            "guarded": {
+              "coverage": 0.5,
+              "errors": 16.5,
+              "near_retained": 31.75,
+              "retained": 107.5,
+              "risk": 0.15348837209302327
+            },
+            "prompt_only": {
+              "coverage": 0.5,
+              "errors": 16.5,
+              "near_retained": 31.0,
+              "retained": 107.5,
+              "risk": 0.15348837209302327
+            },
+            "score_only": {
+              "coverage": 0.5,
+              "errors": 16.8,
+              "near_retained": 32.7,
+              "retained": 107.5,
+              "risk": 0.15627906976744185
+            }
+          },
+          "75": {
+            "baseline": {
+              "coverage": 0.75,
+              "errors": 36.25,
+              "near_retained": 70.25,
+              "retained": 161.25,
+              "risk": 0.2248062015503876
+            },
+            "challenger": {
+              "coverage": 0.75,
+              "errors": 32.95,
+              "near_retained": 66.6,
+              "retained": 161.25,
+              "risk": 0.20434108527131783
+            },
+            "first_support": {
+              "coverage": 0.75,
+              "errors": 36.0,
+              "near_retained": 70.46428571428571,
+              "retained": 161.25,
+              "risk": 0.22325581395348837
+            },
+            "guarded": {
+              "coverage": 0.75,
+              "errors": 36.25,
+              "near_retained": 70.25,
+              "retained": 161.25,
+              "risk": 0.2248062015503876
+            },
+            "prompt_only": {
+              "coverage": 0.75,
+              "errors": 34.0,
+              "near_retained": 68.25,
+              "retained": 161.25,
+              "risk": 0.21085271317829457
+            },
+            "score_only": {
+              "coverage": 0.75,
+              "errors": 37.625,
+              "near_retained": 70.625,
+              "retained": 161.25,
+              "risk": 0.23333333333333334
+            }
+          },
+          "90": {
+            "baseline": {
+              "coverage": 0.9,
+              "errors": 53.0,
+              "near_retained": 92.0,
+              "retained": 193.5,
+              "risk": 0.2739018087855297
+            },
+            "challenger": {
+              "coverage": 0.9,
+              "errors": 53.0,
+              "near_retained": 92.5,
+              "retained": 193.5,
+              "risk": 0.2739018087855297
+            },
+            "first_support": {
+              "coverage": 0.9,
+              "errors": 54.75,
+              "near_retained": 95.125,
+              "retained": 193.5,
+              "risk": 0.28294573643410853
+            },
+            "guarded": {
+              "coverage": 0.9,
+              "errors": 53.0,
+              "near_retained": 92.0,
+              "retained": 193.5,
+              "risk": 0.2739018087855297
+            },
+            "prompt_only": {
+              "coverage": 0.9,
+              "errors": 53.0,
+              "near_retained": 92.5,
+              "retained": 193.5,
+              "risk": 0.2739018087855297
+            },
+            "score_only": {
+              "coverage": 0.9,
+              "errors": 53.0,
+              "near_retained": 92.0,
+              "retained": 193.5,
+              "risk": 0.2739018087855297
+            }
+          }
+        },
+        "methods": {
+          "challenger": {
+            "ci95_high": 0.0106544901065449,
+            "ci95_low": -0.06161218593780435,
+            "ci97_5_high": 0.015290519877675823,
+            "ci97_5_low": -0.06682582804326102,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.020465116279069762,
+            "draws": 10000,
+            "paired_losses": 7.300000000000001,
+            "paired_wins": 10.6,
+            "risk": 0.20434108527131783
+          },
+          "first_support": {
+            "ci95_high": 0.043209876543209846,
+            "ci95_low": -0.047884552241840184,
+            "ci97_5_high": 0.04867761107487135,
+            "ci97_5_low": -0.053968982088248144,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.0015503875968992358,
+            "draws": 10000,
+            "paired_losses": 9.916666666666666,
+            "paired_wins": 10.166666666666668,
+            "risk": 0.22325581395348837
+          },
+          "guarded": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": true,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.2248062015503876
+          },
+          "prompt_only": {
+            "ci95_high": 0.018433179723502308,
+            "ci95_low": -0.0547945205479452,
+            "ci97_5_high": 0.024691358024691357,
+            "ci97_5_low": -0.05967078189300412,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.013953488372093023,
+            "draws": 10000,
+            "paired_losses": 7.0,
+            "paired_wins": 9.25,
+            "risk": 0.21085271317829457
+          },
+          "score_only": {
+            "ci95_high": 0.0242590627478723,
+            "ci95_low": -0.013243531596678928,
+            "ci97_5_high": 0.026954552261156027,
+            "ci97_5_low": -0.01810057589469356,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.008527131782945736,
+            "draws": 10000,
+            "paired_losses": 1.9166666666666665,
+            "paired_wins": 0.5416666666666666,
+            "risk": 0.23333333333333334
+          }
+        },
+        "n": 215,
+        "retained": 161.25,
+        "subjects": 112,
+        "transfer": {
+          "baseline": {
+            "coverage": 0.7023255813953488,
+            "errors": 33.0,
+            "near_retained": 63.5,
+            "point": 256,
+            "retained": 151.0,
+            "risk": 0.2185430463576159,
+            "tie": 0.5
+          },
+          "challenger": {
+            "coverage": 0.7953488372093023,
+            "errors": 39.0,
+            "near_retained": 76.0,
+            "point": 257,
+            "retained": 171.0,
+            "risk": 0.22807017543859648,
+            "tie": 1.0
+          }
+        }
+      }
+    },
+    "gpt-6.3-astra": {
+      "far": {
+        "audit": {
+          "baseline": {
+            "agreement_only": {
+              "coverage": 0.9611650485436893,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 99.0,
+              "risk": 0.0707070707070707
+            },
+            "mean_min_correct": 72.76086956521739,
+            "mean_min_double": 46.857142857142854,
+            "score_concordance": 0.8618012422360248,
+            "support_concordance": 0.8618012422360248
+          },
+          "broken_double": 1,
+          "challenger": {
+            "agreement_only": {
+              "coverage": 0.9805825242718447,
+              "errors": 7.0,
+              "near_retained": 0.0,
+              "retained": 101.0,
+              "risk": 0.06930693069306931
+            },
+            "mean_min_correct": 63.265957446808514,
+            "mean_min_double": 35.142857142857146,
+            "mean_stability_correct": 73.97872340425532,
+            "mean_stability_double": 48.0,
+            "score_concordance": 0.9262917933130699,
+            "stability_concordance": 0.939209726443769,
+            "support_concordance": 0.9308510638297872
+          },
+          "correct_lost": 5.458333333333333,
+          "correct_recovered": 6.083333333333333,
+          "error_added": 0.0,
+          "error_removed": 0.625,
+          "first_errors": 9,
+          "fresh_double": 1,
+          "fresh_double_kept_edit": 0.0,
+          "invalid": {
+            "base": 0,
+            "edit": 0,
+            "v": 0
+          },
+          "new_double": 7,
+          "new_double_kept_edit": 1.0,
+          "old_double": 7,
+          "old_double_added": 0.0,
+          "old_double_high_kept": 1.0,
+          "old_double_high_support": 1,
+          "old_double_kept_base": 1.625,
+          "old_double_kept_edit": 1.0,
+          "old_double_removed": 0.625,
+          "removed_after_disagreement": 0.625,
+          "removed_despite_agreement": 0.0,
+          "still_double": 6
+        },
+        "baseline_risk": 0.021035598705501618,
+        "curve": {
+          "100": {
+            "baseline": {
+              "coverage": 1.0,
+              "errors": 9.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.08737864077669903
+            },
+            "challenger": {
+              "coverage": 1.0,
+              "errors": 9.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.08737864077669903
+            },
+            "first_support": {
+              "coverage": 1.0,
+              "errors": 9.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.08737864077669903
+            },
+            "guarded": {
+              "coverage": 1.0,
+              "errors": 9.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.08737864077669903
+            },
+            "prompt_only": {
+              "coverage": 1.0,
+              "errors": 9.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.08737864077669903
+            },
+            "score_only": {
+              "coverage": 1.0,
+              "errors": 9.0,
+              "near_retained": 0.0,
+              "retained": 103.0,
+              "risk": 0.08737864077669903
+            }
+          },
+          "50": {
+            "baseline": {
+              "coverage": 0.5,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.019417475728155338
+            },
+            "challenger": {
+              "coverage": 0.5,
+              "errors": 0.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.0
+            },
+            "first_support": {
+              "coverage": 0.5,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.019417475728155338
+            },
+            "guarded": {
+              "coverage": 0.5,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.019417475728155338
+            },
+            "prompt_only": {
+              "coverage": 0.5,
+              "errors": 0.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.0
+            },
+            "score_only": {
+              "coverage": 0.5,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 51.5,
+              "risk": 0.019417475728155338
+            }
+          },
+          "75": {
+            "baseline": {
+              "coverage": 0.75,
+              "errors": 1.625,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.021035598705501618
+            },
+            "challenger": {
+              "coverage": 0.75,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.012944983818770227
+            },
+            "first_support": {
+              "coverage": 0.75,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.012944983818770227
+            },
+            "guarded": {
+              "coverage": 0.75,
+              "errors": 1.625,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.021035598705501618
+            },
+            "prompt_only": {
+              "coverage": 0.75,
+              "errors": 0.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.0
+            },
+            "score_only": {
+              "coverage": 0.75,
+              "errors": 1.0,
+              "near_retained": 0.0,
+              "retained": 77.25,
+              "risk": 0.012944983818770227
+            }
+          },
+          "90": {
+            "baseline": {
+              "coverage": 0.9,
+              "errors": 4.85,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.052319309600863
+            },
+            "challenger": {
+              "coverage": 0.9,
+              "errors": 4.0,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.043149946062567425
+            },
+            "first_support": {
+              "coverage": 0.9,
+              "errors": 4.85,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.052319309600863
+            },
+            "guarded": {
+              "coverage": 0.9,
+              "errors": 4.85,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.052319309600863
+            },
+            "prompt_only": {
+              "coverage": 0.9,
+              "errors": 4.0,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.043149946062567425
+            },
+            "score_only": {
+              "coverage": 0.9,
+              "errors": 4.0,
+              "near_retained": 0.0,
+              "retained": 92.7,
+              "risk": 0.043149946062567425
+            }
+          }
+        },
+        "methods": {
+          "challenger": {
+            "ci95_high": 0.0,
+            "ci95_low": -0.038834951456310676,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": -0.044012944983818775,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.008090614886731391,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.625,
+            "risk": 0.012944983818770227
+          },
+          "first_support": {
+            "ci95_high": 0.0,
+            "ci95_low": -0.038834951456310676,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": -0.03883495145631068,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.008090614886731391,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.625,
+            "risk": 0.012944983818770227
+          },
+          "guarded": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": true,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.021035598705501618
+          },
+          "prompt_only": {
+            "ci95_high": 0.0,
+            "ci95_low": -0.05177993527508091,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": -0.055990088996763755,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.021035598705501618,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 1.625,
+            "risk": 0.0
+          },
+          "score_only": {
+            "ci95_high": 0.003236245954692557,
+            "ci95_low": -0.03559870550161813,
+            "ci97_5_high": 0.012944983818770227,
+            "ci97_5_low": -0.03883495145631068,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.008090614886731391,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.625,
+            "risk": 0.012944983818770227
+          }
+        },
+        "n": 103,
+        "retained": 77.25,
+        "subjects": 103,
+        "transfer": {
+          "baseline": {
+            "coverage": 0.6796116504854369,
+            "errors": 1.0,
+            "near_retained": 0.0,
+            "point": 264,
+            "retained": 70.0,
+            "risk": 0.014285714285714285,
+            "tie": 1.0
+          },
+          "challenger": {
+            "coverage": 0.6699029126213593,
+            "errors": 0.0,
+            "near_retained": 0.0,
+            "point": 238,
+            "retained": 69.0,
+            "risk": 0.0,
+            "tie": 1.0
+          }
+        }
+      },
+      "near": {
+        "audit": {
+          "baseline": {
+            "agreement_only": {
+              "coverage": 0.8571428571428571,
+              "errors": 33.0,
+              "near_retained": 96.0,
+              "retained": 96.0,
+              "risk": 0.34375
+            },
+            "mean_min_correct": 49.63492063492063,
+            "mean_min_double": 50.45454545454545,
+            "score_concordance": 0.4684944684944685,
+            "support_concordance": 0.4684944684944685
+          },
+          "broken_double": 5,
+          "challenger": {
+            "agreement_only": {
+              "coverage": 0.8214285714285714,
+              "errors": 31.0,
+              "near_retained": 92.0,
+              "retained": 92.0,
+              "risk": 0.33695652173913043
+            },
+            "mean_min_correct": 38.78688524590164,
+            "mean_min_double": 38.54838709677419,
+            "mean_stability_correct": 54.19672131147541,
+            "mean_stability_double": 53.67741935483871,
+            "score_concordance": 0.461660497091486,
+            "stability_concordance": 0.47382337387625595,
+            "support_concordance": 0.508725542041248
+          },
+          "correct_lost": 4.818181818181818,
+          "correct_recovered": 5.181818181818182,
+          "error_added": 4.181818181818182,
+          "error_removed": 4.545454545454546,
+          "first_errors": 39,
+          "fresh_double": 3,
+          "fresh_double_kept_edit": 2.0,
+          "invalid": {
+            "base": 1,
+            "edit": 0,
+            "v": 0
+          },
+          "new_double": 31,
+          "new_double_kept_edit": 27.0,
+          "old_double": 33,
+          "old_double_added": 2.1818181818181817,
+          "old_double_high_kept": 2.0,
+          "old_double_high_support": 2,
+          "old_double_kept_base": 27.363636363636363,
+          "old_double_kept_edit": 25.0,
+          "old_double_removed": 4.545454545454546,
+          "removed_after_disagreement": 3.5454545454545454,
+          "removed_despite_agreement": 1.0,
+          "still_double": 28
+        },
+        "baseline_risk": 0.3257575757575758,
+        "curve": {
+          "100": {
+            "baseline": {
+              "coverage": 1.0,
+              "errors": 39.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.3482142857142857
+            },
+            "challenger": {
+              "coverage": 1.0,
+              "errors": 39.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.3482142857142857
+            },
+            "first_support": {
+              "coverage": 1.0,
+              "errors": 39.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.3482142857142857
+            },
+            "guarded": {
+              "coverage": 1.0,
+              "errors": 39.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.3482142857142857
+            },
+            "prompt_only": {
+              "coverage": 1.0,
+              "errors": 39.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.3482142857142857
+            },
+            "score_only": {
+              "coverage": 1.0,
+              "errors": 39.0,
+              "near_retained": 112.0,
+              "retained": 112.0,
+              "risk": 0.3482142857142857
+            }
+          },
+          "50": {
+            "baseline": {
+              "coverage": 0.5,
+              "errors": 20.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.35714285714285715
+            },
+            "challenger": {
+              "coverage": 0.5,
+              "errors": 20.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.35714285714285715
+            },
+            "first_support": {
+              "coverage": 0.5,
+              "errors": 22.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.39285714285714285
+            },
+            "guarded": {
+              "coverage": 0.5,
+              "errors": 20.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.35714285714285715
+            },
+            "prompt_only": {
+              "coverage": 0.5,
+              "errors": 18.0,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.32142857142857145
+            },
+            "score_only": {
+              "coverage": 0.5,
+              "errors": 20.5,
+              "near_retained": 56.0,
+              "retained": 56.0,
+              "risk": 0.36607142857142855
+            }
+          },
+          "75": {
+            "baseline": {
+              "coverage": 0.75,
+              "errors": 27.363636363636363,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.32575757575757575
+            },
+            "challenger": {
+              "coverage": 0.75,
+              "errors": 27.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.32142857142857145
+            },
+            "first_support": {
+              "coverage": 0.75,
+              "errors": 28.625,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.34077380952380953
+            },
+            "guarded": {
+              "coverage": 0.75,
+              "errors": 27.363636363636363,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.32575757575757575
+            },
+            "prompt_only": {
+              "coverage": 0.75,
+              "errors": 26.333333333333332,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.3134920634920635
+            },
+            "score_only": {
+              "coverage": 0.75,
+              "errors": 29.0,
+              "near_retained": 84.0,
+              "retained": 84.0,
+              "risk": 0.34523809523809523
+            }
+          },
+          "90": {
+            "baseline": {
+              "coverage": 0.9,
+              "errors": 35.8,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.3551587301587302
+            },
+            "challenger": {
+              "coverage": 0.9,
+              "errors": 34.8,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.34523809523809523
+            },
+            "first_support": {
+              "coverage": 0.9,
+              "errors": 33.93333333333333,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.33664021164021163
+            },
+            "guarded": {
+              "coverage": 0.9,
+              "errors": 35.8,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.3551587301587302
+            },
+            "prompt_only": {
+              "coverage": 0.9,
+              "errors": 34.0,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.3373015873015873
+            },
+            "score_only": {
+              "coverage": 0.9,
+              "errors": 35.0,
+              "near_retained": 100.8,
+              "retained": 100.8,
+              "risk": 0.3472222222222222
+            }
+          }
+        },
+        "methods": {
+          "challenger": {
+            "ci95_high": 0.044960734293717455,
+            "ci95_low": -0.05952380952380948,
+            "ci97_5_high": 0.04999999999999999,
+            "ci97_5_low": -0.06666666666666665,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.0043290043290043255,
+            "draws": 10000,
+            "paired_losses": 4.181818181818182,
+            "paired_wins": 4.545454545454545,
+            "risk": 0.32142857142857145
+          },
+          "first_support": {
+            "ci95_high": 0.04978354978354976,
+            "ci95_low": -0.031746031746031744,
+            "ci97_5_high": 0.056278586609469085,
+            "ci97_5_low": -0.03968253968253965,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.015016233766233768,
+            "draws": 10000,
+            "paired_losses": 2.625,
+            "paired_wins": 1.3636363636363635,
+            "risk": 0.3407738095238096
+          },
+          "guarded": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": true,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.3257575757575758
+          },
+          "prompt_only": {
+            "ci95_high": 0.03889069264069259,
+            "ci95_low": -0.0654761904761905,
+            "ci97_5_high": 0.04662698412698413,
+            "ci97_5_low": -0.07341269841269843,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.012265512265512266,
+            "draws": 10000,
+            "paired_losses": 3.8484848484848486,
+            "paired_wins": 4.878787878787879,
+            "risk": 0.31349206349206354
+          },
+          "score_only": {
+            "ci95_high": 0.059523809523809534,
+            "ci95_low": -0.002551020408163296,
+            "ci97_5_high": 0.06398952609890117,
+            "ci97_5_low": -0.005494505494505475,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.01948051948051948,
+            "draws": 10000,
+            "paired_losses": 2.1818181818181817,
+            "paired_wins": 0.5454545454545454,
+            "risk": 0.3452380952380953
+          }
+        },
+        "n": 112,
+        "retained": 84.0,
+        "subjects": 112,
+        "transfer": {
+          "baseline": {
+            "coverage": 0.875,
+            "errors": 34.0,
+            "near_retained": 98.0,
+            "point": 13,
+            "retained": 98.0,
+            "risk": 0.3469387755102041,
+            "tie": 1.0
+          },
+          "challenger": {
+            "coverage": 0.7321428571428571,
+            "errors": 27.0,
+            "near_retained": 82.0,
+            "point": 155,
+            "retained": 82.0,
+            "risk": 0.32926829268292684,
+            "tie": 1.0
+          }
+        }
+      },
+      "pooled": {
+        "audit": {
+          "baseline": {
+            "agreement_only": {
+              "coverage": 0.9069767441860465,
+              "errors": 40.0,
+              "near_retained": 96.0,
+              "retained": 195.0,
+              "risk": 0.20512820512820512
+            },
+            "mean_min_correct": 63.36129032258064,
+            "mean_min_double": 49.825,
+            "score_concordance": 0.6920967741935484,
+            "support_concordance": 0.6920967741935484
+          },
+          "broken_double": 6,
+          "challenger": {
+            "agreement_only": {
+              "coverage": 0.8976744186046511,
+              "errors": 38.0,
+              "near_retained": 92.0,
+              "retained": 193.0,
+              "risk": 0.19689119170984457
+            },
+            "mean_min_correct": 53.63225806451613,
+            "mean_min_double": 37.921052631578945,
+            "mean_stability_correct": 66.19354838709677,
+            "mean_stability_double": 52.63157894736842,
+            "score_concordance": 0.7164685908319185,
+            "stability_concordance": 0.7208828522920204,
+            "support_concordance": 0.7379456706281834
+          },
+          "correct_lost": 7.333333333333333,
+          "correct_recovered": 11.1,
+          "error_added": 3.5166666666666666,
+          "error_removed": 7.283333333333333,
+          "first_errors": 48,
+          "fresh_double": 4,
+          "fresh_double_kept_edit": 1.0,
+          "invalid": {
+            "base": 1,
+            "edit": 0,
+            "v": 0
+          },
+          "new_double": 38,
+          "new_double_kept_edit": 25.166666666666668,
+          "old_double": 40,
+          "old_double_added": 2.5166666666666666,
+          "old_double_high_kept": 3.0,
+          "old_double_high_support": 3,
+          "old_double_kept_base": 28.933333333333334,
+          "old_double_kept_edit": 24.166666666666668,
+          "old_double_removed": 7.283333333333333,
+          "removed_after_disagreement": 3.4833333333333334,
+          "removed_despite_agreement": 3.8,
+          "still_double": 34
+        },
+        "baseline_risk": 0.17943152454780362,
+        "curve": {
+          "100": {
+            "baseline": {
+              "coverage": 1.0,
+              "errors": 48.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.22325581395348837
+            },
+            "challenger": {
+              "coverage": 1.0,
+              "errors": 48.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.22325581395348837
+            },
+            "first_support": {
+              "coverage": 1.0,
+              "errors": 48.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.22325581395348837
+            },
+            "guarded": {
+              "coverage": 1.0,
+              "errors": 48.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.22325581395348837
+            },
+            "prompt_only": {
+              "coverage": 1.0,
+              "errors": 48.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.22325581395348837
+            },
+            "score_only": {
+              "coverage": 1.0,
+              "errors": 48.0,
+              "near_retained": 112.0,
+              "retained": 215.0,
+              "risk": 0.22325581395348837
+            }
+          },
+          "50": {
+            "baseline": {
+              "coverage": 0.5,
+              "errors": 14.785714285714286,
+              "near_retained": 31.928571428571427,
+              "retained": 107.5,
+              "risk": 0.13754152823920265
+            },
+            "challenger": {
+              "coverage": 0.5,
+              "errors": 14.0,
+              "near_retained": 27.5,
+              "retained": 107.5,
+              "risk": 0.13023255813953488
+            },
+            "first_support": {
+              "coverage": 0.5,
+              "errors": 14.833333333333334,
+              "near_retained": 29.875,
+              "retained": 107.5,
+              "risk": 0.13798449612403102
+            },
+            "guarded": {
+              "coverage": 0.5,
+              "errors": 14.785714285714286,
+              "near_retained": 31.928571428571427,
+              "retained": 107.5,
+              "risk": 0.13754152823920265
+            },
+            "prompt_only": {
+              "coverage": 0.5,
+              "errors": 10.166666666666666,
+              "near_retained": 25.791666666666668,
+              "retained": 107.5,
+              "risk": 0.09457364341085271
+            },
+            "score_only": {
+              "coverage": 0.5,
+              "errors": 15.0,
+              "near_retained": 30.5,
+              "retained": 107.5,
+              "risk": 0.13953488372093023
+            }
+          },
+          "75": {
+            "baseline": {
+              "coverage": 0.75,
+              "errors": 28.933333333333334,
+              "near_retained": 67.28333333333333,
+              "retained": 161.25,
+              "risk": 0.17943152454780362
+            },
+            "challenger": {
+              "coverage": 0.75,
+              "errors": 25.166666666666668,
+              "near_retained": 67.25,
+              "retained": 161.25,
+              "risk": 0.15607235142118864
+            },
+            "first_support": {
+              "coverage": 0.75,
+              "errors": 29.083333333333332,
+              "near_retained": 70.08333333333333,
+              "retained": 161.25,
+              "risk": 0.18036175710594315
+            },
+            "guarded": {
+              "coverage": 0.75,
+              "errors": 28.933333333333334,
+              "near_retained": 67.28333333333333,
+              "retained": 161.25,
+              "risk": 0.17943152454780362
+            },
+            "prompt_only": {
+              "coverage": 0.75,
+              "errors": 25.6,
+              "near_retained": 65.55,
+              "retained": 161.25,
+              "risk": 0.15875968992248063
+            },
+            "score_only": {
+              "coverage": 0.75,
+              "errors": 30.0,
+              "near_retained": 65.25,
+              "retained": 161.25,
+              "risk": 0.18604651162790697
+            }
+          },
+          "90": {
+            "baseline": {
+              "coverage": 0.9,
+              "errors": 38.75,
+              "near_retained": 94.5,
+              "retained": 193.5,
+              "risk": 0.20025839793281655
+            },
+            "challenger": {
+              "coverage": 0.9,
+              "errors": 38.25,
+              "near_retained": 91.5,
+              "retained": 193.5,
+              "risk": 0.19767441860465115
+            },
+            "first_support": {
+              "coverage": 0.9,
+              "errors": 38.8,
+              "near_retained": 94.5,
+              "retained": 193.5,
+              "risk": 0.20051679586563306
+            },
+            "guarded": {
+              "coverage": 0.9,
+              "errors": 38.75,
+              "near_retained": 94.5,
+              "retained": 193.5,
+              "risk": 0.20025839793281655
+            },
+            "prompt_only": {
+              "coverage": 0.9,
+              "errors": 38.333333333333336,
+              "near_retained": 92.5,
+              "retained": 193.5,
+              "risk": 0.19810508182601205
+            },
+            "score_only": {
+              "coverage": 0.9,
+              "errors": 39.75,
+              "near_retained": 92.75,
+              "retained": 193.5,
+              "risk": 0.2054263565891473
+            }
+          }
+        },
+        "methods": {
+          "challenger": {
+            "ci95_high": 0.015405057924848226,
+            "ci95_low": -0.04990354853227525,
+            "ci97_5_high": 0.019822726955848295,
+            "ci97_5_low": -0.054457418532760996,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.023359173126614993,
+            "draws": 10000,
+            "paired_losses": 3.5166666666666666,
+            "paired_wins": 7.283333333333334,
+            "risk": 0.15607235142118864
+          },
+          "first_support": {
+            "ci95_high": 0.030461131638049706,
+            "ci95_low": -0.02204606141522032,
+            "ci97_5_high": 0.03442908484999285,
+            "ci97_5_low": -0.02575955316190181,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.0009302325581395371,
+            "draws": 10000,
+            "paired_losses": 4.55,
+            "paired_wins": 4.3999999999999995,
+            "risk": 0.18036175710594315
+          },
+          "guarded": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "ci97_5_high": 0.0,
+            "ci97_5_low": 0.0,
+            "degeneracy": {
+              "constant_bootstrap": true,
+              "identical_weights": true,
+              "no_wrong_weight_change": true
+            },
+            "delta": 0.0,
+            "draws": 10000,
+            "paired_losses": 0.0,
+            "paired_wins": 0.0,
+            "risk": 0.17943152454780362
+          },
+          "prompt_only": {
+            "ci95_high": 0.014815272941990906,
+            "ci95_low": -0.05331608490890838,
+            "ci97_5_high": 0.019332278440364076,
+            "ci97_5_low": -0.057839592275325286,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": -0.02067183462532299,
+            "draws": 10000,
+            "paired_losses": 4.866666666666667,
+            "paired_wins": 8.2,
+            "risk": 0.15875968992248063
+          },
+          "score_only": {
+            "ci95_high": 0.03144654088050314,
+            "ci95_low": -0.014991836571120456,
+            "ci97_5_high": 0.035332213414768714,
+            "ci97_5_low": -0.01851851851851849,
+            "degeneracy": {
+              "constant_bootstrap": false,
+              "identical_weights": false,
+              "no_wrong_weight_change": false
+            },
+            "delta": 0.006614987080103358,
+            "draws": 10000,
+            "paired_losses": 3.5166666666666666,
+            "paired_wins": 2.45,
+            "risk": 0.18604651162790697
+          }
+        },
+        "n": 215,
+        "retained": 161.25,
+        "subjects": 112,
+        "transfer": {
+          "baseline": {
+            "coverage": 0.7511627906976744,
+            "errors": 29.0,
+            "near_retained": 67.5,
+            "point": 238,
+            "retained": 161.5,
+            "risk": 0.17956656346749225,
+            "tie": 0.5
+          },
+          "challenger": {
+            "coverage": 0.7395348837209302,
+            "errors": 25.0,
+            "near_retained": 66.0,
+            "point": 175,
+            "retained": 159.0,
+            "risk": 0.15723270440251572,
+            "tie": 1.0
+          }
+        }
+      }
+    }
+  },
+  "overlap": {
+    "far": {
+      "all_checks_wrong": 2,
+      "both_baseline_double": 3,
+      "both_challenger_double": 2
+    },
+    "near": {
+      "all_checks_wrong": 16,
+      "both_baseline_double": 22,
+      "both_challenger_double": 18
+    },
+    "pooled": {
+      "all_checks_wrong": 18,
+      "both_baseline_double": 25,
+      "both_challenger_double": 20
+    }
+  }
+}

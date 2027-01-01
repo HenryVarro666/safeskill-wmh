@@ -1,6 +1,16 @@
 # SafeSkill WMH
 
-**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. In experiment 03 a reader could choose `LEFT`, `RIGHT` or `UNKNOWN`. Later readings require a direction and a support score. In 04 and 05 a separate selector decides whether to withhold that direction. Experiment 06 measures sensitivity to opposing statements without deferral. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. In experiment 03 a reader could choose `LEFT`, `RIGHT` or `UNKNOWN`. Later readings require a direction and a support score. In 04, 05 and 07 a separate selector decides whether to withhold that direction. Experiment 06 measures sensitivity to opposing statements without deferral. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+
+## Experiment 07 · When two readings agree on the wrong slice
+
+[Full results and reproduction](reports/RSI07_RESULTS.md) · [Protocol](RSI07.md) · [Frozen candidates](reports/rsi07_lock.json) · [Risk by coverage](reports/rsi07_risk.csv)
+
+Two blind readings and a revised verifier each used **two calls per decision**. On 112 near-area pairs from a separately recruited Utrecht cohort, each policy retained 84. The revised candidate changed error from 32.58% to 32.14% for Astra and 48.81% to 46.43% for Sol. Both paired intervals included zero. Neither candidate passed the earlier validation gate, so the guarded harness kept the baseline.
+
+Sol had only 82 agreements for 84 slots. Ranking agreements first forced it to keep all 38 double misses. Run `python3 -B -m harness.rsi_audit` to check the released aggregates offline.
+
+![UDES2 near-area results](reports/rsi07_risk.svg)
 
 ## Experiments 05 and 06 · When the image and preliminary reading disagree
 

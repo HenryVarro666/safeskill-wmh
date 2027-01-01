@@ -1,0 +1,141 @@
+{
+  "all_six_wrong": 16,
+  "external_near_weights": {
+    "gpt-6.2-sol": {
+      "baseline": {
+        "0": 28,
+        "1": 84
+      },
+      "challenger": {
+        "0": 28,
+        "1": 84
+      }
+    },
+    "gpt-6.3-astra": {
+      "baseline": {
+        "0": 20,
+        "1": 81,
+        "3/11": 11
+      },
+      "challenger": {
+        "0": 28,
+        "1": 84
+      }
+    }
+  },
+  "full_weight_for_both_arms_and_readers": 14,
+  "validation_near": {
+    "gpt-6.2-sol": {
+      "baseline": {
+        "agreement_only": {
+          "coverage": 0.7916666666666666,
+          "errors": 17.0,
+          "near_retained": 38.0,
+          "retained": 38.0,
+          "risk": 0.4473684210526316
+        },
+        "mean_min_correct": 60.42857142857143,
+        "mean_min_double": 61.8235294117647,
+        "score_concordance": 0.46218487394957986,
+        "support_concordance": 0.46218487394957986
+      },
+      "broken_double": 0,
+      "challenger": {
+        "agreement_only": {
+          "coverage": 0.8125,
+          "errors": 19.0,
+          "near_retained": 39.0,
+          "retained": 39.0,
+          "risk": 0.48717948717948717
+        },
+        "mean_min_correct": 56.1,
+        "mean_min_double": 57.68421052631579,
+        "mean_stability_correct": 67.7,
+        "mean_stability_double": 66.63157894736842,
+        "score_concordance": 0.48947368421052634,
+        "stability_concordance": 0.48947368421052634,
+        "support_concordance": 0.4697368421052632
+      },
+      "correct_lost": 4.0,
+      "correct_recovered": 3.0,
+      "error_added": 1.0,
+      "error_removed": 0.0,
+      "first_errors": 21,
+      "fresh_double": 2,
+      "fresh_double_kept_edit": 1.0,
+      "invalid": {
+        "base": 0,
+        "edit": 0,
+        "v": 0
+      },
+      "new_double": 19,
+      "new_double_kept_edit": 18.0,
+      "old_double": 17,
+      "old_double_added": 0.0,
+      "old_double_high_kept": 2.0,
+      "old_double_high_support": 2,
+      "old_double_kept_base": 17.0,
+      "old_double_kept_edit": 17.0,
+      "old_double_removed": 0.0,
+      "removed_after_disagreement": 0.0,
+      "removed_despite_agreement": 0.0,
+      "still_double": 17
+    },
+    "gpt-6.3-astra": {
+      "baseline": {
+        "agreement_only": {
+          "coverage": 0.7291666666666666,
+          "errors": 15.0,
+          "near_retained": 35.0,
+          "retained": 35.0,
+          "risk": 0.42857142857142855
+        },
+        "mean_min_correct": 52.55,
+        "mean_min_double": 49.6,
+        "score_concordance": 0.5533333333333333,
+        "support_concordance": 0.5533333333333333
+      },
+      "broken_double": 0,
+      "challenger": {
+        "agreement_only": {
+          "coverage": 0.7916666666666666,
+          "errors": 19.0,
+          "near_retained": 38.0,
+          "retained": 38.0,
+          "risk": 0.5
+        },
+        "mean_min_correct": 38.0,
+        "mean_min_double": 38.73684210526316,
+        "mean_stability_correct": 55.8421052631579,
+        "mean_stability_double": 52.10526315789474,
+        "score_concordance": 0.5096952908587258,
+        "stability_concordance": 0.574792243767313,
+        "support_concordance": 0.45013850415512463
+      },
+      "correct_lost": 6.0,
+      "correct_recovered": 3.0,
+      "error_added": 4.0,
+      "error_removed": 1.0,
+      "first_errors": 20,
+      "fresh_double": 4,
+      "fresh_double_kept_edit": 4.0,
+      "invalid": {
+        "base": 0,
+        "edit": 1,
+        "v": 0
+      },
+      "new_double": 19,
+      "new_double_kept_edit": 18.0,
+      "old_double": 15,
+      "old_double_added": 0.0,
+      "old_double_high_kept": 1.0,
+      "old_double_high_support": 1,
+      "old_double_kept_base": 15.0,
+      "old_double_kept_edit": 14.0,
+      "old_double_removed": 1.0,
+      "removed_after_disagreement": 0.0,
+      "removed_despite_agreement": 1.0,
+      "still_double": 15
+    }
+  }
+}
