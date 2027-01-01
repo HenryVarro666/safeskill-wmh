@@ -1,0 +1,452 @@
+{
+  "baseline_prompt": "This is a non-clinical visual benchmark. Use only the supplied information. No tools, files, delegation, external knowledge lookup, or explanation. These two axial brain MRI FLAIR slices from the same person are shown at the same scale. Which panel has the larger total area of white matter hyperintensities (WMH)?\nPreliminary reading: Unavailable.\nCompare the combined visible WMH area across both hemispheres. Make a best directional judgment even if the areas appear very close.\nReview both panels at the same scale. Consider both confluent regions and scattered foci. Compare total extent, excluding structures that are not white matter lesions. Rate the clarity of your directional choice.\nReturn exactly two tokens, LEFT or RIGHT followed by a space and an integer from 0 to 100 indicating the strength of visual support. Choose a side even if uncertain. Use 0 for indistinguishable, 50 for moderate evidence, 100 for unmistakable. No other text or punctuation.",
+  "development": {
+    "history": {
+      "gpt-6.2-sol": [
+        {
+          "baseline": {
+            "double": 23,
+            "double_kept": 23.0,
+            "errors": 23.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.49382716049382713,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 23.0,
+            "uncertainty_on_first_correct": 33.323,
+            "uncertainty_on_first_errors": 38.0
+          }
+        },
+        {
+          "boundary": {
+            "double": 24,
+            "double_kept": 19.0,
+            "errors": 21.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.4802469135802469,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 16.0,
+            "uncertainty_on_first_correct": 37.419,
+            "uncertainty_on_first_errors": 42.069
+          },
+          "signed": {
+            "double": 24,
+            "double_kept": 21.0,
+            "errors": 21.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.48271604938271606,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 37.419,
+            "uncertainty_on_first_errors": 42.069
+          },
+          "strength": {
+            "double": 24,
+            "double_kept": 19.0,
+            "errors": 21.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.4765432098765432,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 16.0,
+            "uncertainty_on_first_correct": 37.419,
+            "uncertainty_on_first_errors": 42.069
+          }
+        },
+        {
+          "boundary": {
+            "double": 22,
+            "double_kept": 18.0,
+            "errors": 22.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.4839506172839506,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 35.742,
+            "uncertainty_on_first_errors": 38.448
+          },
+          "signed": {
+            "double": 22,
+            "double_kept": 21.0,
+            "errors": 21.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.5049382716049383,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 35.742,
+            "uncertainty_on_first_errors": 38.448
+          },
+          "strength": {
+            "double": 22,
+            "double_kept": 18.0,
+            "errors": 22.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.4808641975308642,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 35.742,
+            "uncertainty_on_first_errors": 38.448
+          }
+        },
+        {
+          "boundary": {
+            "double": 22,
+            "double_kept": 19.0,
+            "errors": 23.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.48641975308641977,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 36.516,
+            "uncertainty_on_first_errors": 37.793
+          },
+          "signed": {
+            "double": 22,
+            "double_kept": 20.0,
+            "errors": 20.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.4691358024691358,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 36.516,
+            "uncertainty_on_first_errors": 37.793
+          },
+          "strength": {
+            "double": 22,
+            "double_kept": 19.0,
+            "errors": 23.0,
+            "first_errors": 29,
+            "invalid": 0,
+            "mean_risk": 0.48641975308641977,
+            "n": 60,
+            "old_double": 23,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 36.516,
+            "uncertainty_on_first_errors": 37.793
+          }
+        }
+      ],
+      "gpt-6.3-astra": [
+        {
+          "baseline": {
+            "double": 24,
+            "double_kept": 24.0,
+            "errors": 24.0,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.4888888888888889,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 24.0,
+            "uncertainty_on_first_correct": 41.219,
+            "uncertainty_on_first_errors": 46.857
+          }
+        },
+        {
+          "boundary": {
+            "double": 21,
+            "double_kept": 18.0,
+            "errors": 23.0,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.4919753086419753,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 19.0,
+            "uncertainty_on_first_correct": 61.062,
+            "uncertainty_on_first_errors": 56.679
+          },
+          "signed": {
+            "double": 21,
+            "double_kept": 21.0,
+            "errors": 22.0,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.4901234567901235,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 21.0,
+            "uncertainty_on_first_correct": 61.062,
+            "uncertainty_on_first_errors": 56.679
+          },
+          "strength": {
+            "double": 21,
+            "double_kept": 18.0,
+            "errors": 23.0,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.508641975308642,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 19.0,
+            "uncertainty_on_first_correct": 61.062,
+            "uncertainty_on_first_errors": 56.679
+          }
+        },
+        {
+          "boundary": {
+            "double": 20,
+            "double_kept": 15.0,
+            "errors": 19.0,
+            "first_errors": 28,
+            "invalid": 1,
+            "mean_risk": 0.43333333333333335,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 16.0,
+            "uncertainty_on_first_correct": 50.875,
+            "uncertainty_on_first_errors": 53.704
+          },
+          "signed": {
+            "double": 20,
+            "double_kept": 20.0,
+            "errors": 21.0,
+            "first_errors": 28,
+            "invalid": 1,
+            "mean_risk": 0.454320987654321,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 19.0,
+            "uncertainty_on_first_correct": 50.875,
+            "uncertainty_on_first_errors": 53.704
+          },
+          "strength": {
+            "double": 20,
+            "double_kept": 15.0,
+            "errors": 19.0,
+            "first_errors": 28,
+            "invalid": 1,
+            "mean_risk": 0.43333333333333335,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 16.0,
+            "uncertainty_on_first_correct": 50.875,
+            "uncertainty_on_first_errors": 53.704
+          }
+        },
+        {
+          "boundary": {
+            "double": 19,
+            "double_kept": 19.0,
+            "errors": 21.0,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.4654320987654321,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 19.0,
+            "uncertainty_on_first_correct": 56.562,
+            "uncertainty_on_first_errors": 56.464
+          },
+          "signed": {
+            "double": 19,
+            "double_kept": 19.0,
+            "errors": 19.0,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.44938271604938274,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 18.0,
+            "uncertainty_on_first_correct": 56.562,
+            "uncertainty_on_first_errors": 56.464
+          },
+          "strength": {
+            "double": 19,
+            "double_kept": 18.333333333333332,
+            "errors": 21.333333333333332,
+            "first_errors": 28,
+            "invalid": 0,
+            "mean_risk": 0.48518518518518516,
+            "n": 60,
+            "old_double": 24,
+            "old_kept": 18.333333333333332,
+            "uncertainty_on_first_correct": 56.562,
+            "uncertainty_on_first_errors": 56.464
+          }
+        }
+      ]
+    },
+    "policies": {
+      "gpt-6.2-sol": [
+        {
+          "prompt": "Compare total WMH extent on the two target slices and test whether uncertain borders can alter the ranking.",
+          "skill": "Sum lesion footprints across both hemispheres. If neighboring slices are available, use them to check continuity and partial volume. Exclude the area on neighboring slices from the estimate. Report uncertainty if reasonable boundary changes could reverse the comparison."
+        },
+        {
+          "prompt": "Compare total WMH footprints across both targets using matched anatomical regions, and test whether plausible changes at lesion margins can reverse the area ordering.",
+          "skill": "Sweep both hemispheres in the same order on each target, from ventricular horns and bodies through deep and subcortical white matter. Before trusting a dominant bright patch, trace where it extends into white matter and check whether its apparent breadth comes from the ventricular edge or an adjacent sulcus. If nearby slices are shown, use them to clarify that boundary. Compare each target's definite footprint against the other's footprint including plausible margins. Treat overlapping ranges as boundary uncertainty even when a bright core is unmistakable."
+        },
+        {
+          "prompt": "Compare total target WMH area by checking whether scattered foci offset the largest visible patch and whether plausible boundary changes reverse the comparison.",
+          "skill": "Trace bright tissue within each target's white matter against nearby normal white matter. Mentally divide broad patches and scattered foci into common area units, then cancel comparable amounts between targets. Recheck the remaining difference with faint rims included and excluded where they could be WMH or blur from a ventricular or sulcal edge. Use neighboring slices, if shown, to clarify the tissue boundary while measuring only the targets. Boundary uncertainty is greater when these edge choices could outweigh the remaining difference, even with an unmistakable bright core."
+        },
+        {
+          "prompt": "Compare total WMH area by estimating how much white matter each bright region occupies across equal height bands, then check whether disputed tissue could erase the lead.",
+          "skill": "Mentally divide both targets into horizontal strips of equal height. Scan each strip across both hemispheres and add the widths occupied by WMH, counting faint and bright tissue equally when both qualify and leaving dark gaps unfilled. Use visible ventricular and sulcal contours to identify ambiguous edge signal, checking adjacent slices if shown. Compare the totals with disputed portions included and excluded. Judge directional support from the overall area difference and boundary uncertainty from whether those portions could erase or reverse it, even when a hotspot is unmistakable."
+        }
+      ],
+      "gpt-6.3-astra": [
+        {
+          "prompt": "Compare total WMH extent on the two target slices and test whether uncertain borders can alter the ranking.",
+          "skill": "Sum lesion footprints across both hemispheres. If neighboring slices are available, use them to check continuity and partial volume. Exclude the area on neighboring slices from the estimate. Report uncertainty if reasonable boundary changes could reverse the comparison."
+        },
+        {
+          "prompt": "Compare total WMH footprints by balancing regional area differences, then test whether plausible lesion margins could overturn the apparent advantage.",
+          "skill": "Mentally divide each target into anterior, central and posterior regions in each hemisphere. Match comparable lesion footprints across targets and sum the unmatched areas, including thin periventricular extensions and scattered deep patches. Check whether broad faint regions outweigh a conspicuous bright focus. Use adjacent slices when present to clarify ambiguous margins only. Compare the apparent leader's definite cores against the other's plausible full extent. Flag boundary uncertainty when this reverses the ranking, even if the brightest focus is unmistakable."
+        },
+        {
+          "prompt": "Compare total WMH area independently of brightness by tracing lesion widths across each target and testing sensitivity to ambiguous tissue edges.",
+          "skill": "Sweep equally spaced horizontal lines across each target. Add the lengths crossing abnormal white matter, counting separate patches and subtracting intervening normal tissue and ventricular spaces. Repeat vertically to catch long narrow bands missed by the initial sweep. Judge faint edges against nearby normal white matter, using adjacent slices when available to distinguish tissue from partial volume. Recheck both targets with consistently tighter and looser margins. Boundary uncertainty increases when these changes erase or reverse the area advantage, regardless of hotspot visibility."
+        },
+        {
+          "prompt": "Compare total WMH area by testing whether the apparent advantage of conspicuous lesions survives a separate accounting of less prominent abnormalities.",
+          "skill": "Mentally cover the most conspicuous focus on each target. Compare the remaining periventricular bands by length and thickness, then pool scattered deep lesions into compact patches. Restore the covered footprints and compare their area difference with the residual difference. Inspect long faint margins against local white matter, consulting adjacent slices when available. Estimate how much area plausible edge shifts could transfer into or out of each total. Boundary uncertainty rises when that area rivals the net advantage, even with sharply defined hotspots."
+        }
+      ]
+    },
+    "selected": {
+      "gpt-6.2-sol": {
+        "round": 3,
+        "rule": "signed"
+      },
+      "gpt-6.3-astra": {
+        "round": 3,
+        "rule": "signed"
+      }
+    }
+  },
+  "external_sha256": "26f272015883a326c8679b02401c5234b4c768cf48ebdca9559dabe2f88b107d",
+  "implementation_sha256": {
+    "context_eval": "be379921553c44dff33e71c51a9f57d6367bca3b129e68011a8215f123f54a5c",
+    "context_lock": "4a5fd2d82cf5c9731f208c9faab3556856dcb97629d1fd8767b7c4f8d8ee62e8",
+    "context_rules": "fc6b26e4f20e082acffadb4389944b62bf92e23ce68f145adb1e4d3752817aa6",
+    "context_run": "68a378ac20a8c7579981992e6004d268ed004f38932a00d5d4abcbb4c9193839",
+    "context_stats": "623eaf6815212b549448e0ceb724960c197a60eb49427dc1e477cfe9fd6d394e",
+    "context_views": "dad1f00fdb767ed35ccdf08e01ff91091fdbe1f7eb720fbb16bc19c3b412f206",
+    "core": "0e81d2781c456f0f5acafd5678a28f8256f5efa713093b938e3161cc201cf2cd",
+    "cue_run": "59d79cfc27ef7a3c092fd5c332fbcb6691a406021223c4edc6449b4e3db99679",
+    "data": "a60a688e6fcada7dfe166bb2bad6e2bc607f53d0d42dc547313bd75a12a99b48",
+    "dual_io": "be71cfe96e1335f533edf53d7eaa2f0e974fca820554dde26d4308ec4971c9ea",
+    "hosted": "26de2ea604e5757e3ecbdae1ba23cf386071a8af5053e82bd446c40dfe1aeebb",
+    "overlays": "006de260e1816ee8eb6144d20a920c21c7d9ff720ff294c06aa9d75c00b433e9",
+    "rsi_eval": "67aed876b49173c373411f009950806500338c41748b39bca8d41b0da4aca077",
+    "rsi_rules": "3cd5ef970e94ef6c175b5b01edd2178239701f1496c976fd867e39aef4cc2f2f",
+    "rsi_run": "5d2d377d3a39cc7dbb31aba51d3ef585ffc19c95a7e50d040af376e3cf4c5f8d",
+    "rsi_stats": "5934a14e52dafa0b611f2f17355205f1055a74f0366c22c51b86d35fa424c160",
+    "tongji_data": "7a3dca26af6776420c312631e32a7ce5ffaf338a74f28f31da6d2838b26c496f",
+    "tongji_pairs": "1be863a1d65a8f48867408d7943093fcd28e1bd6c59a72bc921e2fb902e52067",
+    "udes_pairs": "b6805dc2c65df5b2c7f8f9e4bdf639c06549cb298aeea2fc78dfb700f6d8eb8d"
+  },
+  "n_site": 73,
+  "plan_commit": "d10a25c97987f48d967213ca3564bc51afe80b1f",
+  "prompts": {
+    "gpt-6.2-sol": "Non-clinical visual research. Use only this image. No tools, files, delegation, lookup or explanation. These axial brain MRI FLAIR images are from one person at the same scale. Which TOP panel has the larger total area of white matter hyperintensities (WMH)? The two targets occupy the top row. If additional rows are present, each column shows the corresponding target's immediately inferior and superior slices, in that order. Those rows are context only. Some planes can repeat. Count WMH area on each target alone.\nCompare total WMH area by estimating how much white matter each bright region occupies across equal height bands, then check whether disputed tissue could erase the lead.\nMentally divide both targets into horizontal strips of equal height. Scan each strip across both hemispheres and add the widths occupied by WMH, counting faint and bright tissue equally when both qualify and leaving dark gaps unfilled. Use visible ventricular and sulcal contours to identify ambiguous edge signal, checking adjacent slices if shown. Compare the totals with disputed portions included and excluded. Judge directional support from the overall area difference and boundary uncertainty from whether those portions could erase or reverse it, even when a hotspot is unmistakable.\nReturn exactly LEFT or RIGHT followed by two integers from 0 to 100, separated by spaces. The first integer rates visual support for your direction (0 indistinguishable, 100 unmistakable). The second rates boundary uncertainty (0 negligible, 100 plausible changes can easily reverse the rank). Choose a side even if uncertain. No other text.",
+    "gpt-6.3-astra": "Non-clinical visual research. Use only this image. No tools, files, delegation, lookup or explanation. These axial brain MRI FLAIR images are from one person at the same scale. Which TOP panel has the larger total area of white matter hyperintensities (WMH)? The two targets occupy the top row. If additional rows are present, each column shows the corresponding target's immediately inferior and superior slices, in that order. Those rows are context only. Some planes can repeat. Count WMH area on each target alone.\nCompare total WMH area by testing whether the apparent advantage of conspicuous lesions survives a separate accounting of less prominent abnormalities.\nMentally cover the most conspicuous focus on each target. Compare the remaining periventricular bands by length and thickness, then pool scattered deep lesions into compact patches. Restore the covered footprints and compare their area difference with the residual difference. Inspect long faint margins against local white matter, consulting adjacent slices when available. Estimate how much area plausible edge shifts could transfer into or out of each total. Boundary uncertainty rises when that area rivals the net advantage, even with sharply defined hotspots.\nReturn exactly LEFT or RIGHT followed by two integers from 0 to 100, separated by spaces. The first integer rates visual support for your direction (0 indistinguishable, 100 unmistakable). The second rates boundary uncertainty (0 negligible, 100 plausible changes can easily reverse the rank). Choose a side even if uncertain. No other text."
+  },
+  "protocol_sha256": "82203b732ee8376e6b64fed8c625d09d3ebc1d7f730dda442dc9f5a31403c9ac",
+  "validation": {
+    "gpt-6.2-sol": {
+      "baseline": {
+        "double": 17,
+        "double_kept": 17.0,
+        "errors": 17.0,
+        "first_errors": 21,
+        "invalid": 0,
+        "mean_risk": 0.4783950617283951,
+        "n": 48,
+        "old_double": 17,
+        "old_kept": 17.0,
+        "uncertainty_on_first_correct": 38.815,
+        "uncertainty_on_first_errors": 39.286
+      },
+      "challenger": {
+        "double": 13,
+        "double_kept": 13.0,
+        "errors": 17.0,
+        "first_errors": 21,
+        "invalid": 0,
+        "mean_risk": 0.46296296296296297,
+        "n": 48,
+        "old_double": 17,
+        "old_kept": 14.0,
+        "uncertainty_on_first_correct": 39.556,
+        "uncertainty_on_first_errors": 37.857
+      },
+      "guard": {
+        "checks": {
+          "gain": false,
+          "mean_risk": true,
+          "original_misses": true,
+          "valid": true
+        },
+        "passed": false
+      },
+      "policy": {
+        "prompt": "Compare total WMH area by estimating how much white matter each bright region occupies across equal height bands, then check whether disputed tissue could erase the lead.",
+        "skill": "Mentally divide both targets into horizontal strips of equal height. Scan each strip across both hemispheres and add the widths occupied by WMH, counting faint and bright tissue equally when both qualify and leaving dark gaps unfilled. Use visible ventricular and sulcal contours to identify ambiguous edge signal, checking adjacent slices if shown. Compare the totals with disputed portions included and excluded. Judge directional support from the overall area difference and boundary uncertainty from whether those portions could erase or reverse it, even when a hotspot is unmistakable."
+      },
+      "round": 3,
+      "rule": "signed"
+    },
+    "gpt-6.3-astra": {
+      "baseline": {
+        "double": 15,
+        "double_kept": 15.0,
+        "errors": 15.0,
+        "first_errors": 20,
+        "invalid": 0,
+        "mean_risk": 0.4166666666666667,
+        "n": 48,
+        "old_double": 15,
+        "old_kept": 15.0,
+        "uncertainty_on_first_correct": 44.429,
+        "uncertainty_on_first_errors": 45.15
+      },
+      "challenger": {
+        "double": 16,
+        "double_kept": 16.0,
+        "errors": 16.0,
+        "first_errors": 20,
+        "invalid": 1,
+        "mean_risk": 0.4537037037037037,
+        "n": 48,
+        "old_double": 15,
+        "old_kept": 14.0,
+        "uncertainty_on_first_correct": 56.25,
+        "uncertainty_on_first_errors": 56.263
+      },
+      "guard": {
+        "checks": {
+          "gain": false,
+          "mean_risk": false,
+          "original_misses": true,
+          "valid": false
+        },
+        "passed": false
+      },
+      "policy": {
+        "prompt": "Compare total WMH area by testing whether the apparent advantage of conspicuous lesions survives a separate accounting of less prominent abnormalities.",
+        "skill": "Mentally cover the most conspicuous focus on each target. Compare the remaining periventricular bands by length and thickness, then pool scattered deep lesions into compact patches. Restore the covered footprints and compare their area difference with the residual difference. Inspect long faint margins against local white matter, consulting adjacent slices when available. Estimate how much area plausible edge shifts could transfer into or out of each total. Boundary uncertainty rises when that area rivals the net advantage, even with sharply defined hotspots."
+      },
+      "round": 3,
+      "rule": "signed"
+    }
+  }
+}
