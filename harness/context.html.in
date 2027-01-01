@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>研究 08 · 相邻切片复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f6;color:#152f43;font:15px/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1420px;margin:auto;padding:18px 3vw}
+header,nav,.filters,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:18px}h3{font-size:16px}
+small,footer,.note{font-size:13px;color:#435e72}
+article,aside,.filters{background:white;border:1px solid #d5e1e9;border-radius:13px;padding:14px}
+.filters{align-items:end;margin:14px 0 6px}
+.filters label{display:grid;gap:3px;font-size:13px;color:#425d70;flex:1 1 176px;min-width:0}
+select,button{font:inherit;font-size:14px;color:#1d3a4d;min-width:0;max-width:100%;height:39px;padding:0 10px;background:#f8fafb;border:1px solid #b5cbd6;border-radius:7px;cursor:pointer}
+select:enabled:hover,button:enabled:hover{border-color:#046559}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+nav{margin:12px 0}#count{margin-right:auto}#jump{min-width:112px}
+#reveal,#show{background:#086958;color:white}
+#review{display:grid;grid-template-columns:minmax(0,1fr) minmax(510px,1.12fr);gap:14px;align-items:start}
+#viewer{display:grid;grid-template-columns:42px minmax(0,1fr);margin:10px auto;max-width:600px}
+#rowLabels{display:grid;grid-template-rows:repeat(3,1fr);align-items:center;font-size:13px;color:#4e6677}
+#panels,.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns{margin:10px auto 0;max-width:600px;padding-left:42px;text-align:center;font-weight:600}
+#panels{background:black;overflow:hidden;aspect-ratio:2/3}
+#panels div{overflow:hidden;min-width:0}
+#panels img{display:block;width:200%;height:auto}
+#panels div:first-child img{transform:translateX(-50%)}
+#viewer.single #panels{aspect-ratio:2/1}
+#viewer.single #rowLabels{grid-template-rows:1fr}
+#viewer.single #rowLabels span:not(:first-child){display:none}
+input{accent-color:#086958}
+#ref{padding:9px;border-radius:8px;color:#05574d;background:#e0f5ed;margin-bottom:10px}
+section{padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #dce6ee}
+.selected{background:#eef6ff;border-color:#6c9cca}
+table{border-collapse:collapse;table-layout:fixed;font-size:14px;width:100%;text-align:center;margin:8px 0}
+td,th{border-top:1px solid #dce5ec;padding:5px 2px;overflow-wrap:anywhere}
+th:first-child{text-align:left;color:#466077;font-weight:400}
+.good{color:#006354}.bad{color:#ac3222}
+.outcome{font-weight:600;font-size:14px}
+#blind p{margin:10px 0}
+#empty{text-align:center;padding:36px 0}
+footer{margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){main{max-width:780px;padding:14px}#review{grid-template-columns:100%}#count{width:100%}}
+@media(max-width:540px){h1{font-size:21px}.filters,article,aside{padding:10px}nav{gap:7px}#jump{flex:1 0 112px}section{padding:6px}td,th{font-size:12px}#viewer{grid-template-columns:36px minmax(0,1fr)}.columns{padding-left:36px}#rowLabels{font-size:12px}}
+</style>
+<main>
+<header><h1>研究 08 · 相邻切片复核</h1><small>UDES2　/　离线研究影像，请勿公开分享</small></header>
+<p>请比较顶行两张中心切片的白质高信号病灶总面积。下方两行仅供参考，不计入面积。第二读收到的拼图左右相反，此处已交换两列还原初读顺序，切片内部方向不变。</p>
+<div class="filters">
+<label>模型<select id="model"><option value="">任一模型</option><option value="all">两模型交集</option></select></label>
+<label>方向判断<select id="event">
+<option value="">全部方向</option><option value="triple">07 三次均错</option>
+<option value="still">三错后仍错</option><option value="corrected">三错后复核转对</option>
+<option value="right">08 复核正确</option><option value="wrong">08 复核错误</option><option value="invalid">08 无效</option>
+</select></label>
+<label>08 保留 V 的权重<select id="weight">
+<option value="">全部权重</option><option value="kept">有保留权重</option><option value="full">完全保留</option><option value="partial">部分保留</option>
+<option value="deferred">拒答 · 权重为零</option><option value="less">较新 G 降权</option><option value="more">较新 G 增权</option>
+<option value="same">较新 G 不变</option><option value="removed">由保留转为拒答</option><option value="added">由拒答转为保留</option>
+</select></label>
+<button id="reset">重置</button>
+</div>
+<p class="note">两项条件须由同一模型满足。选择交集时，两模型均须满足。筛选可能透露答题结果。</p>
+<nav aria-label="逐例复核"><span id="count" aria-live="polite"></span><button id="prev">← 上一例</button>
+<select id="jump" aria-label="研究 07 编号"></select><button id="next">下一例 →</button><button id="reveal" aria-pressed="false">揭晓答案</button></nav>
+<p id="empty" hidden>没有符合条件的案例，请调整筛选。</p>
+<div id="review" hidden>
+<article>
+<div class="bar"><h2 id="case"></h2><label><input id="single" type="checkbox"> 仅看中心层</label></div>
+<div class="columns"><span>左图 · LEFT</span><span>右图 · RIGHT</span></div>
+<div id="viewer">
+<div id="rowLabels"><span>中心</span><span>z − 1</span><span>z + 1</span></div>
+<div id="panels" role="img" aria-label="按初读顺序排列的左右 FLAIR 中心层及相邻层">
+<div><img id="left" alt=""></div><div><img id="right" alt=""></div>
+</div>
+</div>
+<p id="error" class="bad" hidden>无法显示预期的 768 × 1152 拼图，请核对 images 目录。</p>
+<p class="note">层号以各列中心切片的 z 为基准。勾选“仅看中心层”可隐藏邻层。</p>
+</article>
+<aside>
+<div id="blind"><h2>独立判断</h2><p>参考方向、面积和模型回答已隐藏。揭晓后可比较两模型在研究 07 的三次判断与研究 08 的上下文复核。</p><button id="show">揭晓本例</button></div>
+<div id="answers" hidden>
+<div id="ref" class="bar"></div>
+<div id="tables"></div>
+<p class="note">V 是初读，旧 G、新 G 是研究 07 的两种复核，08 是加入邻层后的复核。方向均按初读顺序显示。各项评分范围为 0–100。07 的稳定性分数越高越稳定，08 的边界不确定性分数越高越不确定，100 表示最不确定。</p>
+<p class="note">保留权重作用于 V。复核方向转对不改变 V 的答案。同分时分摊剩余名额，部分权重表示期望保留比例。蓝框标出符合筛选的模型。</p>
+</div>
+</aside>
+</div>
+<footer>Kuijf and Biessels (2023) · UDES2 · DOI 10.34894/KG5WBO<br>影像经方向调整、窗宽窗位调整、缩放与配对，仅供研究复核。</footer>
+</main>
+<script id="data" type="application/json">__CONTEXT_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const [models,items]=JSON.parse($('data').textContent);
+$('data').remove();
+for(const model of models)$('model').add(new Option(model,model));
+const fields=['model','event','weight'];
+const number=q=>'07 编号 '+String(q.number).padStart(3,'0');
+let list=[],index=0,shown=false;
+function add(parent,tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  parent.append(el);
+  return el;
+}
+function hit(q,m){
+  const flags=q.readings[m].flags;
+  return (!$('model').value||$('model').value==='all'||$('model').value===m)&&
+    ['event','weight'].every(k=>!$(k).value||flags.includes($(k).value));
+}
+function matches(q){
+  return $('model').value==='all'?models.every(m=>hit(q,m)):models.some(m=>hit(q,m));
+}
+function pct(x){
+  if(x>0&&x<0.0001)return '<0.01%';
+  if(x<1&&x>0.9999)return '>99.99%';
+  return +(x*100).toFixed(2)+'%';
+}
+function reading(q,m){
+  const a=q.readings[m];
+  const section=add($('tables'),'section','',fields.some(k=>$(k).value)&&hit(q,m)?'selected':'');
+  add(section,'h3',m);
+  const table=add(section,'table','');
+  const header=add(add(table,'thead',''),'tr','');
+  for(const t of ['研究','07 · V','07 · 旧 G','07 · 新 G','08 · G'])add(header,'th',t);
+  const body=add(table,'tbody','');
+  function line(title,values,style){
+    const row=add(body,'tr','');
+    add(row,'th',title).scope='row';
+    for(const value of values)add(row,'td',value,style?style(value):'');
+  }
+  const sides=[a.v,a.base,a.edit,a.context];
+  line('方向',sides);
+  line('正误',sides.map(x=>x==='INVALID'?'无效':x===q.gold?'正确':'错误'),x=>x==='正确'?'good':'bad');
+  line('支持分',[a.v_score,a.base_score,a.edit_score,a.context_score]);
+  line('稳定性',['—','—',a.stability,'—']);
+  line('边界不确定性',['—','—','—',a.boundary]);
+  line('保留 V',['—',pct(a.keep_base),pct(a.keep_edit),pct(a.keep_context)]);
+  const has=k=>a.flags.includes(k);
+  const status=has('corrected')?'三错后复核转对':has('still')?'三错后仍错':has('invalid')?'08 无效':has('right')?'08 复核正确':'08 复核错误';
+  const delta=has('removed')?'转为拒答':has('added')?'恢复保留权重':has('less')?'降权':has('more')?'增权':'权重不变';
+  add(section,'p',status+' · 相对新 G '+delta,'outcome');
+}
+function draw(){
+  const q=list[index];
+  $('review').hidden=!q;
+  $('empty').hidden=!!q;
+  $('jump').selectedIndex=q?index:-1;
+  $('prev').disabled=index===0;
+  $('next').disabled=index+1>=list.length;
+  $('jump').disabled=$('reveal').disabled=!q;
+  $('count').textContent='入选 '+list.length+' / '+items.length+' 例'+(q?'　当前第 '+(index+1)+' 例':'');
+  $('answers').hidden=!shown;
+  $('blind').hidden=shown;
+  $('reveal').setAttribute('aria-pressed',String(shown));
+  $('reveal').textContent=shown?'隐藏答案':'揭晓答案';
+  $('ref').replaceChildren();
+  $('tables').replaceChildren();
+  if(!q)return;
+  $('case').textContent=number(q);
+  $('error').hidden=true;
+  for(const side of ['left','right']){
+    const image=$(side);
+    image.onerror=()=>{$('error').hidden=false};
+    image.onload=()=>{if(image.naturalWidth!==768||image.naturalHeight!==1152)$('error').hidden=false};
+    image.src=q.image;
+  }
+  if(!shown)return;
+  add($('ref'),'span','左 '+q.left.toFixed(2)+' mm²');
+  add($('ref'),'b','参考 '+q.gold);
+  add($('ref'),'span','右 '+q.right.toFixed(2)+' mm²');
+  for(const m of models)reading(q,m);
+}
+function go(i){index=i;shown=false;draw()}
+function filter(){
+  const prior=list[index];
+  list=items.filter(matches);
+  $('jump').replaceChildren(...list.map(q=>new Option(number(q))));
+  go(Math.max(0,list.indexOf(prior)));
+}
+for(const k of fields)$(k).onchange=filter;
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);
+$('jump').onchange=()=>go($('jump').selectedIndex);
+$('reveal').onclick=()=>{shown=!shown;draw()};
+$('show').onclick=()=>{shown=true;draw()};
+$('single').onchange=()=>{$('viewer').className=$('single').checked?'single':''};
+$('reset').onclick=()=>{for(const k of fields)$(k).value='';filter()};
+filter();
+</script>
+</html>

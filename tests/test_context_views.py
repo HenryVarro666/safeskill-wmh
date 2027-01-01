@@ -1,15 +1,19 @@
+import unittest
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
-import nibabel as nib
-import numpy as np
-from PIL import Image
+try:
+    import nibabel as nib
+    import numpy as np
+    from PIL import Image
+except ModuleNotFoundError as e:
+    if e.name not in ("nibabel", "numpy", "PIL"):
+        raise
+    raise unittest.SkipTest("Optional MRI dependencies unavailable") from e
 
 from harness.context_views import render
 from harness.data import build
-
 
 PANEL = 384
 
@@ -37,7 +41,9 @@ class ContextViewTests(unittest.TestCase):
             voxels = nib.load(path).get_fdata(dtype=np.float32)
             meta = {
                 "subject": "synthetic",
-                "window_positive_p005_p997": np.percentile(voxels, (.5, 99.7)).tolist(),
+                "window_positive_p005_p997": np.percentile(
+                    voxels, (0.5, 99.7)
+                ).tolist(),
                 "label1_counts": list(range(1, 10)),
                 "pixel_mm2": 0.96,
             }
@@ -49,7 +55,9 @@ class ContextViewTests(unittest.TestCase):
                     saved = next(build(root, f"synthetic_{row}", meta, path, pair))
                     with Image.open(root / saved["image"]) as reference:
                         self.assertEqual(
-                            image.crop((0, row * PANEL, 2 * PANEL, (row + 1) * PANEL)).tobytes(),
+                            image.crop(
+                                (0, row * PANEL, 2 * PANEL, (row + 1) * PANEL)
+                            ).tobytes(),
                             reference.tobytes(),
                         )
 
@@ -62,7 +70,9 @@ class ContextViewTests(unittest.TestCase):
             ):
                 for row in range(3):
                     for col in range(2):
-                        self.assertEqual(panel_bytes(ab, row, col), panel_bytes(ba, row, 1 - col))
+                        self.assertEqual(
+                            panel_bytes(ab, row, col), panel_bytes(ba, row, 1 - col)
+                        )
 
     def test_udes_inferior_context_is_masked_without_changing_window(self):
         with TemporaryDirectory() as scratch:
@@ -74,13 +84,21 @@ class ContextViewTests(unittest.TestCase):
                 for row in range(3):
                     for col in range(2):
                         if (row, col) != (1, 0):
-                            self.assertEqual(panel_bytes(masked, row, col), panel_bytes(unmasked, row, col))
+                            self.assertEqual(
+                                panel_bytes(masked, row, col),
+                                panel_bytes(unmasked, row, col),
+                            )
                 self.assertIsNone(masked.crop((0, PANEL, PANEL, PANEL + 126)).getbbox())
-                self.assertNotEqual(panel_bytes(masked, 1, 0), panel_bytes(unmasked, 1, 0))
+                self.assertNotEqual(
+                    panel_bytes(masked, 1, 0), panel_bytes(unmasked, 1, 0)
+                )
 
     def test_rejects_missing_neighbors_and_duplicate_centers(self):
         with TemporaryDirectory() as scratch:
             path = write_flair(Path(scratch), (12, 16, 6), np.eye(4))
             for left, right in ((0, 2), (2, 5), (2, 2)):
-                with self.subTest(left=left, right=right), self.assertRaises(ValueError):
+                with (
+                    self.subTest(left=left, right=right),
+                    self.assertRaises(ValueError),
+                ):
                     render(path, left, right)

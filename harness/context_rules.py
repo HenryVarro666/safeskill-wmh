@@ -95,7 +95,7 @@ def profile(rows):
     return {
         "n": len(rows),
         "first_errors": sum(bad),
-        "invalid": sum("INVALID" in (r["v"], r["g"]) for r in rows),
+        "invalid": sum(r["g"] == "INVALID" for r in rows),
         "errors": float(errors[75]),
         "old_double": sum(old),
         "old_kept": mass(old),
