@@ -1,6 +1,16 @@
 # SafeSkill WMH
 
-**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. In experiment 03 a reader could choose `LEFT`, `RIGHT` or `UNKNOWN`. Later readings require a direction and a support score. In 04, 05 and 07 a separate selector decides whether to withhold that direction. Experiment 06 measures sensitivity to opposing statements without deferral. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+**When should a vision model decline to choose a side?** This research harness compares two axial FLAIR slices from the same person. In experiment 03 a reader could choose `LEFT`, `RIGHT` or `UNKNOWN`. Later readings require a direction and a support score. In 04, 05, 07 and 08 a separate selector decides whether to withhold that direction. Experiment 06 measures sensitivity to opposing statements without deferral. The reference measures total white matter hyperintensity area on the original annotations. The experiment tests whether revising instructions can reduce incorrect commitments while preserving correct answers.
+
+## Experiment 08 · Can neighboring slices expose a shared mistake?
+
+[Results and offline checks](reports/RSI08_RESULTS.md) · [Protocol](RSI08.md) · [Frozen edits](reports/context_lock.json) · [All quotas](reports/context_risk.csv) · [Failure analysis](reports/context_probes.json)
+
+At **two calls and 75% coverage**, neither revised policy demonstrated lower error on 73 eligible Wuhan Tongji scans. Astra changed from **36.53% to 34.25%** and Sol from **39.04% to 42.01%**. Both paired intervals crossed zero. Neither passed validation. The guarded harness kept two blind readings.
+
+The new selector removed automatic priority for agreement. At 75% coverage in Wuhan, every retained judgment still had an agreeing check. Ignoring agreement altogether when ranking the same responses also failed to improve on the baseline. On 16 earlier UDES2 pairs with six wrong choices, Astra deferred three and Sol retained every mistake.
+
+![Study 08 Wuhan comparison](reports/context_risk.svg)
 
 ## Experiment 07 · When two readings agree on the wrong slice
 

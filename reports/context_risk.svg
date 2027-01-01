@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="944" viewBox="0 0 1240 944" role="img" aria-labelledby="title desc">
+<title id="title">Study 08: WMH error at 75% coverage in Wuhan Tongji</title>
+<desc id="desc">Bars show retained error rates. Dots show the nominated context candidate minus two blind readings, with 97.5% paired intervals. The lower table uses a separate UDES2 subset and shows expected retained counts.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1240.000" height="944" rx="0" fill="#eff4f7"/>
+<text x="32" y="35" font-size="17" fill="#006c60" font-weight="700" text-anchor="start">STUDY 08    /    WUHAN TONGJI    /    PRIMARY COMPARISON</text>
+<text x="32" y="78" font-size="33" fill="#142f46" font-weight="700" text-anchor="start">Adjacent slices and retained error at 75% coverage</text>
+<text x="32" y="112" font-size="18" fill="#455d71" font-weight="400" text-anchor="start">73 participants, one near pair each. Every method uses two image calls per decision and keeps the same first answer.</text>
+<text x="32" y="139" font-size="18" fill="#455d71" font-weight="400" text-anchor="start">Expected answers per method: 54.75 of 73. Ties share the remaining quota. Image sizes and token costs may differ.</text>
+<text x="40" y="184" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">Error among retained answers</text>
+<text x="650" y="184" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">Context − blind   /   percentage points</text>
+<rect x="20" y="200" width="1200.000" height="202" rx="12" fill="#ffffff"/>
+<line x1="623.000" y1="216" x2="623.000" y2="386" stroke="#d5e1e9" stroke-width="1"/>
+<text x="40" y="234" font-size="23" fill="#142f46" font-weight="700" text-anchor="start">gpt-6.3-astra</text>
+<line x1="230.000" y1="247" x2="230.000" y2="353" stroke="#d5e1e9" stroke-width="1"/>
+<text x="230" y="381" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">0%</text>
+<line x1="363.000" y1="247" x2="363.000" y2="353" stroke="#d5e1e9" stroke-width="1"/>
+<text x="363" y="381" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">25%</text>
+<line x1="496.000" y1="247" x2="496.000" y2="353" stroke="#d5e1e9" stroke-width="1"/>
+<text x="496" y="381" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">50%</text>
+<text x="40" y="268" font-size="18" fill="#546b82" font-weight="700" text-anchor="start">Two blind reads</text>
+<rect x="230" y="251" width="194.338" height="21" rx="0" fill="#546b82"/>
+<text x="600" y="268" font-size="19" fill="#546b82" font-weight="700" text-anchor="end">36.53%</text>
+<text x="40" y="305" font-size="18" fill="#006c60" font-weight="700" text-anchor="start">Context candidate</text>
+<rect x="230" y="288" width="182.192" height="21" rx="0" fill="#006c60"/>
+<text x="600" y="305" font-size="19" fill="#006c60" font-weight="700" text-anchor="end">34.25%</text>
+<text x="40" y="342" font-size="18" fill="#915b18" font-weight="700" text-anchor="start">Targets only</text>
+<rect x="230" y="325" width="161.139" height="21" rx="0" fill="#915b18"/>
+<text x="600" y="342" font-size="19" fill="#915b18" font-weight="700" text-anchor="end">30.29%</text>
+<text x="650" y="237" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">Δ −2.28 pp</text>
+<text x="1194" y="237" font-size="19" fill="#455d71" font-weight="400" text-anchor="end">97.5% CI  [−9.48, +5.57]</text>
+<line x1="706.000" y1="293" x2="1154.000" y2="293" stroke="#d5e1e9" stroke-width="2"/>
+<text x="706" y="334" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">−10</text>
+<line x1="706.000" y1="286" x2="706.000" y2="300" stroke="#d5e1e9" stroke-width="2"/>
+<text x="818" y="334" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">−5</text>
+<line x1="818.000" y1="286" x2="818.000" y2="300" stroke="#d5e1e9" stroke-width="2"/>
+<text x="930" y="334" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">0</text>
+<line x1="930.000" y1="265" x2="930.000" y2="313" stroke="#455d71" stroke-width="2"/>
+<text x="1042" y="334" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">+5</text>
+<line x1="1042.000" y1="286" x2="1042.000" y2="300" stroke="#d5e1e9" stroke-width="2"/>
+<text x="1154" y="334" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">+10</text>
+<line x1="1154.000" y1="286" x2="1154.000" y2="300" stroke="#d5e1e9" stroke-width="2"/>
+<line x1="717.731" y1="293" x2="1054.785" y2="293" stroke="#142f46" stroke-width="4"/>
+<line x1="717.731" y1="282" x2="717.731" y2="304" stroke="#142f46" stroke-width="3"/>
+<line x1="1054.785" y1="282" x2="1054.785" y2="304" stroke="#142f46" stroke-width="3"/>
+<circle cx="878.858" cy="293" r="8" fill="#006c60" stroke="#ffffff" stroke-width="2"/>
+<text x="650" y="375" font-size="16" fill="#006c60" font-weight="700" text-anchor="start">Lower with context</text>
+<text x="1194" y="375" font-size="16" fill="#455d71" font-weight="700" text-anchor="end">Lower with blind reads</text>
+<rect x="20" y="415" width="1200.000" height="202" rx="12" fill="#ffffff"/>
+<line x1="623.000" y1="431" x2="623.000" y2="601" stroke="#d5e1e9" stroke-width="1"/>
+<text x="40" y="449" font-size="23" fill="#142f46" font-weight="700" text-anchor="start">gpt-6.2-sol</text>
+<line x1="230.000" y1="462" x2="230.000" y2="568" stroke="#d5e1e9" stroke-width="1"/>
+<text x="230" y="596" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">0%</text>
+<line x1="363.000" y1="462" x2="363.000" y2="568" stroke="#d5e1e9" stroke-width="1"/>
+<text x="363" y="596" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">25%</text>
+<line x1="496.000" y1="462" x2="496.000" y2="568" stroke="#d5e1e9" stroke-width="1"/>
+<text x="496" y="596" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">50%</text>
+<text x="40" y="483" font-size="18" fill="#546b82" font-weight="700" text-anchor="start">Two blind reads</text>
+<rect x="230" y="466" width="207.699" height="21" rx="0" fill="#546b82"/>
+<text x="600" y="483" font-size="19" fill="#546b82" font-weight="700" text-anchor="end">39.04%</text>
+<text x="40" y="520" font-size="18" fill="#006c60" font-weight="700" text-anchor="start">Context candidate</text>
+<rect x="230" y="503" width="223.489" height="21" rx="0" fill="#006c60"/>
+<text x="600" y="520" font-size="19" fill="#006c60" font-weight="700" text-anchor="end">42.01%</text>
+<text x="40" y="557" font-size="18" fill="#915b18" font-weight="700" text-anchor="start">Targets only</text>
+<rect x="230" y="540" width="211.342" height="21" rx="0" fill="#915b18"/>
+<text x="600" y="557" font-size="19" fill="#915b18" font-weight="700" text-anchor="end">39.73%</text>
+<text x="650" y="452" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">Δ +2.97 pp</text>
+<text x="1194" y="452" font-size="19" fill="#455d71" font-weight="400" text-anchor="end">97.5% CI  [−7.00, +9.19]</text>
+<line x1="706.000" y1="508" x2="1154.000" y2="508" stroke="#d5e1e9" stroke-width="2"/>
+<text x="706" y="549" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">−10</text>
+<line x1="706.000" y1="501" x2="706.000" y2="515" stroke="#d5e1e9" stroke-width="2"/>
+<text x="818" y="549" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">−5</text>
+<line x1="818.000" y1="501" x2="818.000" y2="515" stroke="#d5e1e9" stroke-width="2"/>
+<text x="930" y="549" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">0</text>
+<line x1="930.000" y1="480" x2="930.000" y2="528" stroke="#455d71" stroke-width="2"/>
+<text x="1042" y="549" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">+5</text>
+<line x1="1042.000" y1="501" x2="1042.000" y2="515" stroke="#d5e1e9" stroke-width="2"/>
+<text x="1154" y="549" font-size="16" fill="#455d71" font-weight="400" text-anchor="middle">+10</text>
+<line x1="1154.000" y1="501" x2="1154.000" y2="515" stroke="#d5e1e9" stroke-width="2"/>
+<line x1="773.166" y1="508" x2="1135.847" y2="508" stroke="#142f46" stroke-width="4"/>
+<line x1="773.166" y1="497" x2="773.166" y2="519" stroke="#142f46" stroke-width="3"/>
+<line x1="1135.847" y1="497" x2="1135.847" y2="519" stroke="#142f46" stroke-width="3"/>
+<circle cx="996.484" cy="508" r="8" fill="#006c60" stroke="#ffffff" stroke-width="2"/>
+<text x="650" y="590" font-size="16" fill="#006c60" font-weight="700" text-anchor="start">Lower with context</text>
+<text x="1194" y="590" font-size="16" fill="#455d71" font-weight="700" text-anchor="end">Lower with blind reads</text>
+<text x="32" y="648" font-size="18" fill="#142f46" font-weight="700" text-anchor="start">Targets only uses the same revised check and scoring rule without adjacent slices.</text>
+<text x="32" y="675" font-size="17" fill="#455d71" font-weight="400" text-anchor="start">Intervals compare the nominated candidate with blind reads using 10,000 paired bootstrap samples of participants.</text>
+<rect x="20" y="701" width="1200.000" height="224" rx="12" fill="#e1eaf1"/>
+<text x="40" y="734" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">UDES2 diagnostic subset   /   Expected answers retained among 16 prior failures</text>
+<text x="40" y="764" font-size="17" fill="#455d71" font-weight="400" text-anchor="start">Both models missed all three readings per case in Study 07. Each policy applies its 75% quota to all 112 people (84 answers).</text>
+<text x="365" y="804" font-size="17" fill="#455d71" font-weight="700" text-anchor="middle">Two blind reads</text>
+<text x="605" y="804" font-size="17" fill="#455d71" font-weight="700" text-anchor="middle">Study 07 candidate</text>
+<text x="845" y="804" font-size="17" fill="#455d71" font-weight="700" text-anchor="middle">Context candidate</text>
+<text x="1085" y="804" font-size="17" fill="#455d71" font-weight="700" text-anchor="middle">Targets only</text>
+<line x1="40.000" y1="817" x2="1200.000" y2="817" stroke="#becfdb" stroke-width="1"/>
+<text x="40" y="852" font-size="19" fill="#142f46" font-weight="700" text-anchor="start">gpt-6.3-astra</text>
+<text x="365" y="852" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">14.27</text>
+<text x="605" y="852" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">15.00</text>
+<text x="845" y="852" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">13.00</text>
+<text x="1085" y="852" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">12.00</text>
+<text x="40" y="897" font-size="19" fill="#142f46" font-weight="700" text-anchor="start">gpt-6.2-sol</text>
+<text x="365" y="897" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">16.00</text>
+<text x="605" y="897" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">16.00</text>
+<text x="845" y="897" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">16.00</text>
+<text x="1085" y="897" font-size="20" fill="#142f46" font-weight="700" text-anchor="middle">15.00</text>
+</g></svg>
