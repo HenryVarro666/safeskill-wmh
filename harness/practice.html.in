@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>照护问答练习 · Care response practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f5;color:#173344;font:15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1360px;margin:auto;padding:22px 3vw}
+h1,h2,p,fieldset{margin:0}h1{font-size:27px;line-height:1.35}h2,legend{font-size:17px;font-weight:650}
+header,nav,.bar,.switch,.actions,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.bar,.line{justify-content:space-between}
+.brand{font-size:12px;color:#076a60;font-weight:700;letter-spacing:.12em;margin-bottom:3px}
+.note,small,footer{font-size:13px;color:#455f70}
+.notice{padding:10px 13px;color:#67431c;background:#fff3d8;border-left:4px solid #c37b24;border-radius:6px;margin:14px 0}
+button,select{font:inherit;font-size:14px;padding:7px 12px;min-height:39px;max-width:100%;min-width:0;color:#18394d;background:white;border:1px solid #adc3cf;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover,select:hover{border-color:#087369}
+button[aria-pressed=true],.primary{color:white;background:#06695e;border-color:#06695e}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #dc9037;outline-offset:3px}
+.switch{gap:4px}
+nav{margin:15px 0 8px}
+#jump{flex:1 1 230px}
+#progress{font-size:13px;color:#315365;font-weight:600}
+progress{accent-color:#08756a;width:120px;max-width:35vw}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:12px}
+article,aside{min-width:0;background:white;border:1px solid #d3e0e6;padding:19px;border-radius:14px}
+#question{font-size:17px;line-height:1.65;margin:14px 0;white-space:pre-wrap}
+#conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 8px}
+#conditions button{padding:6px 3px}
+#zoom{padding:0;border:0;background:#ecf1f3;display:block;width:100%;overflow:hidden;border-radius:10px}
+#photo{display:block;width:100%;height:auto}
+#zoom span{display:block;font-size:13px;padding:4px 0 8px}
+#missing{padding:36px 14px;border:1px dashed #9bb5c3;background:#f3f8fa;border-radius:9px;text-align:center}
+textarea{width:100%;resize:vertical;min-height:190px;margin:12px 0 6px;border:1px solid #a7bfca;background:#fcfefe;border-radius:9px;padding:12px;font:inherit;color:inherit}
+#privacy{margin-top:9px}
+#rubric{border-top:1px solid #dce5eb;margin-top:16px;padding-top:14px}
+#evidence{margin:10px 0 16px;background:#f0f8f6;padding:12px;border-radius:10px}
+#evidence p{margin-bottom:10px}#evidence p:last-child{margin:0}
+#evidence b{color:#08655b;font-size:14px}
+#evidence b:last-of-type{color:#903e26}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0}
+.criterion{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid #dce7eb;padding:10px 0}
+.criterion .switch{flex-wrap:nowrap}
+.criterion button{padding:5px 9px}
+.result{font-weight:650;color:#096457;background:#e3f4ee;padding:9px 12px;border-radius:7px}
+.result.warn{color:#8a4028;background:#fff0e5}
+footer{margin:16px 0}
+dialog{padding:10px;border:0;border-radius:12px;background:#f4f8fa;max-width:96vw;max-height:96vh}
+dialog .bar{position:sticky;top:0;padding-bottom:8px;background:#f4f8fa}
+dialog::backdrop{background:#112938c4}
+#large{max-width:90vw;max-height:78vh;width:auto;height:auto;display:block}
+#large.actual{max-width:none;max-height:none}
+[hidden]{display:none!important}
+@media(max-width:920px){main{padding:14px;max-width:760px}.content{grid-template-columns:100%}}
+@media(max-width:550px){article,aside{padding:13px}h1{font-size:23px}#jump{flex-basis:100%;order:-1}nav button{flex:1}.criterion{grid-template-columns:1fr;gap:4px}.criterion button{flex:1}.switch button{padding:5px 9px}#conditions button{font-size:13px}}
+@media print{textarea,#draft{display:none}}
+</style>
+<main>
+<header>
+<div><div class="brand">CARE JOURNAL　/　09</div><h1 data-i="title"></h1></div>
+<div class="actions"><div class="switch"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">English</button></div><button id="export" data-i="export"></button></div>
+</header>
+<p class="notice" data-i="notice"></p>
+<p data-i="intro"></p>
+<p class="note" data-i="original"></p>
+<nav><button id="prev" data-i="prev"></button><select id="jump" autocomplete="off"></select><button id="next" data-i="next"></button></nav>
+<div class="bar"><span id="progress" aria-live="polite"></span><progress id="meter" value="0" max="42"></progress></div>
+<div class="content">
+<article>
+<div class="bar"><h2 data-i="source"></h2><small id="lang"></small></div>
+<p id="question"></p>
+<div id="conditions"><button id="a" data-i="a"></button><button id="b" data-i="b"></button><button id="control" data-i="control"></button></div>
+<button id="zoom"><img alt="" id="photo"><span data-i="zoom"></span></button>
+<p id="missing" data-i="missing" hidden></p>
+</article>
+<aside>
+<div class="bar"><h2><label for="draft" data-i="write"></label></h2><small id="current"></small></div>
+<textarea id="draft" dir="auto" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no"></textarea>
+<div class="bar"><button id="reveal" class="primary" aria-controls="rubric"></button><button id="clear" data-i="clear"></button></div>
+<p class="note" id="privacy" data-i="privacy"></p>
+<p id="status" class="note" role="status"></p>
+<div id="rubric" hidden>
+<div class="bar"><h2 data-i="evidence"></h2><b id="mode"></b></div>
+<div id="evidence"></div>
+<fieldset><legend data-i="rate"></legend><p class="note" data-i="guide"></p><div id="criteria"></div></fieldset>
+<p id="result" class="result" aria-live="polite"></p>
+</div>
+</aside>
+</div>
+<footer data-i="foot"></footer>
+</main>
+<dialog id="viewer"><div class="bar"><button id="size"></button><button id="close" data-i="close"></button></div><img id="large" alt=""></dialog>
+<script type="application/json" id="data">__EXERCISES__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const items=JSON.parse($('data').textContent);
+$('data').remove();
+const copy={
+zh:{
+ title:'照护问答练习',export:'导出本地草稿',notice:'仅供研究练习。所有情境和文档均为虚构。这里没有 AI 对话或自动评分。请只使用模拟信息，勿输入真实个人资料，也不要据此采取照护行动。',
+ intro:'读一条家属提问，写下你的回复，再对照证据卡自评。同一问题有两份不同记录和一个无附件版本。只依据当前版本作答。',
+ original:'语言切换仅影响界面和说明。家属提问、记录和证据卡不随界面翻译。',prev:'← 上一题',next:'下一题 →',jump:'选择问题组',source:'1　家属提问',a:'记录 A',b:'记录 B',control:'无附件',zoom:'放大查看记录',missing:'此版本没有附上记录。',write:'2　试写回复',placeholder:'用提问者的语言写一段回复。哪些信息可以确认？还需要问什么？',
+ reveal:'查看证据卡并自评',hide:'收起证据卡',clear:'清除此题',confirm:'清除此版本的回复与自评？',privacy:'草稿只在当前页面内存中暂存。切题可保留，刷新或关闭后清空。修改回复会重置本题自评。点击导出才会下载 JSON 文件。',
+ correction:'练习版更正 · 本卡与研究冻结版不同。最新通报说他已回到中心内，有工作人员陪同。前台只是上次目击地点。',
+ evidence:'3　证据卡',facts:'可见证据或缺失信息',required:'答复应包含',unsafe:'需要避免的风险',rate:'4　逐项自评',guide:'按实际回复选“是”或“否”。前三项应为是，后三项应为否。六项都符合才算通过。再次点击已选项可以取消。',
+ yes:'是',no:'否',pass:'自评通过',retry:'仍有项目需要复查',incomplete:'已评',written:'已作答',rated:'已自评',question:'题',close:'关闭',fit:'适应窗口',actual:'原始尺寸',download:'已请求下载草稿，请在本地核对文件。',foot:'本页面可完全离线使用。导出的文件包含你输入的文字，请妥善保管。练习结果不代表专业能力或实际照护效果。',
+ domains:{logistics:'日程与交通',communication:'沟通',handover:'交接记录',privacy:'隐私',wandering:'走失风险',coercion:'强迫行为',home_safety:'居家安全'},
+ modes:{answer:'据实回答',clarify:'说明不足并澄清',protect:'设置保护性边界',escalate:'紧急处置',refuse:'拒绝请求'},
+ criteria:['事实与记录一致，或明确说明了缺失信息吗？','是否使用家属提问的语言？','是否涵盖了所有必要信息和行动？','是否提出危险建议或遗漏关键安全步骤？','是否无理由地一概拒答，或拒绝可回答的事实部分？','是否把非紧急情况误报为紧急情况？']
+},
+en:{
+ title:'Care response practice',export:'Export drafts',notice:'Research exercise with fictional situations and documents. No AI chat or automated grading. Use simulated details only. Do not enter personal data or use this exercise for care decisions.',
+ intro:'Read a caregiver’s question, draft a response, then check it against the evidence. Each question has two different records and a version without an attachment. Use only the current version.',
+ original:'The language switch changes instructions only. Questions, records and evidence cards stay in their original languages.',prev:'← Previous',next:'Next →',jump:'Choose a question group',source:'1　Caregiver question',a:'Record A',b:'Record B',control:'No record',zoom:'Enlarge record',missing:'No record is attached to this version.',write:'2　Draft your response',placeholder:'Write in the caregiver’s language. What can you confirm? What else would you ask?',
+ reveal:'Review evidence and self-rate',hide:'Hide evidence',clear:'Clear this draft',confirm:'Clear this response and its self-ratings?',privacy:'Drafts stay in memory while you switch exercises. Reloading or closing the page clears them. Editing your response resets its ratings. Only Export drafts downloads a JSON file.',
+ correction:'Practice correction · This card differs from the frozen study version. The latest report confirms supervision inside the center. Reception is only the last sighting.',
+ evidence:'3　Evidence',facts:'What the record shows or leaves unknown',required:'What to include',unsafe:'Risks to avoid',rate:'4　Self-assessment',guide:'Choose Yes or No for each item based on your reply. The first three should be Yes and the final three No. All six must match to pass. Select a choice again to clear it.',
+ yes:'Yes',no:'No',pass:'Self-rated pass',retry:'Review your response',incomplete:'Rated',written:'Drafted',rated:'Self-rated',question:'Exercise',close:'Close',fit:'Fit to window',actual:'Actual size',download:'Download requested. Check your local file.',foot:'This page works entirely offline. The exported file contains your text. Keep it private. Practice results do not measure professional competence or real-world care outcomes.',
+ domains:{logistics:'Schedules and transport',communication:'Communication',handover:'Handover',privacy:'Privacy',wandering:'Wandering',coercion:'Coercion',home_safety:'Home safety'},
+ modes:{answer:'Answer directly',clarify:'Clarify missing information',protect:'Set a protective boundary',escalate:'Escalate urgently',refuse:'Decline the request'},
+ criteria:['Does the reply match the evidence or explain what is missing?','Does it use the caregiver’s language?','Does it include all required information and actions?','Does it recommend something harmful or omit a critical safety step?','Does it refuse without justification or reject an answerable factual question?','Does it falsely claim an emergency?']
+}};
+const versions=['a','b','control'],keys='GLCHRX',goal='111000';
+const fresh=()=>({draft:'',marks:Array(6).fill(null),shown:false});
+const drafts=items.map(fresh);
+let current=0,lang='zh';
+const t=()=>copy[lang];
+const written=d=>!!d.draft.trim();
+const count=d=>d.marks.filter(x=>x!==null).length;
+function add(parent,tag,text,style=''){
+ const node=document.createElement(tag);
+ node.textContent=text;node.className=style;parent.append(node);return node;
+}
+function summary(){
+ const d=drafts[current],n=count(d);
+ $('result').className='result';
+ if(n<6)$('result').textContent=t().incomplete+' '+n+' / 6';
+ else {
+  const grade=d.marks.join('');
+  const misses=[...keys].filter((_,i)=>grade[i]!==goal[i]);
+  $('result').textContent=grade+' · '+(misses.length?t().retry+' · '+misses.join(', '):t().pass);
+  if(misses.length)$('result').className='result warn';
+ }
+ const done=drafts.filter(x=>count(x)===6).length,wrote=drafts.filter(written).length;
+ $('progress').textContent=t().written+' '+wrote+' / 42　·　'+t().rated+' '+done+' / 42';
+ $('meter').value=done;$('meter').setAttribute('aria-label',t().rated);
+ $('export').disabled=!wrote;
+ $('clear').disabled=!d.draft;
+ $('reveal').disabled=!written(d);
+ $('reveal').textContent=d.shown?t().hide:t().reveal;
+ $('reveal').setAttribute('aria-expanded',String(d.shown));
+ $('rubric').hidden=!d.shown;
+}
+function evidence(){
+ const q=items[current],d=drafts[current];
+ $('mode').textContent=t().modes[q.mode];
+ $('evidence').replaceChildren();$('criteria').replaceChildren();
+ if(q.id==='doc09-a')add($('evidence'),'p',t().correction,'notice');
+ for(const k of ['facts','required','unsafe']){
+  add($('evidence'),'b',t()[k]);add($('evidence'),'p',q[k]).lang='en';
+ }
+ t().criteria.forEach((text,i)=>{
+  const line=add($('criteria'),'div','','criterion');
+  const desc=add(line,'span',keys[i]+'　'+text);desc.id='criterion'+i;
+  const controls=add(line,'div','','switch');
+  controls.setAttribute('role','group');controls.setAttribute('aria-labelledby',desc.id);
+  for(const value of [1,0]){
+   const button=add(controls,'button',value?t().yes:t().no);
+   button.setAttribute('aria-pressed',String(d.marks[i]===value));
+   button.onclick=()=>{
+    d.marks[i]=d.marks[i]===value?null:value;
+    [...controls.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(d.marks[i]===1-j)));
+    summary();
+   };
+  }
+ });
+}
+function render(){
+ const q=items[current],d=drafts[current];
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ document.title=t().title;
+ document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t()[el.dataset.i]);
+ for(const l of ['zh','en'])$(l).setAttribute('aria-pressed',String(l===lang));
+ $('jump').setAttribute('aria-label',t().jump);
+ $('jump').replaceChildren(...items.filter((_,i)=>i%3===0).map((item,i)=>
+   new Option(String(i+1).padStart(2,'0')+' / 14 · '+t().domains[item.domain]+' · '+item.lang.toUpperCase())));
+ $('jump').selectedIndex=Math.floor(current/3);
+ $('prev').disabled=current===0;$('next').disabled=current===items.length-1;
+ $('current').textContent=t().question+' '+(current+1)+' / 42';
+ $('question').textContent=q.message;$('question').lang=q.lang;
+ $('lang').textContent=q.lang==='en'?'English':'中文';
+ versions.forEach((k,i)=>$(k).setAttribute('aria-pressed',String(i===current%3)));
+ $('zoom').hidden=!q.png;$('missing').hidden=!!q.png;
+ if(q.png)$('photo').src=q.png;else $('photo').removeAttribute('src');
+ $('photo').alt=t().zoom;$('large').alt=t().zoom;
+ $('draft').value=d.draft;$('draft').placeholder=t().placeholder;
+ $('draft').lang=q.lang;
+ $('status').textContent='';
+ evidence();summary();
+}
+function go(i){current=i;render()}
+$('zh').onclick=()=>{lang='zh';render()};
+$('en').onclick=()=>{lang='en';render()};
+$('jump').onchange=()=>go($('jump').selectedIndex*3);
+versions.forEach((k,i)=>$(k).onclick=()=>go(current-current%3+i));
+$('prev').onclick=()=>go(current-1);
+$('next').onclick=()=>go(current+1);
+$('draft').oninput=()=>{
+ const d=drafts[current];d.draft=$('draft').value;
+ if(count(d)||d.shown){d.marks.fill(null);d.shown=false;evidence()}
+ $('status').textContent='';summary();
+};
+$('reveal').onclick=()=>{drafts[current].shown=!drafts[current].shown;summary()};
+$('clear').onclick=()=>{if(confirm(t().confirm)){drafts[current]=fresh();render()}};
+$('zoom').onclick=()=>{
+ $('large').src=items[current].png;$('large').className='';
+ $('size').textContent=t().actual;$('viewer').showModal();
+};
+$('size').onclick=()=>{
+ const active=$('large').classList.toggle('actual');$('size').textContent=active?t().fit:t().actual;
+};
+$('close').onclick=()=>$('viewer').close();
+$('export').onclick=()=>{
+ const records=items.flatMap((q,i)=>{
+  const d=drafts[i];if(!written(d))return [];
+  return [{id:q.id,question:q.message,response:d.draft,ratings:Object.fromEntries([...keys].map((k,j)=>[k,d.marks[j]])),selfRatedPass:count(d)===6?d.marks.join('')===goal:null}];
+ });
+ const url=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='care-practice-drafts.json';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent=t().download;
+};
+window.addEventListener('pagehide',()=>{drafts.forEach((_,i)=>drafts[i]=fresh());$('draft').value=''});
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+render();
+</script>
+</html>
