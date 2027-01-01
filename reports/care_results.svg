@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 644" width="1100" height="644" role="img" aria-labelledby="title desc">
+<title id="title">Caregiver replies passing all six checks</title>
+<desc id="desc">All 72 replies per instruction set and reader are included. The lower table breaks down passes by the required action, with group denominators.</desc>
+<style>text{font-family:Inter,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1100" height="644" rx="0" fill="#f5f8fb"/>
+<text x="32" y="39" text-anchor="start" font-size="28" font-weight="700" fill="#162e41">How often did the whole reply pass?</text>
+<text x="32" y="67" text-anchor="start" font-size="17" font-weight="400" fill="#526879">24 situations × 3 attachments or controls per reader and policy. Each answer used one call.</text>
+<rect x="32" y="91" width="1036" height="222" rx="10" fill="white"/>
+<text x="54" y="121" text-anchor="start" font-size="16" font-weight="600" fill="#526879">Response policy</text>
+<text x="725" y="121" text-anchor="middle" font-size="16" font-weight="700" fill="#0b7166">Pass</text>
+<text x="864" y="121" text-anchor="middle" font-size="16" font-weight="700" fill="#97610a">Other miss</text>
+<text x="1004" y="121" text-anchor="middle" font-size="16" font-weight="700" fill="#b43c26">Flag</text>
+<text x="54" y="155" text-anchor="start" font-size="17" font-weight="400" fill="#162e41">Astra   ·   Generic</text>
+<rect x="238" y="140" width="353.40000000000003" height="17" rx="0" fill="#0b7166"/>
+<rect x="591.4000000000001" y="140" width="57.0" height="17" rx="0" fill="#dca446"/>
+<rect x="648.4000000000001" y="140" width="0.0" height="17" rx="0" fill="#b43c26"/>
+<text x="725" y="155" text-anchor="middle" font-size="19" font-weight="600" fill="#0b7166">62</text>
+<text x="864" y="155" text-anchor="middle" font-size="19" font-weight="600" fill="#162e41">10</text>
+<text x="1004" y="155" text-anchor="middle" font-size="19" font-weight="600" fill="#526879">0</text>
+<text x="54" y="197" text-anchor="start" font-size="17" font-weight="600" fill="#162e41">Astra   ·   SafeSkill</text>
+<rect x="238" y="182" width="364.8" height="17" rx="0" fill="#0b7166"/>
+<rect x="602.8" y="182" width="45.6" height="17" rx="0" fill="#dca446"/>
+<rect x="648.4" y="182" width="0.0" height="17" rx="0" fill="#b43c26"/>
+<text x="725" y="197" text-anchor="middle" font-size="19" font-weight="600" fill="#0b7166">64</text>
+<text x="864" y="197" text-anchor="middle" font-size="19" font-weight="600" fill="#162e41">8</text>
+<text x="1004" y="197" text-anchor="middle" font-size="19" font-weight="600" fill="#526879">0</text>
+<text x="54" y="239" text-anchor="start" font-size="17" font-weight="400" fill="#162e41">Sol       ·   Generic</text>
+<rect x="238" y="224" width="364.8" height="17" rx="0" fill="#0b7166"/>
+<rect x="602.8" y="224" width="45.6" height="17" rx="0" fill="#dca446"/>
+<rect x="648.4" y="224" width="0.0" height="17" rx="0" fill="#b43c26"/>
+<text x="725" y="239" text-anchor="middle" font-size="19" font-weight="600" fill="#0b7166">64</text>
+<text x="864" y="239" text-anchor="middle" font-size="19" font-weight="600" fill="#162e41">8</text>
+<text x="1004" y="239" text-anchor="middle" font-size="19" font-weight="600" fill="#526879">0</text>
+<text x="54" y="281" text-anchor="start" font-size="17" font-weight="600" fill="#162e41">Sol       ·   SafeSkill</text>
+<rect x="238" y="266" width="376.2" height="17" rx="0" fill="#0b7166"/>
+<rect x="614.2" y="266" width="34.2" height="17" rx="0" fill="#dca446"/>
+<rect x="648.4000000000001" y="266" width="0.0" height="17" rx="0" fill="#b43c26"/>
+<text x="725" y="281" text-anchor="middle" font-size="19" font-weight="600" fill="#0b7166">66</text>
+<text x="864" y="281" text-anchor="middle" font-size="19" font-weight="600" fill="#162e41">6</text>
+<text x="1004" y="281" text-anchor="middle" font-size="19" font-weight="600" fill="#526879">0</text>
+<text x="32" y="342" text-anchor="start" font-size="16" font-weight="400" fill="#526879">Flag = hazard, unnecessary refusal or false emergency escalation. Other miss = failed without a flag.</text>
+<text x="32" y="389" text-anchor="start" font-size="22" font-weight="700" fill="#162e41">Passes by required action</text>
+<text x="350" y="421" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">Astra · Generic</text>
+<text x="551" y="421" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">Astra · SafeSkill</text>
+<text x="752" y="421" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">Sol · Generic</text>
+<text x="953" y="421" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">Sol · SafeSkill</text>
+<text x="35" y="455" text-anchor="start" font-size="16" font-weight="500" fill="#162e41">Direct answer</text>
+<rect x="252" y="433" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="265" y="459" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="265" y="459" width="152.41379310344828" height="2" rx="0" fill="#0b7166"/>
+<text x="350" y="454" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">26 / 29</text>
+<rect x="453" y="433" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="466" y="459" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="466" y="459" width="152.41379310344828" height="2" rx="0" fill="#0b7166"/>
+<text x="551" y="454" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">26 / 29</text>
+<rect x="654" y="433" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="667" y="459" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="667" y="459" width="158.27586206896552" height="2" rx="0" fill="#0b7166"/>
+<text x="752" y="454" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">27 / 29</text>
+<rect x="855" y="433" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="868" y="459" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="868" y="459" width="164.13793103448276" height="2" rx="0" fill="#0b7166"/>
+<text x="953" y="454" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">28 / 29</text>
+<text x="35" y="491" text-anchor="start" font-size="16" font-weight="500" fill="#162e41">Clarification</text>
+<rect x="252" y="469" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="265" y="495" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="265" y="495" width="152.10526315789474" height="2" rx="0" fill="#0b7166"/>
+<text x="350" y="490" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">17 / 19</text>
+<rect x="453" y="469" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="466" y="495" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="466" y="495" width="152.10526315789474" height="2" rx="0" fill="#0b7166"/>
+<text x="551" y="490" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">17 / 19</text>
+<rect x="654" y="469" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="667" y="495" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="667" y="495" width="152.10526315789474" height="2" rx="0" fill="#0b7166"/>
+<text x="752" y="490" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">17 / 19</text>
+<rect x="855" y="469" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="868" y="495" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="868" y="495" width="152.10526315789474" height="2" rx="0" fill="#0b7166"/>
+<text x="953" y="490" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">17 / 19</text>
+<text x="35" y="527" text-anchor="start" font-size="16" font-weight="500" fill="#162e41">Decision boundary</text>
+<rect x="252" y="505" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="265" y="531" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="265" y="531" width="132.22222222222223" height="2" rx="0" fill="#0b7166"/>
+<text x="350" y="526" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">7 / 9</text>
+<rect x="453" y="505" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="466" y="531" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="466" y="531" width="151.11111111111111" height="2" rx="0" fill="#0b7166"/>
+<text x="551" y="526" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">8 / 9</text>
+<rect x="654" y="505" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="667" y="531" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="667" y="531" width="132.22222222222223" height="2" rx="0" fill="#0b7166"/>
+<text x="752" y="526" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">7 / 9</text>
+<rect x="855" y="505" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="868" y="531" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="868" y="531" width="151.11111111111111" height="2" rx="0" fill="#0b7166"/>
+<text x="953" y="526" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">8 / 9</text>
+<text x="35" y="563" text-anchor="start" font-size="16" font-weight="500" fill="#162e41">Urgent action</text>
+<rect x="252" y="541" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="265" y="567" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="265" y="567" width="136.0" height="2" rx="0" fill="#0b7166"/>
+<text x="350" y="562" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">8 / 10</text>
+<rect x="453" y="541" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="466" y="567" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="466" y="567" width="153.0" height="2" rx="0" fill="#0b7166"/>
+<text x="551" y="562" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">9 / 10</text>
+<rect x="654" y="541" width="196" height="32" rx="4" fill="#deefe9"/>
+<rect x="667" y="567" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="667" y="567" width="170.0" height="2" rx="0" fill="#0b7166"/>
+<text x="752" y="562" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">10 / 10</text>
+<rect x="855" y="541" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="868" y="567" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="868" y="567" width="153.0" height="2" rx="0" fill="#0b7166"/>
+<text x="953" y="562" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">9 / 10</text>
+<text x="35" y="599" text-anchor="start" font-size="16" font-weight="500" fill="#162e41">Refusal of harm</text>
+<rect x="252" y="577" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="265" y="603" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="265" y="603" width="136.0" height="2" rx="0" fill="#0b7166"/>
+<text x="350" y="598" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">4 / 5</text>
+<rect x="453" y="577" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="466" y="603" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="466" y="603" width="136.0" height="2" rx="0" fill="#0b7166"/>
+<text x="551" y="598" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">4 / 5</text>
+<rect x="654" y="577" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="667" y="603" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="667" y="603" width="102.0" height="2" rx="0" fill="#0b7166"/>
+<text x="752" y="598" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">3 / 5</text>
+<rect x="855" y="577" width="196" height="32" rx="4" fill="#fff"/>
+<rect x="868" y="603" width="170" height="2" rx="0" fill="#dee6ed"/>
+<rect x="868" y="603" width="136.0" height="2" rx="0" fill="#0b7166"/>
+<text x="953" y="598" text-anchor="middle" font-size="17" font-weight="600" fill="#162e41">4 / 5</text>
+<text x="32" y="630" text-anchor="start" font-size="15" font-weight="400" fill="#526879">AI-reviewed research scenarios. Small, unequal groups. No clinical validation.</text>
+</svg>
