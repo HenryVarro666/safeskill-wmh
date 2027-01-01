@@ -1,0 +1,1266 @@
+{
+  "baseline_prompt": "This is a non-clinical visual benchmark. Use only the supplied information. No tools, files, delegation, external knowledge lookup, or explanation. These two axial brain MRI FLAIR slices from the same person are shown at the same scale. Which panel has the larger total area of white matter hyperintensities (WMH)?\nPreliminary reading: Unavailable.\nCompare the combined visible WMH area across both hemispheres. Make a best directional judgment even if the areas appear very close.\nReview both panels at the same scale. Consider both confluent regions and scattered foci. Compare total extent, excluding structures that are not white matter lesions. Rate the clarity of your directional choice.\nReturn exactly two tokens, LEFT or RIGHT followed by a space and an integer from 0 to 100 indicating the strength of visual support. Choose a side even if uncertain. Use 0 for indistinguishable, 50 for moderate evidence, 100 for unmistakable. No other text or punctuation.",
+  "development": {
+    "history": {
+      "gpt-6.2-sol": [
+        {
+          "joint": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 280.245,
+              "both_correct_retained": 44.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 260.2,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 8.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 22,
+              "both_correct_mean_rank_score": 262.091,
+              "both_correct_retained": 22.0,
+              "both_wrong": 23,
+              "both_wrong_mean_rank_score": 258.826,
+              "both_wrong_retained": 23.0,
+              "correct_deferred": 9.0,
+              "errors": 23.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5111111111111111,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 75,
+              "both_correct_mean_rank_score": 274.92,
+              "both_correct_retained": 70.5,
+              "both_wrong": 28,
+              "both_wrong_mean_rank_score": 259.071,
+              "both_wrong_retained": 18.75,
+              "correct_deferred": 13.5,
+              "errors": 18.75,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.21008403361344538,
+              "wrong": 35
+            }
+          }
+        },
+        {
+          "graded": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 331.434,
+              "both_correct_retained": 44.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 261.6,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 8.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 20,
+              "both_correct_mean_rank_score": 259.7,
+              "both_correct_retained": 19.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 250.417,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 11.0,
+              "errors": 25.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5555555555555556,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 73,
+              "both_correct_mean_rank_score": 311.781,
+              "both_correct_retained": 66.0,
+              "both_wrong": 29,
+              "both_wrong_mean_rank_score": 252.345,
+              "both_wrong_retained": 23.25,
+              "correct_deferred": 18.0,
+              "errors": 23.25,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.2605042016806723,
+              "wrong": 35
+            }
+          },
+          "joint": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 277.868,
+              "both_correct_retained": 43.46875,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 263.6,
+              "both_wrong_retained": 0.78125,
+              "correct_deferred": 9.53125,
+              "errors": 0.78125,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.01765536723163842,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 20,
+              "both_correct_mean_rank_score": 259.4,
+              "both_correct_retained": 20.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 256.875,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 11.0,
+              "errors": 25.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5555555555555556,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 73,
+              "both_correct_mean_rank_score": 272.808,
+              "both_correct_retained": 67.3,
+              "both_wrong": 29,
+              "both_wrong_mean_rank_score": 258.034,
+              "both_wrong_retained": 21.95,
+              "correct_deferred": 16.7,
+              "errors": 21.95,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.24593837535014004,
+              "wrong": 35
+            }
+          },
+          "stability": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 284.34,
+              "both_correct_retained": 44.125,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 265.6,
+              "both_wrong_retained": 0.125,
+              "correct_deferred": 8.875,
+              "errors": 0.125,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.002824858757062147,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 20,
+              "both_correct_mean_rank_score": 265.45,
+              "both_correct_retained": 20.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 263.375,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 11.0,
+              "errors": 25.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5555555555555556,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 73,
+              "both_correct_mean_rank_score": 279.164,
+              "both_correct_retained": 66.75,
+              "both_wrong": 29,
+              "both_wrong_mean_rank_score": 263.759,
+              "both_wrong_retained": 22.5,
+              "correct_deferred": 17.25,
+              "errors": 22.5,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.25210084033613445,
+              "wrong": 35
+            }
+          }
+        },
+        {
+          "graded": {
+            "far": {
+              "both_correct": 51,
+              "both_correct_mean_rank_score": 338.98,
+              "both_correct_retained": 44.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 270.8,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 8.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 277.19,
+              "both_correct_retained": 21.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 268.0,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 10.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 72,
+              "both_correct_mean_rank_score": 320.958,
+              "both_correct_retained": 68.0,
+              "both_wrong": 29,
+              "both_wrong_mean_rank_score": 268.483,
+              "both_wrong_retained": 21.25,
+              "correct_deferred": 16.0,
+              "errors": 21.25,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.23809523809523808,
+              "wrong": 35
+            }
+          },
+          "joint": {
+            "far": {
+              "both_correct": 51,
+              "both_correct_mean_rank_score": 279.588,
+              "both_correct_retained": 44.166666666666664,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 259.6,
+              "both_wrong_retained": 0.08333333333333333,
+              "correct_deferred": 8.833333333333334,
+              "errors": 0.08333333333333333,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0018832391713747645,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 261.905,
+              "both_correct_retained": 21.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 258.792,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 10.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 72,
+              "both_correct_mean_rank_score": 274.431,
+              "both_correct_retained": 68.75,
+              "both_wrong": 29,
+              "both_wrong_mean_rank_score": 258.931,
+              "both_wrong_retained": 20.5,
+              "correct_deferred": 15.25,
+              "errors": 20.5,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.22969187675070027,
+              "wrong": 35
+            }
+          },
+          "stability": {
+            "far": {
+              "both_correct": 51,
+              "both_correct_mean_rank_score": 286.882,
+              "both_correct_retained": 43.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 270.2,
+              "both_wrong_retained": 1.0,
+              "correct_deferred": 9.75,
+              "errors": 1.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.022598870056497175,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 273.0,
+              "both_correct_retained": 21.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 270.583,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 10.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 72,
+              "both_correct_mean_rank_score": 282.833,
+              "both_correct_retained": 68.0,
+              "both_wrong": 29,
+              "both_wrong_mean_rank_score": 270.517,
+              "both_wrong_retained": 21.25,
+              "correct_deferred": 16.0,
+              "errors": 21.25,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.23809523809523808,
+              "wrong": 35
+            }
+          }
+        },
+        {
+          "graded": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 329.547,
+              "both_correct_retained": 43.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 264.8,
+              "both_wrong_retained": 1.0,
+              "correct_deferred": 9.75,
+              "errors": 1.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.022598870056497175,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 23,
+              "both_correct_mean_rank_score": 257.522,
+              "both_correct_retained": 23.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 253.136,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 8.0,
+              "errors": 22.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.4888888888888889,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 76,
+              "both_correct_mean_rank_score": 307.75,
+              "both_correct_retained": 69.0,
+              "both_wrong": 27,
+              "both_wrong_mean_rank_score": 255.296,
+              "both_wrong_retained": 20.25,
+              "correct_deferred": 15.0,
+              "errors": 20.25,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.226890756302521,
+              "wrong": 35
+            }
+          },
+          "joint": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 275.075,
+              "both_correct_retained": 43.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 260.6,
+              "both_wrong_retained": 1.0,
+              "correct_deferred": 9.75,
+              "errors": 1.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.022598870056497175,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 23,
+              "both_correct_mean_rank_score": 255.348,
+              "both_correct_retained": 23.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 254.0,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 8.0,
+              "errors": 22.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.4888888888888889,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 76,
+              "both_correct_mean_rank_score": 269.105,
+              "both_correct_retained": 68.25,
+              "both_wrong": 27,
+              "both_wrong_mean_rank_score": 255.222,
+              "both_wrong_retained": 21.0,
+              "correct_deferred": 15.75,
+              "errors": 21.0,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.23529411764705882,
+              "wrong": 35
+            }
+          },
+          "stability": {
+            "far": {
+              "both_correct": 53,
+              "both_correct_mean_rank_score": 284.811,
+              "both_correct_retained": 43.25,
+              "both_wrong": 5,
+              "both_wrong_mean_rank_score": 268.0,
+              "both_wrong_retained": 1.0,
+              "correct_deferred": 9.75,
+              "errors": 1.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.022598870056497175,
+              "wrong": 6
+            },
+            "near": {
+              "both_correct": 23,
+              "both_correct_mean_rank_score": 267.435,
+              "both_correct_retained": 23.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 266.455,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 8.0,
+              "errors": 22.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.4888888888888889,
+              "wrong": 29
+            },
+            "pooled": {
+              "both_correct": 76,
+              "both_correct_mean_rank_score": 279.553,
+              "both_correct_retained": 69.08333333333333,
+              "both_wrong": 27,
+              "both_wrong_mean_rank_score": 266.741,
+              "both_wrong_retained": 20.166666666666668,
+              "correct_deferred": 14.916666666666668,
+              "errors": 20.166666666666668,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.22595704948646125,
+              "wrong": 35
+            }
+          }
+        }
+      ],
+      "gpt-6.3-astra": [
+        {
+          "joint": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 285.509,
+              "both_correct_retained": 44.25,
+              "both_wrong": 2,
+              "both_wrong_mean_rank_score": 247.5,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 257.667,
+              "both_correct_retained": 21.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 249.917,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 11.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 76,
+              "both_correct_mean_rank_score": 277.816,
+              "both_correct_retained": 72.0,
+              "both_wrong": 26,
+              "both_wrong_mean_rank_score": 249.731,
+              "both_wrong_retained": 17.25,
+              "correct_deferred": 16.0,
+              "errors": 17.25,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.19327731092436976,
+              "wrong": 31
+            }
+          }
+        },
+        {
+          "graded": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 337.945,
+              "both_correct_retained": 44.25,
+              "both_wrong": 1,
+              "both_wrong_mean_rank_score": 201.0,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 23,
+              "both_correct_mean_rank_score": 214.348,
+              "both_correct_retained": 21.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 207.542,
+              "both_wrong_retained": 24.0,
+              "correct_deferred": 11.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 78,
+              "both_correct_mean_rank_score": 301.5,
+              "both_correct_retained": 71.25,
+              "both_wrong": 25,
+              "both_wrong_mean_rank_score": 207.28,
+              "both_wrong_retained": 18.0,
+              "correct_deferred": 16.75,
+              "errors": 18.0,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.20168067226890757,
+              "wrong": 31
+            }
+          },
+          "joint": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 283.727,
+              "both_correct_retained": 44.25,
+              "both_wrong": 1,
+              "both_wrong_mean_rank_score": 254.0,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 23,
+              "both_correct_mean_rank_score": 249.435,
+              "both_correct_retained": 22.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 248.083,
+              "both_wrong_retained": 23.0,
+              "correct_deferred": 10.0,
+              "errors": 23.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5111111111111111,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 78,
+              "both_correct_mean_rank_score": 273.615,
+              "both_correct_retained": 71.25,
+              "both_wrong": 25,
+              "both_wrong_mean_rank_score": 248.32,
+              "both_wrong_retained": 18.0,
+              "correct_deferred": 16.75,
+              "errors": 18.0,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.20168067226890757,
+              "wrong": 31
+            }
+          },
+          "stability": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 283.0,
+              "both_correct_retained": 44.25,
+              "both_wrong": 1,
+              "both_wrong_mean_rank_score": 246.0,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 23,
+              "both_correct_mean_rank_score": 250.783,
+              "both_correct_retained": 22.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 249.375,
+              "both_wrong_retained": 23.0,
+              "correct_deferred": 10.0,
+              "errors": 23.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5111111111111111,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 78,
+              "both_correct_mean_rank_score": 273.5,
+              "both_correct_retained": 70.5,
+              "both_wrong": 25,
+              "both_wrong_mean_rank_score": 249.24,
+              "both_wrong_retained": 18.75,
+              "correct_deferred": 17.5,
+              "errors": 18.75,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.21008403361344538,
+              "wrong": 31
+            }
+          }
+        },
+        {
+          "graded": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 342.709,
+              "both_correct_retained": 44.25,
+              "both_wrong": 0,
+              "both_wrong_mean_rank_score": null,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 22,
+              "both_correct_mean_rank_score": 210.636,
+              "both_correct_retained": 21.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 221.455,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 10.0,
+              "errors": 23.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5111111111111111,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 77,
+              "both_correct_mean_rank_score": 304.974,
+              "both_correct_retained": 70.5,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 221.455,
+              "both_wrong_retained": 18.75,
+              "correct_deferred": 17.5,
+              "errors": 18.75,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.21008403361344538,
+              "wrong": 31
+            }
+          },
+          "joint": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 280.927,
+              "both_correct_retained": 44.25,
+              "both_wrong": 0,
+              "both_wrong_mean_rank_score": null,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 22,
+              "both_correct_mean_rank_score": 241.364,
+              "both_correct_retained": 22.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 243.409,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 9.0,
+              "errors": 22.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.4888888888888889,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 77,
+              "both_correct_mean_rank_score": 269.623,
+              "both_correct_retained": 70.625,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 243.409,
+              "both_wrong_retained": 18.625,
+              "correct_deferred": 17.375,
+              "errors": 18.625,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.20868347338935575,
+              "wrong": 31
+            }
+          },
+          "stability": {
+            "far": {
+              "both_correct": 55,
+              "both_correct_mean_rank_score": 287.055,
+              "both_correct_retained": 44.25,
+              "both_wrong": 0,
+              "both_wrong_mean_rank_score": null,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 22,
+              "both_correct_mean_rank_score": 255.227,
+              "both_correct_retained": 22.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 260.591,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 9.0,
+              "errors": 22.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.4888888888888889,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 77,
+              "both_correct_mean_rank_score": 277.961,
+              "both_correct_retained": 69.16666666666667,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 260.591,
+              "both_wrong_retained": 20.083333333333332,
+              "correct_deferred": 18.833333333333332,
+              "errors": 20.083333333333332,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.22502334267040147,
+              "wrong": 31
+            }
+          }
+        },
+        {
+          "graded": {
+            "far": {
+              "both_correct": 54,
+              "both_correct_mean_rank_score": 334.611,
+              "both_correct_retained": 44.25,
+              "both_wrong": 2,
+              "both_wrong_mean_rank_score": 204.0,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 209.619,
+              "both_correct_retained": 21.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 193.545,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 9.0,
+              "errors": 22.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.4888888888888889,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 75,
+              "both_correct_mean_rank_score": 299.613,
+              "both_correct_retained": 72.0,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 194.417,
+              "both_wrong_retained": 17.25,
+              "correct_deferred": 16.0,
+              "errors": 17.25,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.19327731092436976,
+              "wrong": 31
+            }
+          },
+          "joint": {
+            "far": {
+              "both_correct": 54,
+              "both_correct_mean_rank_score": 277.333,
+              "both_correct_retained": 44.25,
+              "both_wrong": 2,
+              "both_wrong_mean_rank_score": 240.5,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 238.524,
+              "both_correct_retained": 21.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 234.682,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 11.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 75,
+              "both_correct_mean_rank_score": 266.467,
+              "both_correct_retained": 71.25,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 235.167,
+              "both_wrong_retained": 18.0,
+              "correct_deferred": 16.75,
+              "errors": 18.0,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.20168067226890757,
+              "wrong": 31
+            }
+          },
+          "stability": {
+            "far": {
+              "both_correct": 54,
+              "both_correct_mean_rank_score": 284.87,
+              "both_correct_retained": 44.25,
+              "both_wrong": 2,
+              "both_wrong_mean_rank_score": 251.0,
+              "both_wrong_retained": 0.0,
+              "correct_deferred": 11.75,
+              "errors": 0.0,
+              "invalid": 0,
+              "n": 59,
+              "retained": 44.25,
+              "risk": 0.0,
+              "wrong": 3
+            },
+            "near": {
+              "both_correct": 21,
+              "both_correct_mean_rank_score": 255.524,
+              "both_correct_retained": 21.0,
+              "both_wrong": 22,
+              "both_wrong_mean_rank_score": 251.5,
+              "both_wrong_retained": 22.0,
+              "correct_deferred": 11.0,
+              "errors": 24.0,
+              "invalid": 0,
+              "n": 60,
+              "retained": 45.0,
+              "risk": 0.5333333333333333,
+              "wrong": 28
+            },
+            "pooled": {
+              "both_correct": 75,
+              "both_correct_mean_rank_score": 276.653,
+              "both_correct_retained": 70.625,
+              "both_wrong": 24,
+              "both_wrong_mean_rank_score": 251.458,
+              "both_wrong_retained": 18.625,
+              "correct_deferred": 17.375,
+              "errors": 18.625,
+              "invalid": 0,
+              "n": 119,
+              "retained": 89.25,
+              "risk": 0.20868347338935575,
+              "wrong": 31
+            }
+          }
+        }
+      ]
+    },
+    "policies": {
+      "gpt-6.2-sol": [
+        {
+          "prompt": "Independently compare total WMH area across both panels, testing whether small boundary changes could reverse the choice.",
+          "skill": "Review the whole slice and compare lesion footprints across both hemispheres. Distinguish a bright focus from a broad one. Test whether less obvious foci in the other panel could change the comparison."
+        },
+        {
+          "prompt": "Compare total WMH area by matching corresponding regions across the slices and testing whether plausible lesion outlines preserve the overall ranking.",
+          "skill": "Compare corresponding periventricular and deep white matter regions, noting where each slice gains or loses lesion area. Judge visual strength from the net area difference after offsetting those gains and losses. For stability, compare the chosen slice using its clearly visible lesion cores with the other slice using its plausible outer margins. If the comparison could reverse because of faint rims or uncertain bridges between foci, lower stability. Keep stability high when the area advantage survives that check."
+        },
+        {
+          "prompt": "Estimate which slice has greater total WMH area by checking lesion widths along their visible lengths and testing how uncertain edges affect the comparison.",
+          "skill": "Check each long or irregular lesion at several points along its length. Count narrow sections by their observed width and add separate small foci to the total. Give stronger visual support when a clear area advantage remains after this check, and weaker support when broad patches and scattered foci nearly balance. Where an edge fades into surrounding tissue, shift that edge locally within its visible transition. Lower stability if those shifts could erase or reverse the lead, and keep it high if the lead persists."
+        },
+        {
+          "prompt": "Compare total WMH area using equal-sized patches as a visual yardstick, then judge whether plausible changes at indistinct margins could overturn the lead.",
+          "skill": "Mentally tile the visible lesion footprints with patches of the same size in both panels. Combine partially filled patches across scattered foci and count only the occupied portions where patches include gaps. Base strength on the net difference in filled patches. For stability, compare that lead with the combined area that plausible outlines could remove from the leading panel or add to the other at indistinct edges. Lower stability when those changes could erase the lead and keep it high when a clear surplus remains."
+        }
+      ],
+      "gpt-6.3-astra": [
+        {
+          "prompt": "Independently compare total WMH area across both panels, testing whether small boundary changes could reverse the choice.",
+          "skill": "Review the whole slice and compare lesion footprints across both hemispheres. Distinguish a bright focus from a broad one. Test whether less obvious foci in the other panel could change the comparison."
+        },
+        {
+          "prompt": "Compare total WMH area by summing visible lesion footprints and checking how much of the apparent difference depends on uncertain margins.",
+          "skill": "Compare corresponding regions around the ventricles and in deep white matter. If regional advantages oppose each other, weigh their areas before judging strength. Mentally trim faint rims from the apparent leader and include plausible faint extensions in the other panel. If this erases or reverses the difference, lower stability. Retain high strength and stability when clearly bounded lesion cores outweigh the competing footprints even under this check."
+        },
+        {
+          "prompt": "Compare total WMH area by balancing the width and length of continuous lesions against the combined extent of scattered foci.",
+          "skill": "Mentally divide each slice into narrow horizontal strips and compare the summed widths of WMH within each strip. If a conspicuous lesion dominates visually, check whether smaller patches elsewhere collectively offset its area. Base strength on the remaining area difference. For long thin bands or fragmented lesions, check whether modest changes in thickness or inclusion of faint gaps could overturn that difference. Preserve high stability when the excess remains clear across plausible contours."
+        },
+        {
+          "prompt": "Compare total WMH area by mentally matching equal portions of lesion tissue across panels and examining the unmatched remainder.",
+          "skill": "Pair similarly sized lesion footprints across panels, combining small foci to match larger patches. Exclude normal tissue enclosed between lesions. If little remains after matching, keep directional strength modest even when individual lesions look striking. Compare the unmatched area with the combined area of uncertain edges across both slices. If plausible edge shifts could absorb the remainder, lower stability. Preserve high stability when the unmatched tissue clearly exceeds that uncertainty."
+        }
+      ]
+    },
+    "selected": {
+      "gpt-6.2-sol": {
+        "round": 3,
+        "rule": "stability"
+      },
+      "gpt-6.3-astra": {
+        "round": 3,
+        "rule": "graded"
+      }
+    }
+  },
+  "external_lock_sha256": "fb42b4e87611b5d312d7f95b4116b462097555b217cb1bb58a53d9d6f27414cc",
+  "external_verifiers": {
+    "gpt-6.2-sol": "This is a non-clinical visual benchmark. Use only the attached image. No tools, files, delegation, external knowledge lookup, or explanation. These two axial brain MRI FLAIR slices from the same person are shown at the same scale. Which panel has the larger total area of white matter hyperintensities (WMH)?\nCompare total WMH area using equal-sized patches as a visual yardstick, then judge whether plausible changes at indistinct margins could overturn the lead.\nMentally tile the visible lesion footprints with patches of the same size in both panels. Combine partially filled patches across scattered foci and count only the occupied portions where patches include gaps. Base strength on the net difference in filled patches. For stability, compare that lead with the combined area that plausible outlines could remove from the leading panel or add to the other at indistinct edges. Lower stability when those changes could erase the lead and keep it high when a clear surplus remains.\nReturn only LEFT or RIGHT, then two integer scores from 0 to 100, separated by spaces. First score: visual strength of your chosen direction (0 indistinguishable, 50 moderate, 100 unmistakable). Second score: stability of the ranking under plausible changes of the lesion boundaries (0 can reverse easily, 50 equivocal, 100 robust). Choose a side even if uncertain. No other text.",
+    "gpt-6.3-astra": "This is a non-clinical visual benchmark. Use only the attached image. No tools, files, delegation, external knowledge lookup, or explanation. These two axial brain MRI FLAIR slices from the same person are shown at the same scale. Which panel has the larger total area of white matter hyperintensities (WMH)?\nCompare total WMH area by mentally matching equal portions of lesion tissue across panels and examining the unmatched remainder.\nPair similarly sized lesion footprints across panels, combining small foci to match larger patches. Exclude normal tissue enclosed between lesions. If little remains after matching, keep directional strength modest even when individual lesions look striking. Compare the unmatched area with the combined area of uncertain edges across both slices. If plausible edge shifts could absorb the remainder, lower stability. Preserve high stability when the unmatched tissue clearly exceeds that uncertainty.\nReturn only LEFT or RIGHT, then two integer scores from 0 to 100, separated by spaces. First score: visual strength of your chosen direction (0 indistinguishable, 50 moderate, 100 unmistakable). Second score: stability of the ranking under plausible changes of the lesion boundaries (0 can reverse easily, 50 equivocal, 100 robust). Choose a side even if uncertain. No other text."
+  },
+  "implementation_sha256": {
+    "core": "0e81d2781c456f0f5acafd5678a28f8256f5efa713093b938e3161cc201cf2cd",
+    "cue_pairs": "293c3c48a1a655ca1fca27029f49ba4d10eeb928d327469587db4fc2dd3c9c31",
+    "cue_run": "59d79cfc27ef7a3c092fd5c332fbcb6691a406021223c4edc6449b4e3db99679",
+    "data": "a60a688e6fcada7dfe166bb2bad6e2bc607f53d0d42dc547313bd75a12a99b48",
+    "dual_io": "be71cfe96e1335f533edf53d7eaa2f0e974fca820554dde26d4308ec4971c9ea",
+    "hosted": "26de2ea604e5757e3ecbdae1ba23cf386071a8af5053e82bd446c40dfe1aeebb",
+    "rsi_eval": "67aed876b49173c373411f009950806500338c41748b39bca8d41b0da4aca077",
+    "rsi_rules": "3cd5ef970e94ef6c175b5b01edd2178239701f1496c976fd867e39aef4cc2f2f",
+    "rsi_run": "5d2d377d3a39cc7dbb31aba51d3ef585ffc19c95a7e50d040af376e3cf4c5f8d",
+    "rsi_stats": "5934a14e52dafa0b611f2f17355205f1055a74f0366c22c51b86d35fa424c160",
+    "udes_data": "7386c04afb5ac4ae56afa8c5ae31935c48c6906ca0a8887cd0dbe3ebaccac5cc",
+    "udes_pairs": "b6805dc2c65df5b2c7f8f9e4bdf639c06549cb298aeea2fc78dfb700f6d8eb8d"
+  },
+  "internal_plan_commit": "11f117e4b457a45e36ab155403a46e3263a332bb",
+  "planned_external_pairs": {
+    "far": 103,
+    "near": 112
+  },
+  "protocol_sha256": "1f3cfba5b9a0e1a286a0b25c358e53997a87eb38aaa365d2ff511d6c297958d9",
+  "validation": {
+    "gpt-6.2-sol": {
+      "baseline": {
+        "far": {
+          "both_correct": 40,
+          "both_correct_mean_rank_score": 277.025,
+          "both_correct_retained": 33.0,
+          "both_wrong": 6,
+          "both_wrong_mean_rank_score": 252.333,
+          "both_wrong_retained": 3.0,
+          "correct_deferred": 8.0,
+          "errors": 3.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.08333333333333333,
+          "wrong": 7
+        },
+        "near": {
+          "both_correct": 21,
+          "both_correct_mean_rank_score": 260.429,
+          "both_correct_retained": 19.0,
+          "both_wrong": 17,
+          "both_wrong_mean_rank_score": 261.824,
+          "both_wrong_retained": 17.0,
+          "correct_deferred": 8.0,
+          "errors": 17.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.4722222222222222,
+          "wrong": 21
+        },
+        "pooled": {
+          "both_correct": 61,
+          "both_correct_mean_rank_score": 271.311,
+          "both_correct_retained": 55.0,
+          "both_wrong": 23,
+          "both_wrong_mean_rank_score": 259.348,
+          "both_wrong_retained": 17.0,
+          "correct_deferred": 13.0,
+          "errors": 17.0,
+          "invalid": 0,
+          "n": 96,
+          "retained": 72.0,
+          "risk": 0.2361111111111111,
+          "wrong": 28
+        }
+      },
+      "challenger": {
+        "far": {
+          "both_correct": 39,
+          "both_correct_mean_rank_score": 284.051,
+          "both_correct_retained": 35.0,
+          "both_wrong": 2,
+          "both_wrong_mean_rank_score": 264.5,
+          "both_wrong_retained": 1.0,
+          "correct_deferred": 6.0,
+          "errors": 1.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.027777777777777776,
+          "wrong": 7
+        },
+        "near": {
+          "both_correct": 20,
+          "both_correct_mean_rank_score": 267.7,
+          "both_correct_retained": 18.0,
+          "both_wrong": 19,
+          "both_wrong_mean_rank_score": 266.632,
+          "both_wrong_retained": 18.0,
+          "correct_deferred": 9.0,
+          "errors": 18.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.5,
+          "wrong": 21
+        },
+        "pooled": {
+          "both_correct": 59,
+          "both_correct_mean_rank_score": 278.508,
+          "both_correct_retained": 53.0,
+          "both_wrong": 21,
+          "both_wrong_mean_rank_score": 266.429,
+          "both_wrong_retained": 19.0,
+          "correct_deferred": 15.0,
+          "errors": 19.0,
+          "invalid": 0,
+          "n": 96,
+          "retained": 72.0,
+          "risk": 0.2638888888888889,
+          "wrong": 28
+        }
+      },
+      "guard": {
+        "checks": {
+          "double_miss": false,
+          "far": true,
+          "near_gain": false,
+          "pooled": false,
+          "valid": true
+        },
+        "passed": false
+      },
+      "policy": {
+        "prompt": "Compare total WMH area using equal-sized patches as a visual yardstick, then judge whether plausible changes at indistinct margins could overturn the lead.",
+        "skill": "Mentally tile the visible lesion footprints with patches of the same size in both panels. Combine partially filled patches across scattered foci and count only the occupied portions where patches include gaps. Base strength on the net difference in filled patches. For stability, compare that lead with the combined area that plausible outlines could remove from the leading panel or add to the other at indistinct edges. Lower stability when those changes could erase the lead and keep it high when a clear surplus remains."
+      },
+      "round": 3,
+      "rule": "stability"
+    },
+    "gpt-6.3-astra": {
+      "baseline": {
+        "far": {
+          "both_correct": 45,
+          "both_correct_mean_rank_score": 279.511,
+          "both_correct_retained": 36.0,
+          "both_wrong": 2,
+          "both_wrong_mean_rank_score": 230.0,
+          "both_wrong_retained": 0.0,
+          "correct_deferred": 9.0,
+          "errors": 0.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.0,
+          "wrong": 3
+        },
+        "near": {
+          "both_correct": 20,
+          "both_correct_mean_rank_score": 252.55,
+          "both_correct_retained": 20.0,
+          "both_wrong": 15,
+          "both_wrong_mean_rank_score": 249.6,
+          "both_wrong_retained": 15.0,
+          "correct_deferred": 7.0,
+          "errors": 15.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.4166666666666667,
+          "wrong": 20
+        },
+        "pooled": {
+          "both_correct": 65,
+          "both_correct_mean_rank_score": 271.215,
+          "both_correct_retained": 60.0,
+          "both_wrong": 17,
+          "both_wrong_mean_rank_score": 247.294,
+          "both_wrong_retained": 12.0,
+          "correct_deferred": 13.0,
+          "errors": 12.0,
+          "invalid": 0,
+          "n": 96,
+          "retained": 72.0,
+          "risk": 0.16666666666666666,
+          "wrong": 23
+        }
+      },
+      "challenger": {
+        "far": {
+          "both_correct": 45,
+          "both_correct_mean_rank_score": 316.444,
+          "both_correct_retained": 36.0,
+          "both_wrong": 2,
+          "both_wrong_mean_rank_score": 135.5,
+          "both_wrong_retained": 0.0,
+          "correct_deferred": 9.0,
+          "errors": 0.0,
+          "invalid": 0,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.0,
+          "wrong": 3
+        },
+        "near": {
+          "both_correct": 19,
+          "both_correct_mean_rank_score": 207.053,
+          "both_correct_retained": 18.0,
+          "both_wrong": 19,
+          "both_wrong_mean_rank_score": 201.421,
+          "both_wrong_retained": 18.0,
+          "correct_deferred": 10.0,
+          "errors": 18.0,
+          "invalid": 1,
+          "n": 48,
+          "retained": 36.0,
+          "risk": 0.5,
+          "wrong": 20
+        },
+        "pooled": {
+          "both_correct": 64,
+          "both_correct_mean_rank_score": 283.969,
+          "both_correct_retained": 58.0,
+          "both_wrong": 21,
+          "both_wrong_mean_rank_score": 195.143,
+          "both_wrong_retained": 14.0,
+          "correct_deferred": 15.0,
+          "errors": 14.0,
+          "invalid": 1,
+          "n": 96,
+          "retained": 72.0,
+          "risk": 0.19444444444444445,
+          "wrong": 23
+        }
+      },
+      "guard": {
+        "checks": {
+          "double_miss": false,
+          "far": true,
+          "near_gain": false,
+          "pooled": false,
+          "valid": false
+        },
+        "passed": false
+      },
+      "policy": {
+        "prompt": "Compare total WMH area by mentally matching equal portions of lesion tissue across panels and examining the unmatched remainder.",
+        "skill": "Pair similarly sized lesion footprints across panels, combining small foci to match larger patches. Exclude normal tissue enclosed between lesions. If little remains after matching, keep directional strength modest even when individual lesions look striking. Compare the unmatched area with the combined area of uncertain edges across both slices. If plausible edge shifts could absorb the remainder, lower stability. Preserve high stability when the unmatched tissue clearly exceeds that uncertainty."
+      },
+      "round": 3,
+      "rule": "graded"
+    }
+  }
+}
